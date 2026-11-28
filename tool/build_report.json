@@ -1,0 +1,272 @@
+{
+ "warnings": [],
+ "off_path": [],
+ "stats": [
+  {
+   "direction": "01C-sambag",
+   "source": "osm",
+   "points_raw": 135,
+   "points": 26,
+   "km": 3.52
+  },
+  {
+   "direction": "01C-robinsons",
+   "source": "osm",
+   "points_raw": 149,
+   "points": 26,
+   "km": 3.91
+  },
+  {
+   "direction": "01K-parkmall",
+   "source": "osm",
+   "points_raw": 296,
+   "points": 47,
+   "km": 8.91
+  },
+  {
+   "direction": "01K-urgello",
+   "source": "osm",
+   "points_raw": 253,
+   "points": 41,
+   "km": 7.9
+  },
+  {
+   "direction": "02B-robinsons",
+   "source": "osm",
+   "points_raw": 154,
+   "points": 23,
+   "km": 4.05
+  },
+  {
+   "direction": "02B-sannicolas",
+   "source": "osm",
+   "points_raw": 126,
+   "points": 22,
+   "km": 3.69
+  },
+  {
+   "direction": "03A-carbon",
+   "source": "osm",
+   "points_raw": 229,
+   "points": 31,
+   "km": 6.08
+  },
+  {
+   "direction": "03A-mabolo",
+   "source": "osm",
+   "points_raw": 233,
+   "points": 29,
+   "km": 5.75
+  },
+  {
+   "direction": "03B-carbon",
+   "source": "osm",
+   "points_raw": 256,
+   "points": 37,
+   "km": 6.0
+  },
+  {
+   "direction": "03B-mabolo",
+   "source": "osm",
+   "points_raw": 160,
+   "points": 26,
+   "km": 4.38
+  },
+  {
+   "direction": "03Q-sm",
+   "source": "osm",
+   "points_raw": 165,
+   "points": 30,
+   "km": 4.02
+  },
+  {
+   "direction": "03Q-ayala",
+   "source": "osm",
+   "points_raw": 160,
+   "points": 27,
+   "km": 3.52
+  },
+  {
+   "direction": "04B-carbon",
+   "source": "osm",
+   "points_raw": 245,
+   "points": 32,
+   "km": 6.07
+  },
+  {
+   "direction": "04B-lahug",
+   "source": "osm",
+   "points_raw": 278,
+   "points": 30,
+   "km": 6.6
+  },
+  {
+   "direction": "04L-sm",
+   "source": "osm",
+   "points_raw": 174,
+   "points": 21,
+   "km": 4.77
+  },
+  {
+   "direction": "04L-lahug",
+   "source": "osm",
+   "points_raw": 166,
+   "points": 12,
+   "km": 3.79
+  },
+  {
+   "direction": "04M-ayala",
+   "source": "osm",
+   "points_raw": 131,
+   "points": 15,
+   "km": 2.21
+  },
+  {
+   "direction": "04M-lahug",
+   "source": "osm",
+   "points_raw": 102,
+   "points": 19,
+   "km": 2.36
+  },
+  {
+   "direction": "06B-carbon",
+   "source": "osm",
+   "points_raw": 231,
+   "points": 28,
+   "km": 5.56
+  },
+  {
+   "direction": "06B-guadalupe",
+   "source": "osm",
+   "points_raw": 266,
+   "points": 30,
+   "km": 6.23
+  },
+  {
+   "direction": "06H-sm",
+   "source": "osm",
+   "points_raw": 371,
+   "points": 47,
+   "km": 8.53
+  },
+  {
+   "direction": "06H-guadalupe",
+   "source": "osm",
+   "points_raw": 402,
+   "points": 52,
+   "km": 8.19
+  },
+  {
+   "direction": "07B-carbon",
+   "source": "osm",
+   "points_raw": 242,
+   "points": 35,
+   "km": 5.66
+  },
+  {
+   "direction": "07B-banawa",
+   "source": "osm",
+   "points_raw": 277,
+   "points": 31,
+   "km": 6.15
+  },
+  {
+   "direction": "09G-colon",
+   "source": "osm",
+   "points_raw": 276,
+   "points": 44,
+   "km": 7.2
+  },
+  {
+   "direction": "09G-basak",
+   "source": "osm",
+   "points_raw": 164,
+   "points": 20,
+   "km": 4.79
+  },
+  {
+   "direction": "10F-colon",
+   "source": "osm",
+   "points_raw": 270,
+   "points": 20,
+   "km": 7.16
+  },
+  {
+   "direction": "10F-bulacao",
+   "source": "osm",
+   "points_raw": 248,
+   "points": 26,
+   "km": 6.84
+  },
+  {
+   "direction": "10M-sm",
+   "source": "osm",
+   "points_raw": 352,
+   "points": 42,
+   "km": 10.19
+  },
+  {
+   "direction": "10M-bulacao",
+   "source": "osm",
+   "points_raw": 378,
+   "points": 38,
+   "km": 10.63
+  },
+  {
+   "direction": "11A-colon",
+   "source": "osm",
+   "points_raw": 304,
+   "points": 34,
+   "km": 8.4
+  },
+  {
+   "direction": "11A-inayawan",
+   "source": "osm",
+   "points_raw": 279,
+   "points": 27,
+   "km": 7.82
+  },
+  {
+   "direction": "12L-ayala",
+   "source": "osrm",
+   "points_raw": 279,
+   "points": 40,
+   "km": 5.95
+  },
+  {
+   "direction": "12L-labangon",
+   "source": "osrm",
+   "points_raw": 267,
+   "points": 35,
+   "km": 5.54
+  },
+  {
+   "direction": "13B-carbon",
+   "source": "osm",
+   "points_raw": 593,
+   "points": 80,
+   "km": 13.06
+  },
+  {
+   "direction": "13B-talamban",
+   "source": "osm",
+   "points_raw": 575,
+   "points": 73,
+   "km": 11.79
+  },
+  {
+   "direction": "13C-colon",
+   "source": "osm",
+   "points_raw": 567,
+   "points": 75,
+   "km": 11.62
+  },
+  {
+   "direction": "13C-talamban",
+   "source": "osm",
+   "points_raw": 498,
+   "points": 65,
+   "km": 10.58
+  }
+ ]
+}

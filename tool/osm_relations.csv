@@ -1,0 +1,118 @@
+id,type,route,ref,name,from,to,network,operator,ptv
+20587182,route,bus,01B,Sambag-Pier 1 & 2,Pier 1 & 2,Sambag 1,LTFRB Region VII,,2
+20587183,route,bus,01B,Sambag-Pier 1 & 2,Sambag 1,Pier 1 & 2,LTFRB Region VII,,2
+21251283,route,bus,01C,Robinsons-Colon-Sambag,Robinsons,Sambag,LTFRB Region VII,Sambag Transport Cooperative,2
+21251284,route,bus,01C,Robinsons-Colon-Sambag,Sambag,Robinsons,LTFRB Region VII,Sambag Transport Cooperative,2
+3195269,route_master,bus,01C,Robinsons-Colon-Sambag,,,LTFRB Region VII,,2
+21251289,route,bus,01K,"Urgello-Parkmall via eMall, Colon, SM, City Health",Parkmall,Urgello,LTFRB Region VII,JP & Sons Transport Group;Junrym Thru P.U.S. Corporation;V. Urgello Drivers Transport Service Cooperative,2
+21251290,route,bus,01K,"Urgello-Parkmall via eMall, Colon, SM, City Health",Urgello,Parkmall,LTFRB Region VII,JP & Sons Transport Group;Junrym Thru P.U.S. Corporation;V. Urgello Drivers Transport Service Cooperative,2
+21452000,route,bus,01Kx,SM Seaside-Parkmall via Urgello,SM Seaside,Parkmall,LTFRB Region VII,Arrow Bus Management Transport Cooperative,2
+21452001,route,bus,01Kx,SM Seaside-Parkmall via Urgello,Parkmall,SM Seaside,LTFRB Region VII,Arrow Bus Management Transport Cooperative,2
+21251287,route,bus,02B,San Nicolas-Robinsons,San Nicolas,Robinsons,LTFRB Region VII,,2
+21251288,route,bus,02B,San Nicolas-Robinsons,San Nicolas,Robinsons,LTFRB Region VII,,2
+21251279,route,bus,03A,Mabolo-Carbon,Carbon Market,Mabolo,LTFRB Region VII,Mabolo Transport Cooperative,2
+21251280,route,bus,03A,Mabolo-Carbon,Mabolo,Carbon Market,LTFRB Region VII,Mabolo Transport Cooperative,2
+21251277,route,bus,03B,Mabolo-Fuente-Carbon,Mabolo,Carbon Market,LTFRB Region VII,Mabolo Transport Cooperative,2
+21251278,route,bus,03B,Mabolo-Fuente-Carbon,Mabolo,Carbon Market,LTFRB Region VII,Mabolo Transport Cooperative,2
+21251273,route,bus,03L,Mabolo-Luyo-Carbon,Carbon Market,Mabolo,LTFRB Region VII,Mabolo Transport Cooperative,2
+21251274,route,bus,03L,Mabolo-Luyo-Carbon,Mabolo,Carbon Market,LTFRB Region VII,Mabolo Transport Cooperative,2
+21267107,route,bus,03Q,Ayala Center-SM City Cebu,,,LTFRB Region VII,Mabolo Transport Cooperative,2
+21267108,route,bus,03Q,Ayala Center-SM City Cebu,Ayala Center,SM City Cebu,LTFRB Region VII,Mabolo Transport Cooperative,2
+21251271,route,bus,04B,Campo Lahug-Escario-Carbon,Carbon Market,Lahug,LTFRB Region VII,Lahug Transport Cooperative,2
+21251272,route,bus,04B,Campo Lahug-Escario-Carbon,Campo Lahug,Carbon Market,LTFRB Region VII,Lahug Transport Cooperative,2
+21251269,route,bus,04C,Campo Lahug-Ramos-Carbon,Campo Lahug,Carbon Market,LTFRB Region VII,Lahug Transport Cooperative,2
+21251270,route,bus,04C,Campo Lahug-Ramos-Carbon,Campo Lahug,Carbon Market,LTFRB Region VII,Lahug Transport Cooperative,2
+21254495,route,bus,04D,"Plaza Housing-Carbon via Escario, Jones",Carbon Market,Plaza Housing,LTFRB Region VII,Lahug Transport Cooperative,2
+21254496,route,bus,04D,"Plaza Housing-Carbon via Escario, Jones",Plaza Housing,Carbon Market,LTFRB Region VII,Lahug Transport Cooperative,2
+21256979,route,bus,04D,Plaza Housing-Lahug-Ramos-Carbon,Carbon Market,Plaza Housing,LTFRB Region VII,Lahug Transport Cooperative,2
+21256981,route,bus,04D,Plaza Housing-Lahug-Carbon-Magallanes,Carbon Market,Plaza Housing,LTFRB Region VII,Lahug Transport Cooperative,2
+21256982,route,bus,04H,Plaza Housing-Lahug-Carbon-Magallanes,Plaza Housing,Carbon Market,LTFRB Region VII,Lahug Transport Cooperative,2
+21256980,route,bus,04I,Plaza Housing-Lahug-Ramos-Carbon,Plaza Housing,Carbon Market,LTFRB Region VII,Lahug Transport Cooperative,2
+14991302,route,bus,04L,Lahug-SM Cebu,,,LTFRB Region VII,,2
+14991303,route,bus,04L,Lahug-SM Cebu,,,LTFRB Region VII,,2
+20587180,route,bus,04M,Ayala Center-Lahug,,,LTFRB Region VII,,2
+20587181,route,bus,04M,Ayala Center-Lahug,Ayala Center,Lahug,LTFRB Region VII,,2
+21142705,route,bus,06B,Guadalupe-Jones-Carbon,Carbon Market,Guadalupe,LTFRB Region VII,Cebu Integrated Transport Services & Multi-purpose Cooperative,2
+21142706,route,bus,06B,Guadalupe-Jones-Carbon,Guadalupe,Carbon Market,LTFRB Region VII,Cebu Integrated Transport Services & Multi-purpose Cooperative,2
+21265626,route,bus,06C,"Guadalupe-Carbon via Jones, B. Rodriguez, Englis",Carbon Market,Guadalupe,LTFRB Region VII,Cebu Integrated Transport Services & Multi-purpose Cooperative,2
+21265627,route,bus,06C,"Guadalupe-Carbon via Jones, B. Rodriguez, Englis",,,LTFRB Region VII,Cebu Integrated Transport Services & Multi-purpose Cooperative,2
+21267111,route,bus,06F,Guadalupe-Magallanes,Magallanes,Guadalupe,LTFRB Region VII,Cebu Integrated Transport Services & Multi-purpose Cooperative,2
+21267112,route,bus,06F,Guadalupe-Magallanes,Guadalupe,Magallanes,LTFRB Region VII,Cebu Integrated Transport Services & Multi-purpose Cooperative,2
+21142707,route,bus,06G,Guadalupe-San Nicolas,San Nicolas,Guadalupe,LTFRB Region VII,Cebu Integrated Transport Services & Multi-purpose Cooperative,2
+21142708,route,bus,06G,Guadalupe-San Nicolas,Guadalupe,San Nicolas,LTFRB Region VII,Cebu Integrated Transport Services & Multi-purpose Cooperative,2
+21267109,route,bus,06H,Guadalupe-SM City Cebu,SM City Cebu,Guadalupe,LTFRB Region VII,Cebu Integrated Transport Services & Multi-purpose Cooperative,2
+21267110,route,bus,06H,Guadalupe-SM City Cebu,Guadalupe,SM City Cebu,LTFRB Region VII,Cebu Integrated Transport Services & Multi-purpose Cooperative,2
+21267105,route,bus,07B,"Banawa-Carbon via Capitol, Jones",Carbon Market,Banawa,LTFRB Region VII,Banawa Transport Cooperative,2
+21267106,route,bus,07B,"Banawa-Carbon via Capitol, Jones",Banawa,Carbon Market,LTFRB Region VII,Banawa Transport Cooperative,2
+21241370,route,bus,08G,Alumnos-Colon,Colon,Alumnos,LTFRB Region VII,,2
+21241371,route,bus,08G,Alumnos-Colon,Alumnos,Colon,LTFRB Region VII,,2
+21267103,route,bus,09C,Pardo-Carbon,Carbon Market,Pardo,LTFRB Region VII,El Pardo Transport Service Cooperative,2
+21267104,route,bus,09C,Pardo-Carbon,Pardo,Carbon Market,LTFRB Region VII,El Pardo Transport Service Cooperative,2
+21267101,route,bus,09F,Pardo-Colon,Colon,Pardo,LTFRB Region VII,El Pardo Transport Service Cooperative,2
+21267102,route,bus,09F,Pardo-Colon,Pardo,Colon,LTFRB Region VII,El Pardo Transport Service Cooperative,2
+21241368,route,bus,09G,Basak-Colon,Colon,Basak,LTFRB Region VII,El Pardo Transport Service Cooperative,2
+21241369,route,bus,09G,Basak-Colon,Basak,Colon,LTFRB Region VII,El Pardo Transport Service Cooperative,2
+21267099,route,bus,10F,Bulacao-Colon,Colon,Bulacao,LTFRB Region VII,El Pardo Transport Service Cooperative,2
+21267100,route,bus,10F,Bulacao-Colon,Bulacao,Colon,LTFRB Region VII,El Pardo Transport Service Cooperative,2
+21251285,route,bus,10G,Pardo-Magallanes,Pardo,Magallanes,LTFRB Region VII,El Pardo Transport Service Cooperative,2
+21251286,route,bus,10G,Pardo-Magallanes,Pardo,Magallanes,LTFRB Region VII,El Pardo Transport Service Cooperative,2
+21267097,route,bus,10H,Bulacao-Pardo-North Reclamation,North Reclamation,Bulacao,LTFRB Region VII,Bulacao Transport Cooperative,2
+21267098,route,bus,10H,Bulacao-Pardo-North Reclamation,Bulacao,North Reclamation,LTFRB Region VII,Bulacao Transport Cooperative,2
+21267095,route,bus,10M,Bulacao-Pardo-SM Cebu,SM City Cebu,Bulacao,LTFRB Region VII,Bulacao Transport Cooperative,2
+21267096,route,bus,10M,Bulacao-Pardo-SM Cebu,Bulacao,SM City Cebu,LTFRB Region VII,Bulacao Transport Cooperative,2
+21363724,route,bus,11A,Inayawan-Colon,Colon,Inayawan,LTFRB Region VII,Inayawan Transport Service Cooperative,2
+21363725,route,bus,11A,Inayawan-Colon,Inayawan,Colon,LTFRB Region VII,Inayawan Transport Service Cooperative,2
+3203006,route,bus,12D,Jeepney 12D: Downtown - Punta Princesa,,,LTFRB Region VII,,2
+3203041,route,bus,12G,Jeepney 12G: Labangon - Colon - Pier - SM,,,LTFRB Region VII,,1
+3203115,route,bus,12I,Jeepney 12I: SM Cebu - Downtown - Punta Princesa,,,LTFRB Region VII,,2
+3169782,route,bus,12L,Jeepney 12L: Ayala - Escario- Labangon,,,LTFRB Region VII,,1
+21251281,route,bus,13B,Talamban-Ayala-Carbon,Talamban,Carbon Market,LTFRB Region VII,Pit-os Talamban Transport Service Cooperative,2
+21251282,route,bus,13B,Talamban-Ayala-Carbon,Carbon Market,Talamban,LTFRB Region VII,Pit-os Talamban Transport Service Cooperative,2
+21251275,route,bus,13C,Talamban-Ayala-Colon,Colon,Talamban,LTFRB Region VII,Pit-os Talamban Transport Service Cooperative,2
+21251276,route,bus,13C,Talamban-Ayala-Colon,Talamban,Colon,LTFRB Region VII,Pit-os Talamban Transport Service Cooperative,2
+3177015,route,bus,17B,Jeepney 17B: Apas - Lahug - Carbon,,,,,1
+3203945,route,bus,17C,"Jeepney 17C: Apas - Lahug - Carbon via Ramos, San Nicolas",,,LTFRB Region VII,,1
+3204007,route,bus,17D,"Jeepney 17D: Apas - Lahug - Carbon via Escario, Jones, San Nicolas",,,LTFRB Region VII,Lahug Transport Cooperative,1
+3207109,route,bus,20A,Ayala Center-Pacific Mall,Ayala Center,Pacific Mall,LTFRB Region VII,Mandaue Transport Cooperative,2
+3207166,route,bus,20A,Ayala Center-Pacific Mall,Pacific Mall,Ayala Center,LTFRB Region VII,Mandaue Transport Cooperative,2
+21241575,route,bus,21A,Cathedral-Pacific Mall,Cathedral,Pacific Mall,LTFRB Region VII,Mandaue Transport Cooperative,2
+21241576,route,bus,21A,Cathedral-Pacific Mall,Pacific Mall,Cathedral,LTFRB Region VII,Mandaue Transport Cooperative,2
+3211723,route,bus,21D even,P. Burgos–Pacific Mall (even),,,LTFRB Region VII,,
+3210109,route,bus,21D odd,P. Burgos–Pacific Mall (odd),,,LTFRB Region VII,,
+21241366,route,bus,22A,Ouano (Mandaue City)-Cebu City,Ouano,Cathedral,LTFRB Region VII,,2
+21241367,route,bus,22A,Ouano (Mandaue City)-Cebu City,Cebu City,Ouano,LTFRB Region VII,,2
+3208008,route,bus,22D,Ibabaw (Mandaue City)-Manalili-Cebu City,Cebu City,Ibabao,LTFRB Region VII,,2
+3208066,route,bus,22D,Ibabao (Mandaue City)-Manalili-Cebu City,Ibabao,Cebu City,LTFRB Region VII,,2
+3207277,route,bus,22I,Country Mall–Mandaue City,,,LTFRB PUJ,Jeepney,
+3172364,route,bus,23,Jeepney 23,,,LTFRB PUJ,,2
+3162038,route,bus,23D,Opon-Mandaue-Parkmall,,,Public Utility Vehicle,,2
+3279746,route,bus,25,Mandaue–Lilo-an via Makro,,,LTFRB Region VII,,2
+3183060,route,bus,44,Jeepney 44: Naga - Basak - Punta Princesa,,,LTFRB Region VII,,2
+3183110,route,bus,45,Jeepney 45: San Fernando → Talisay Tabunok,,,,,2
+3171936,route,bus,52,Guba-Fuente,Guba,Fuente,LTFRB Region VII,,2
+14140743,route,bus,52,Guba-Fuente,Fuente,Guba,LTFRB Region VII,,2
+3171907,route,bus,60,Jeepney 60: Bonbon - Lahug - Carbon,,,LTFRB Region VII,,2
+20586938,route,bus,CEBRT,Cebu Bus Rapid Transit,IT Park,Il Corso,CEBRT,Cebu Bus Rapid Transit,2
+20586939,route,bus,CEBRT,Cebu Bus Rapid Transit,Il Corso,IT Park,CEBRT,Cebu Bus Rapid Transit,2
+8382633,route,bus,Ceres Liner,Ceres Liner: Maya → Cebu City via Bagay,Maya,Cebu City,LTFRB PUB,Vallacar Transit,2
+9354329,route,bus,Ceres Liner,Ceres Liner: Hagnaya → Cebu City,Hagnaya,Cebu City,LTFRB PUB,Vallacar Transit,2
+15029536,route,bus,Ceres Liner,"Ceres Tours: Cebu City - Bacolod City via Escalante, Tabuelan",Cebu City,Bacolod City,Ceres Liner,Vallacar Transit,2
+15029534,route,bus,Ceres Tours,"Ceres Tours: Cebu City - Bacolod City via Toledo City, San Carlos City, Don Salvador Benedicto",Cebu City,San Carlos,LTFRB PUB,Vallacar Transit,2
+15029535,route,bus,Ceres Tours,"Ceres Tours: Bacolod City - Cebu City via Don Salvador Benedicto, San Carlos City, Toledo City",Bacolod City,Cebu City,LTFRB PUB,Vallacar Transit,2
+15029537,route,bus,Ceres Tours,"Ceres Tours: Bacolod City - Cebu City via Escalante, Tabuelan",Bacolod City,Cebu City,Ceres Liner,Vallacar Transit,2
+3171851,route,bus,MI-03A,,,,LTFRB PUJ,Jeepney,2
+20605538,route,bus,MI-04A,Tamiya-SM City JMall,SM J Mall,Tamiya,LTFRB Region VII,United Drivers and Operators Transport Cooperative,2
+20605539,route,bus,MI-04A,Tamiya-SM City JMall,Tamiya,SM J Mall,LTFRB Region VII,United Drivers and Operators Transport Cooperative,2
+20605540,route,bus,MI-04A,Tamiya-Parkmall,Parkmall,Tamiya,LTFRB Region VII,United Drivers and Operators Transport Cooperative,2
+20605541,route,bus,MI-04A,Tamiya-Parkmall,Tamiya,Mandaue City,LTFRB Region VII,United Drivers and Operators Transport Cooperative,2
+20605536,route,bus,MI-04B,Tamiya-MEPZ1 (inbound),MEPZ1,Tamiya,LTFRB Region VII,United Drivers and Operators Transport Cooperative,2
+20605537,route,bus,MI-04B,Tamiya-MEPZ1 (outbound),Tamiya,MEPZ1,LTFRB Region VII,United Drivers and Operators Transport Cooperative,2
+3171826,route,bus,MI05-B,Jeepney MI05-B,,,LTFRB PUJ,,2
+6197178,route,bus,MY01,MyBus 01: SRP-SM Cebu,,,LTFRB Region VII,,2
+6260176,route,bus,MY02,MyBus 02: SM Seaside-Talisay Anjo World,,,LTFRB Region VII,Metro Rapid Transit Service Inc.,2
+6257505,route,bus,MY05,MyBus 05: Fuente-SM Seaside,,,LTFRB Region VII,Metro Rapid Transit Service Inc.,2
+8202723,route,bus,,Chan Transit: Samboan → Cebu via Barili,Samboan,Cebu South Bus Station,,Chan Transit,2
+8202725,route,bus,,Chan Transit: Cebu → Samboan via Barili,Cebu South Bus Station,Samboan,,Chan Transit,2
+9354332,route,bus,,Ceres Liner: Cebu City → Hagnaya,Cebu City,Hagnaya,Ceres Liner,Vallacar Transit,2
+10722276,route,bus,,Ceres Liner: Cebu City → Maya via Bagay,Cebu City,Maya,Ceres Liner,Vallacar Transit,2
+12760443,route,bus,,,,,,Mactan Cebu International Airport Authority,2
