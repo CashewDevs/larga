@@ -47,6 +47,7 @@ app.*.map.json
 # Private working notes (not part of the open-source repo)
 CLAUDE.md
 CLAUDE.MD
+HANDOFF.md
 .claude/
 
 # Python (data pipeline in /tool)
