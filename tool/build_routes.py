@@ -279,6 +279,7 @@ def cmd_inspect(args):
 # --------------------------------------------------------------------------- build
 
 WAYPOINT_MAX_M = 300.0  # a required landmark farther than this from a direction's path is dropped + reported
+ENDPOINT_MAX_M = 500.0  # a direction's origin/terminus (often a barangay, not a single stop)
 AUTO_LANDMARK_M = 120.0  # other master-list landmarks are attached when this close to the path
 BUILD_REPORT = os.path.join(TOOL, "build_report.json")
 
@@ -365,7 +366,8 @@ def build_direction(seed, route, d, report):
     for name in seed["landmarks"]:
         p = landmark_point(seed, name)
         along, off = project_on_path(path, p)
-        if off <= (WAYPOINT_MAX_M if name in required else AUTO_LANDMARK_M):
+        limit = ENDPOINT_MAX_M if name in (d["from"], d["to"]) else WAYPOINT_MAX_M if name in required else AUTO_LANDMARK_M
+        if off <= limit:
             placed.append((along, name, p))
         elif name in required:
             report["off_path"].append({"direction": d["id"], "landmark": name, "distance_m": round(off)})

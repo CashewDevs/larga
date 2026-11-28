@@ -1,0 +1,30 @@
+import 'package:flutter/widgets.dart';
+
+import '../viewmodels/location_view_model.dart';
+import '../viewmodels/routes_view_model.dart';
+import '../viewmodels/settings_view_model.dart';
+
+/// Hands the app-wide view-models to the widget tree. Views listen to the
+/// view-models they need with ListenableBuilder; the scope itself never changes.
+class AppScope extends InheritedWidget {
+  const AppScope({
+    super.key,
+    required this.settings,
+    required this.location,
+    required this.routes,
+    required super.child,
+  });
+
+  final SettingsViewModel settings;
+  final LocationViewModel location;
+  final RoutesViewModel routes;
+
+  static AppScope of(BuildContext context) {
+    final scope = context.getInheritedWidgetOfExactType<AppScope>();
+    assert(scope != null, 'AppScope not found above this context');
+    return scope!;
+  }
+
+  @override
+  bool updateShouldNotify(AppScope oldWidget) => false;
+}

@@ -1,0 +1,433 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
+
+import '../../core/motion.dart';
+import '../../core/theme.dart';
+import '../../models/jeep_route.dart';
+import '../../viewmodels/route_detail_view_model.dart';
+import '../widgets/app_map.dart';
+import '../widgets/map_animator.dart';
+import '../widgets/press_scale.dart';
+import '../widgets/route_badges.dart';
+
+/// Map with the route line, a direction toggle and the landmark timeline.
+class RouteDetailScreen extends StatefulWidget {
+  const RouteDetailScreen({super.key, required this.route});
+
+  final JeepRoute route;
+
+  static Route<void> page(JeepRoute route) =>
+      MaterialPageRoute(builder: (_) => RouteDetailScreen(route: route));
+
+  @override
+  State<RouteDetailScreen> createState() => _RouteDetailScreenState();
+}
+
+class _RouteDetailScreenState extends State<RouteDetailScreen> with TickerProviderStateMixin {
+  static const _sheetInitial = 0.42;
+
+  late final _vm = RouteDetailViewModel(widget.route)..addListener(_onViewModel);
+  final _controller = MapController();
+  late final _animator = MapAnimator(vsync: this, controller: _controller);
+  late int _shownDirection = _vm.directionIndex;
+  int? _shownFocus;
+
+  @override
+  void dispose() {
+    _vm
+      ..removeListener(_onViewModel)
+      ..dispose();
+    _animator.dispose();
+    super.dispose();
+  }
+
+  EdgeInsets _fitPadding(BuildContext context) {
+    final media = MediaQuery.of(context);
+    return EdgeInsets.fromLTRB(40, media.padding.top + 72, 40, media.size.height * _sheetInitial + 24);
+  }
+
+  void _onViewModel() {
+    if (_vm.directionIndex != _shownDirection) {
+      _shownDirection = _vm.directionIndex;
+      _animator.fitPoints(_vm.direction.path, padding: _fitPadding(context));
+    }
+    final focus = _vm.focusedWaypoint;
+    if (focus != null && focus != _shownFocus) {
+      // Put the landmark in the middle of the map area that the sheet leaves visible.
+      final sheet = MediaQuery.of(context).size.height * _sheetInitial;
+      _animator.moveTo(_vm.direction.waypoints[focus].point, 16.5, offset: Offset(0, -sheet / 2));
+    }
+    _shownFocus = focus;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Scaffold(
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: ListenableBuilder(
+              listenable: _vm,
+              builder: (context, _) => AppMap(
+                controller: _controller,
+                initialCameraFit: CameraFit.coordinates(
+                  coordinates: _vm.direction.path,
+                  padding: _fitPadding(context),
+                ),
+                onMapReady: _animator.markReady,
+                attributionPadding: EdgeInsets.only(bottom: MediaQuery.of(context).size.height * _sheetInitial),
+                layers: _routeLayers(scheme),
+              ),
+            ),
+          ),
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: PressScale(
+                child: IconButton.filledTonal(
+                  tooltip: 'Back',
+                  onPressed: () => Navigator.of(context).maybePop(),
+                  icon: const Icon(Icons.arrow_back_rounded),
+                ),
+              ),
+            ),
+          ),
+          DraggableScrollableSheet(
+            initialChildSize: _sheetInitial,
+            minChildSize: 0.2,
+            maxChildSize: 0.9,
+            snap: true,
+            snapSizes: const [_sheetInitial],
+            builder: (context, scroll) => _Sheet(vm: _vm, scroll: scroll),
+          ),
+        ],
+      ),
+    );
+  }
+
+  List<Widget> _routeLayers(ColorScheme scheme) {
+    final dir = _vm.direction;
+    final other = _vm.otherDirection;
+    final focus = _vm.focusedWaypoint;
+    return [
+      if (other != null)
+        PolylineLayer(polylines: [
+          Polyline(
+            points: other.path,
+            strokeWidth: 3,
+            color: scheme.outline.withValues(alpha: 0.45),
+            pattern: const StrokePattern.dotted(),
+          ),
+        ]),
+      // Fade the selected line in whenever the direction changes.
+      TweenAnimationBuilder<double>(
+        key: ValueKey(dir.id),
+        tween: Tween(begin: 0, end: 1),
+        duration: Motion.slow,
+        builder: (context, t, _) => PolylineLayer(polylines: [
+          Polyline(
+            points: dir.path,
+            strokeWidth: 6,
+            color: scheme.primary.withValues(alpha: t),
+            borderStrokeWidth: 2,
+            borderColor: scheme.surface.withValues(alpha: t),
+          ),
+        ]),
+      ),
+      MarkerLayer(markers: [
+        for (var i = 0; i < dir.waypoints.length; i++)
+          Marker(
+            key: ValueKey('${dir.id}-$i'),
+            point: dir.waypoints[i].point,
+            width: 40,
+            height: 40,
+            child: _LandmarkDot(
+              terminal: i == 0 || i == dir.waypoints.length - 1,
+              focused: i == focus,
+              start: i == 0,
+              index: i,
+            ),
+          ),
+      ]),
+    ];
+  }
+}
+
+class _LandmarkDot extends StatelessWidget {
+  const _LandmarkDot({required this.terminal, required this.focused, required this.start, required this.index});
+
+  final bool terminal;
+  final bool focused;
+  final bool start;
+  final int index;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final size = terminal ? 26.0 : 14.0;
+    final dot = Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: terminal ? scheme.primary : scheme.surface,
+        border: Border.all(color: terminal ? Colors.white : scheme.primary, width: terminal ? 3 : 3),
+        boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 4, offset: Offset(0, 1))],
+      ),
+      child: terminal
+          ? Icon(start ? Icons.circle : Icons.flag_rounded, size: start ? 8 : 14, color: scheme.onPrimary)
+          : null,
+    );
+    return AnimatedScale(
+      scale: focused ? 1.5 : 1,
+      duration: Motion.slow,
+      curve: Motion.pop,
+      child: dot,
+    ).poppyIn(index, baseDelay: const Duration(milliseconds: 200));
+  }
+}
+
+class _Sheet extends StatelessWidget {
+  const _Sheet({required this.vm, required this.scroll});
+
+  final RouteDetailViewModel vm;
+  final ScrollController scroll;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final text = Theme.of(context).textTheme;
+    final route = vm.route;
+
+    return Material(
+      color: scheme.surface,
+      elevation: 8,
+      shadowColor: Colors.black38,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(Radii.xl))),
+      clipBehavior: Clip.antiAlias,
+      child: ListenableBuilder(
+        listenable: vm,
+        builder: (context, _) {
+          final dir = vm.direction;
+          final source = switch (dir.pathSource) {
+            'osm' => 'line from OpenStreetMap',
+            'osrm' => 'line estimated with OSRM',
+            _ => 'straight lines between landmarks',
+          };
+          return CustomScrollView(
+            controller: scroll,
+            slivers: [
+              SliverToBoxAdapter(
+                child: Center(
+                  child: Container(
+                    margin: const EdgeInsets.only(top: 10, bottom: 6),
+                    width: 36,
+                    height: 4,
+                    decoration: ShapeDecoration(shape: const StadiumBorder(), color: scheme.outlineVariant),
+                  ),
+                ),
+              ),
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+                sliver: SliverList.list(children: [
+                  Row(
+                    children: [
+                      RouteCodeBadge(code: route.code, large: true),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(route.name, style: text.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+                            const SizedBox(height: 6),
+                            Wrap(spacing: 6, runSpacing: 6, children: [
+                              InfoPill.type(context, route.type),
+                              if (!route.verified) InfoPill.unverified(context),
+                            ]),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ).poppyIn(0),
+                  const SizedBox(height: 16),
+                  if (route.directions.length > 1)
+                    SizedBox(
+                      width: double.infinity,
+                      child: SegmentedButton<int>(
+                        showSelectedIcon: false,
+                        segments: [
+                          for (var i = 0; i < route.directions.length; i++)
+                            ButtonSegment(
+                              value: i,
+                              label: Text(route.directions[i].headsign, maxLines: 1, overflow: TextOverflow.ellipsis),
+                            ),
+                        ],
+                        selected: {vm.directionIndex},
+                        onSelectionChanged: (s) => vm.selectDirection(s.first),
+                      ),
+                    ).poppyIn(1),
+                  const SizedBox(height: 10),
+                  Text(
+                    '${(dir.lengthMeters / 1000).toStringAsFixed(1)} km · ${dir.waypoints.length} landmarks · $source',
+                    style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                  ).poppyIn(2),
+                  if (!route.verified) ...[
+                    const SizedBox(height: 12),
+                    _UnverifiedNote().poppyIn(3),
+                  ],
+                  const SizedBox(height: 16),
+                  Text('Landmarks', style: text.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+                  const SizedBox(height: 4),
+                ]),
+              ),
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(12, 0, 12, 32),
+                sliver: SliverToBoxAdapter(
+                  child: AnimatedSwitcher(
+                    duration: Motion.medium,
+                    child: Column(
+                      key: ValueKey(dir.id),
+                      children: [
+                        for (var i = 0; i < dir.waypoints.length; i++)
+                          _TimelineTile(
+                            waypoint: dir.waypoints[i],
+                            first: i == 0,
+                            last: i == dir.waypoints.length - 1,
+                            focused: vm.focusedWaypoint == i,
+                            onTap: () => vm.focusWaypoint(i),
+                          ).poppyIn(i, baseDelay: const Duration(milliseconds: 120)),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _UnverifiedNote extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return DecoratedBox(
+      decoration: ShapeDecoration(
+        color: scheme.tertiaryContainer,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.md)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(Icons.info_outline_rounded, size: 20, color: scheme.onTertiaryContainer),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                'Not yet checked on the street. The real route and stops may differ; ask the driver when unsure.',
+                style: TextStyle(color: scheme.onTertiaryContainer),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _TimelineTile extends StatelessWidget {
+  const _TimelineTile({
+    required this.waypoint,
+    required this.first,
+    required this.last,
+    required this.focused,
+    required this.onTap,
+  });
+
+  final Waypoint waypoint;
+  final bool first;
+  final bool last;
+  final bool focused;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final text = Theme.of(context).textTheme;
+    final terminal = first || last;
+    return PressScale(
+      child: Material(
+        color: focused ? scheme.primaryContainer : Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.md)),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(
+                  width: 40,
+                  child: Column(
+                    children: [
+                      Expanded(child: _Rail(visible: !first, color: scheme.primary)),
+                      Container(
+                        width: terminal ? 16 : 12,
+                        height: terminal ? 16 : 12,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: terminal ? scheme.primary : scheme.surface,
+                          border: Border.all(color: scheme.primary, width: 3),
+                        ),
+                      ),
+                      Expanded(child: _Rail(visible: !last, color: scheme.primary)),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        if (terminal)
+                          Text(first ? 'Start' : 'End',
+                              style: text.labelSmall?.copyWith(color: scheme.primary, fontWeight: FontWeight.w700)),
+                        Text(
+                          waypoint.name,
+                          style: (terminal ? text.titleSmall : text.bodyMedium)
+                              ?.copyWith(color: focused ? scheme.onPrimaryContainer : scheme.onSurface),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 12),
+                  child: Icon(Icons.center_focus_strong_rounded,
+                      size: 18, color: focused ? scheme.onPrimaryContainer : scheme.outline),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Rail extends StatelessWidget {
+  const _Rail({required this.visible, required this.color});
+
+  final bool visible;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) =>
+      Center(child: Container(width: 3, color: visible ? color.withValues(alpha: 0.5) : Colors.transparent));
+}

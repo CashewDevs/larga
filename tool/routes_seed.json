@@ -1,106 +1,638 @@
 {
   "_comment": "Hand-maintained input for build_routes.py. Landmark coordinates are approximate until `check` and a street visit confirm them. 'q' is the Nominatim query used by `check`.",
   "landmarks": {
-    "Ayala Center Cebu": {"lat": 10.3181, "lng": 123.9050, "q": "Ayala Center Cebu"},
-    "SM City Cebu": {"lat": 10.3115, "lng": 123.9185, "q": "SM City Cebu"},
-    "Colon Street": {"lat": 10.2966, "lng": 123.9005, "q": "Colon Street, Cebu City"},
-    "Carbon Market": {"lat": 10.2925, "lng": 123.8995, "q": "Carbon Market, Cebu City"},
-    "Robinsons Galleria Cebu": {"lat": 10.3040, "lng": 123.9115, "q": "Robinsons Galleria Cebu"},
-    "Parkmall": {"lat": 10.3250, "lng": 123.9335, "q": "Parkmall, Mandaue"},
-    "Cebu IT Park": {"lat": 10.3300, "lng": 123.9060, "q": "Cebu IT Park"},
-    "JY Square Mall": {"lat": 10.3305, "lng": 123.8985, "q": "JY Square Mall"},
-    "Fuente Osmeña Circle": {"lat": 10.3109, "lng": 123.8918, "q": "Fuente Osmeña Circle"},
-    "Cebu Provincial Capitol": {"lat": 10.3164, "lng": 123.8913, "q": "Cebu Provincial Capitol"},
-    "Cebu Doctors' University Hospital": {"lat": 10.3133, "lng": 123.8913, "q": "Cebu Doctors' University Hospital"},
-    "University of San Carlos – Main": {"lat": 10.2996, "lng": 123.8988, "q": "University of San Carlos Main Campus, Cebu"},
-    "Cebu Normal University": {"lat": 10.3018, "lng": 123.8962, "q": "Cebu Normal University"},
-    "Elizabeth Mall (E-Mall)": {"lat": 10.2958, "lng": 123.8948, "q": "Elizabeth Mall, Cebu City"},
-    "South Bus Terminal": {"lat": 10.2984, "lng": 123.8932, "q": "Cebu South Bus Terminal"},
-    "Southwestern University": {"lat": 10.3033, "lng": 123.8920, "q": "Southwestern University PHINMA, Cebu"},
-    "Urgello": {"lat": 10.3048, "lng": 123.8931, "q": "V. Urgello Street, Cebu City"},
-    "Sambag": {"lat": 10.2992, "lng": 123.8886, "q": "Sambag II, Cebu City"},
-    "San Nicolas": {"lat": 10.2974, "lng": 123.8920, "q": "San Nicolas Proper, Cebu City"},
-    "Mabolo Church": {"lat": 10.3192, "lng": 123.9160, "q": "Saint Joseph Parish, Mabolo, Cebu City"},
-    "Mabolo": {"lat": 10.3271, "lng": 123.9208, "q": "Mabolo, Cebu City"},
-    "Campo Lahug": {"lat": 10.3337, "lng": 123.9015, "q": "Camp Lapu-Lapu, Cebu City"},
-    "University of the Philippines Cebu": {"lat": 10.3226, "lng": 123.8985, "q": "University of the Philippines Cebu"},
-    "Guadalupe Church": {"lat": 10.3227, "lng": 123.8838, "q": "Our Lady of Guadalupe Parish, Cebu City"},
-    "Guadalupe": {"lat": 10.3305, "lng": 123.8800, "q": "Guadalupe, Cebu City"},
-    "Banawa": {"lat": 10.3050, "lng": 123.8765, "q": "Banawa, Cebu City"},
-    "Cebu Institute of Technology – University": {"lat": 10.2948, "lng": 123.8811, "q": "Cebu Institute of Technology University"},
-    "Pardo": {"lat": 10.2850, "lng": 123.8650, "q": "Pardo, Cebu City"},
-    "Bulacao": {"lat": 10.2723, "lng": 123.8480, "q": "Bulacao, Cebu City"},
-    "Basak": {"lat": 10.2880, "lng": 123.8700, "q": "Basak San Nicolas, Cebu City"},
-    "Inayawan": {"lat": 10.2593, "lng": 123.8578, "q": "Inayawan, Cebu City"},
-    "Labangon": {"lat": 10.3000, "lng": 123.8800, "q": "Labangon, Cebu City"},
-    "Banilad Town Centre": {"lat": 10.3410, "lng": 123.9125, "q": "Banilad Town Centre"},
-    "Gaisano Country Mall": {"lat": 10.3438, "lng": 123.9110, "q": "Gaisano Country Mall"},
-    "University of San Carlos – Talamban": {"lat": 10.3525, "lng": 123.9130, "q": "University of San Carlos Talamban Campus"},
-    "Talamban": {"lat": 10.3713, "lng": 123.9253, "q": "Talamban, Cebu City"},
-    "Cebu Metropolitan Cathedral": {"lat": 10.2953, "lng": 123.9018, "q": "Cebu Metropolitan Cathedral"},
-    "Basilica del Santo Niño": {"lat": 10.2943, "lng": 123.9021, "q": "Basilica Minore del Santo Niño"},
-    "Cebu City Hall": {"lat": 10.2929, "lng": 123.9019, "q": "Cebu City Hall"},
-    "Plaza Independencia": {"lat": 10.2937, "lng": 123.9054, "q": "Plaza Independencia, Cebu City"},
-    "North Bus Terminal": {"lat": 10.3330, "lng": 123.9230, "q": "Cebu North Bus Terminal"},
-    "SM Seaside City Cebu": {"lat": 10.2818, "lng": 123.8807, "q": "SM Seaside City Cebu"}
+    "Ayala Center Cebu": {
+      "lat": 10.3181,
+      "lng": 123.905,
+      "q": "Ayala Center Cebu"
+    },
+    "SM City Cebu": {
+      "lat": 10.3115,
+      "lng": 123.9185,
+      "q": "SM City Cebu"
+    },
+    "Colon Street": {
+      "lat": 10.2966,
+      "lng": 123.9005,
+      "q": "Colon Street, Cebu City"
+    },
+    "Carbon Market": {
+      "lat": 10.2925,
+      "lng": 123.8995,
+      "q": "Carbon Market, Cebu City"
+    },
+    "Robinsons Galleria Cebu": {
+      "lat": 10.304,
+      "lng": 123.9115,
+      "q": "Robinsons Galleria Cebu"
+    },
+    "Parkmall": {
+      "lat": 10.325,
+      "lng": 123.9335,
+      "q": "Parkmall, Mandaue"
+    },
+    "Cebu IT Park": {
+      "lat": 10.33,
+      "lng": 123.906,
+      "q": "Cebu IT Park"
+    },
+    "JY Square Mall": {
+      "lat": 10.3305,
+      "lng": 123.8985,
+      "q": "JY Square Mall"
+    },
+    "Fuente Osmeña Circle": {
+      "lat": 10.3109,
+      "lng": 123.8918,
+      "q": "Fuente Osmeña Circle"
+    },
+    "Cebu Provincial Capitol": {
+      "lat": 10.3164,
+      "lng": 123.8913,
+      "q": "Cebu Provincial Capitol"
+    },
+    "Cebu Doctors' University Hospital": {
+      "lat": 10.3133,
+      "lng": 123.8913,
+      "q": "Cebu Doctors' University Hospital"
+    },
+    "University of San Carlos – Main": {
+      "lat": 10.2996,
+      "lng": 123.8988,
+      "q": "University of San Carlos, P. del Rosario Street, Cebu City"
+    },
+    "Cebu Normal University": {
+      "lat": 10.3018,
+      "lng": 123.8962,
+      "q": "Cebu Normal University"
+    },
+    "Elizabeth Mall (E-Mall)": {
+      "lat": 10.2958,
+      "lng": 123.8948,
+      "q": "Elizabeth Mall, Cebu City"
+    },
+    "South Bus Terminal": {
+      "lat": 10.2984,
+      "lng": 123.8932,
+      "q": "Cebu South Bus Terminal"
+    },
+    "Southwestern University": {
+      "lat": 10.30407,
+      "lng": 123.88889,
+      "q": "Southwestern University PHINMA, Cebu"
+    },
+    "Urgello": {
+      "lat": 10.3048,
+      "lng": 123.8931,
+      "q": "V. Urgello Street, Cebu City"
+    },
+    "Sambag": {
+      "lat": 10.2992,
+      "lng": 123.8886,
+      "q": "Sambag II, Cebu City"
+    },
+    "San Nicolas": {
+      "lat": 10.29493,
+      "lng": 123.89055,
+      "q": "San Nicolas Proper, Cebu City"
+    },
+    "Mabolo Church": {
+      "lat": 10.3192,
+      "lng": 123.916,
+      "q": "Mabolo Church, Cebu City"
+    },
+    "Mabolo": {
+      "lat": 10.3271,
+      "lng": 123.9208,
+      "q": "Mabolo, Cebu City"
+    },
+    "Campo Lahug": {
+      "lat": 10.33647,
+      "lng": 123.90229,
+      "q": "Camp Lapu-Lapu, Cebu City"
+    },
+    "University of the Philippines Cebu": {
+      "lat": 10.3226,
+      "lng": 123.8985,
+      "q": "University of the Philippines Cebu"
+    },
+    "Guadalupe Church": {
+      "lat": 10.3227,
+      "lng": 123.8838,
+      "q": "Guadalupe Church, Cebu City"
+    },
+    "Guadalupe": {
+      "lat": 10.3305,
+      "lng": 123.88,
+      "q": "Guadalupe, Cebu City"
+    },
+    "Banawa": {
+      "lat": 10.305,
+      "lng": 123.8765,
+      "q": "Banawa, Cebu City"
+    },
+    "Cebu Institute of Technology – University": {
+      "lat": 10.2948,
+      "lng": 123.8811,
+      "q": "Cebu Institute of Technology University"
+    },
+    "Pardo": {
+      "lat": 10.285,
+      "lng": 123.865,
+      "q": "Pardo, Cebu City"
+    },
+    "Bulacao": {
+      "lat": 10.2723,
+      "lng": 123.848,
+      "q": "Bulacao, Cebu City"
+    },
+    "Basak": {
+      "lat": 10.288,
+      "lng": 123.87,
+      "q": "Basak San Nicolas, Cebu City"
+    },
+    "Inayawan": {
+      "lat": 10.2593,
+      "lng": 123.8578,
+      "q": "Inayawan, Cebu City"
+    },
+    "Labangon": {
+      "lat": 10.3,
+      "lng": 123.88,
+      "q": "Labangon, Cebu City"
+    },
+    "Banilad Town Centre": {
+      "lat": 10.341,
+      "lng": 123.9125,
+      "q": "Banilad Town Center, Cebu City"
+    },
+    "Gaisano Country Mall": {
+      "lat": 10.33965,
+      "lng": 123.91054,
+      "q": "Gaisano Country Mall"
+    },
+    "University of San Carlos – Talamban": {
+      "lat": 10.35594,
+      "lng": 123.90715,
+      "q": "University of San Carlos Talamban Campus"
+    },
+    "Talamban": {
+      "lat": 10.3713,
+      "lng": 123.9253,
+      "q": "Talamban, Cebu City"
+    },
+    "Cebu Metropolitan Cathedral": {
+      "lat": 10.2953,
+      "lng": 123.9018,
+      "q": "Cebu Metropolitan Cathedral"
+    },
+    "Basilica del Santo Niño": {
+      "lat": 10.2943,
+      "lng": 123.9021,
+      "q": "Basilica Minore del Santo Niño"
+    },
+    "Cebu City Hall": {
+      "lat": 10.2929,
+      "lng": 123.9019,
+      "q": "Cebu City Hall"
+    },
+    "Plaza Independencia": {
+      "lat": 10.2937,
+      "lng": 123.9054,
+      "q": "Plaza Independencia, Cebu City"
+    },
+    "North Bus Terminal": {
+      "lat": 10.31096,
+      "lng": 123.92082,
+      "q": "Cebu North Bus Terminal"
+    },
+    "SM Seaside City Cebu": {
+      "lat": 10.2818,
+      "lng": 123.8807,
+      "q": "SM Seaside City Cebu"
+    }
   },
   "routes": [
-    {"code": "01C", "name": "Robinsons – Colon – Sambag", "type": "traditional", "directions": [
-      {"id": "01C-sambag", "headsign": "to Sambag", "osm_relation": 21251283, "from": "Robinsons Galleria Cebu", "to": "Sambag"},
-      {"id": "01C-robinsons", "headsign": "to Robinsons Galleria", "osm_relation": 21251284, "from": "Sambag", "to": "Robinsons Galleria Cebu"}]},
-    {"code": "01K", "name": "Urgello – Parkmall", "type": "traditional", "landmarks": ["Colon Street", "SM City Cebu"], "directions": [
-      {"id": "01K-parkmall", "headsign": "to Parkmall", "osm_relation": 21251290, "from": "Urgello", "to": "Parkmall"},
-      {"id": "01K-urgello", "headsign": "to Urgello", "osm_relation": 21251289, "from": "Parkmall", "to": "Urgello"}]},
-    {"code": "02B", "name": "San Nicolas – Robinsons", "type": "traditional", "directions": [
-      {"id": "02B-robinsons", "headsign": "to Robinsons Galleria", "osm_relation": 21251288, "from": "San Nicolas", "to": "Robinsons Galleria Cebu"},
-      {"id": "02B-sannicolas", "headsign": "to San Nicolas", "osm_relation": 21251287, "from": "Robinsons Galleria Cebu", "to": "San Nicolas"}]},
-    {"code": "03A", "name": "Mabolo – Carbon", "type": "traditional", "directions": [
-      {"id": "03A-carbon", "headsign": "to Carbon", "osm_relation": 21251280, "from": "Mabolo", "to": "Carbon Market"},
-      {"id": "03A-mabolo", "headsign": "to Mabolo", "osm_relation": 21251279, "from": "Carbon Market", "to": "Mabolo"}]},
-    {"code": "03B", "name": "Mabolo – Fuente – Carbon", "type": "traditional", "directions": [
-      {"id": "03B-carbon", "headsign": "to Carbon", "osm_relation": 21251278, "from": "Mabolo Church", "to": "Carbon Market"},
-      {"id": "03B-mabolo", "headsign": "to Mabolo", "osm_relation": 21251277, "from": "Carbon Market", "to": "Mabolo Church"}]},
-    {"code": "03Q", "name": "Ayala – SM City", "type": "traditional", "directions": [
-      {"id": "03Q-sm", "headsign": "to SM City Cebu", "osm_relation": 21267108, "from": "Ayala Center Cebu", "to": "SM City Cebu"},
-      {"id": "03Q-ayala", "headsign": "to Ayala", "osm_relation": 21267107, "from": "SM City Cebu", "to": "Ayala Center Cebu"}]},
-    {"code": "04B", "name": "Lahug – Escario – Carbon", "type": "traditional", "directions": [
-      {"id": "04B-carbon", "headsign": "to Carbon", "osm_relation": 21251272, "from": "Campo Lahug", "to": "Carbon Market"},
-      {"id": "04B-lahug", "headsign": "to Lahug", "osm_relation": 21251271, "from": "Carbon Market", "to": "Campo Lahug"}]},
-    {"code": "04L", "name": "Lahug – SM City", "type": "traditional", "directions": [
-      {"id": "04L-sm", "headsign": "to SM City Cebu", "osm_relation": 14991303, "from": "JY Square Mall", "to": "SM City Cebu"},
-      {"id": "04L-lahug", "headsign": "to Lahug", "osm_relation": 14991302, "from": "SM City Cebu", "to": "JY Square Mall"}]},
-    {"code": "04M", "name": "Lahug – Ayala", "type": "traditional", "directions": [
-      {"id": "04M-ayala", "headsign": "to Ayala", "osm_relation": 20587180, "from": "JY Square Mall", "to": "Ayala Center Cebu"},
-      {"id": "04M-lahug", "headsign": "to Lahug", "osm_relation": 20587181, "from": "Ayala Center Cebu", "to": "JY Square Mall"}]},
-    {"code": "06B", "name": "Guadalupe – Jones – Carbon", "type": "traditional", "directions": [
-      {"id": "06B-carbon", "headsign": "to Carbon", "osm_relation": 21142706, "from": "Guadalupe", "to": "Carbon Market"},
-      {"id": "06B-guadalupe", "headsign": "to Guadalupe", "osm_relation": 21142705, "from": "Carbon Market", "to": "Guadalupe"}]},
-    {"code": "06H", "name": "Guadalupe – SM City", "type": "traditional", "directions": [
-      {"id": "06H-sm", "headsign": "to SM City Cebu", "osm_relation": 21267110, "from": "Guadalupe", "to": "SM City Cebu"},
-      {"id": "06H-guadalupe", "headsign": "to Guadalupe", "osm_relation": 21267109, "from": "SM City Cebu", "to": "Guadalupe"}]},
-    {"code": "07B", "name": "Banawa – Carbon", "type": "traditional", "landmarks": ["Cebu Provincial Capitol"], "directions": [
-      {"id": "07B-carbon", "headsign": "to Carbon", "osm_relation": 21267106, "from": "Banawa", "to": "Carbon Market"},
-      {"id": "07B-banawa", "headsign": "to Banawa", "osm_relation": 21267105, "from": "Carbon Market", "to": "Banawa"}]},
-    {"code": "09G", "name": "Basak – Colon", "type": "traditional", "directions": [
-      {"id": "09G-colon", "headsign": "to Colon", "osm_relation": 21241369, "from": "Basak", "to": "Colon Street"},
-      {"id": "09G-basak", "headsign": "to Basak", "osm_relation": 21241368, "from": "Colon Street", "to": "Basak"}]},
-    {"code": "10F", "name": "Bulacao – Colon", "type": "traditional", "directions": [
-      {"id": "10F-colon", "headsign": "to Colon", "osm_relation": 21267100, "from": "Bulacao", "to": "Colon Street"},
-      {"id": "10F-bulacao", "headsign": "to Bulacao", "osm_relation": 21267099, "from": "Colon Street", "to": "Bulacao"}]},
-    {"code": "10M", "name": "Bulacao – Pardo – SM City", "type": "traditional", "directions": [
-      {"id": "10M-sm", "headsign": "to SM City Cebu", "osm_relation": 21267096, "from": "Bulacao", "to": "SM City Cebu"},
-      {"id": "10M-bulacao", "headsign": "to Bulacao", "osm_relation": 21267095, "from": "SM City Cebu", "to": "Bulacao"}]},
-    {"code": "11A", "name": "Inayawan – Colon", "type": "traditional", "directions": [
-      {"id": "11A-colon", "headsign": "to Colon", "osm_relation": 21363725, "from": "Inayawan", "to": "Colon Street"},
-      {"id": "11A-inayawan", "headsign": "to Inayawan", "osm_relation": 21363724, "from": "Colon Street", "to": "Inayawan"}]},
-    {"code": "12L", "name": "Labangon – Ayala", "type": "traditional", "_note": "OSM relation 3169782 is PTv1 with large gaps; snapped with OSRM instead.", "directions": [
-      {"id": "12L-ayala", "headsign": "to Ayala", "osrm_via": ["Labangon", "Cebu Provincial Capitol", "Ayala Center Cebu"], "from": "Labangon", "to": "Ayala Center Cebu"},
-      {"id": "12L-labangon", "headsign": "to Labangon", "osrm_via": ["Ayala Center Cebu", "Cebu Provincial Capitol", "Labangon"], "from": "Ayala Center Cebu", "to": "Labangon"}]},
-    {"code": "13B", "name": "Talamban – Ayala – Carbon", "type": "traditional", "landmarks": ["Ayala Center Cebu"], "directions": [
-      {"id": "13B-carbon", "headsign": "to Carbon", "osm_relation": 21251281, "from": "Talamban", "to": "Carbon Market"},
-      {"id": "13B-talamban", "headsign": "to Talamban", "osm_relation": 21251282, "from": "Carbon Market", "to": "Talamban"}]},
-    {"code": "13C", "name": "Talamban – Ayala – Colon", "type": "traditional", "landmarks": ["Ayala Center Cebu"], "directions": [
-      {"id": "13C-colon", "headsign": "to Colon", "osm_relation": 21251276, "from": "Talamban", "to": "Colon Street"},
-      {"id": "13C-talamban", "headsign": "to Talamban", "osm_relation": 21251275, "from": "Colon Street", "to": "Talamban"}]}
+    {
+      "code": "01C",
+      "name": "Robinsons – Colon – Sambag",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "01C-sambag",
+          "headsign": "to Sambag",
+          "osm_relation": 21251283,
+          "from": "Robinsons Galleria Cebu",
+          "to": "Sambag"
+        },
+        {
+          "id": "01C-robinsons",
+          "headsign": "to Robinsons Galleria",
+          "osm_relation": 21251284,
+          "from": "Sambag",
+          "to": "Robinsons Galleria Cebu"
+        }
+      ]
+    },
+    {
+      "code": "01K",
+      "name": "Urgello – Parkmall",
+      "type": "traditional",
+      "landmarks": [
+        "Colon Street",
+        "SM City Cebu"
+      ],
+      "directions": [
+        {
+          "id": "01K-parkmall",
+          "headsign": "to Parkmall",
+          "osm_relation": 21251290,
+          "from": "Urgello",
+          "to": "Parkmall"
+        },
+        {
+          "id": "01K-urgello",
+          "headsign": "to Urgello",
+          "osm_relation": 21251289,
+          "from": "Parkmall",
+          "to": "Urgello"
+        }
+      ]
+    },
+    {
+      "code": "02B",
+      "name": "San Nicolas – Robinsons",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "02B-robinsons",
+          "headsign": "to Robinsons Galleria",
+          "osm_relation": 21251288,
+          "from": "San Nicolas",
+          "to": "Robinsons Galleria Cebu"
+        },
+        {
+          "id": "02B-sannicolas",
+          "headsign": "to San Nicolas",
+          "osm_relation": 21251287,
+          "from": "Robinsons Galleria Cebu",
+          "to": "San Nicolas"
+        }
+      ]
+    },
+    {
+      "code": "03A",
+      "name": "Mabolo – Carbon",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "03A-carbon",
+          "headsign": "to Carbon",
+          "osm_relation": 21251280,
+          "from": "Mabolo",
+          "to": "Carbon Market"
+        },
+        {
+          "id": "03A-mabolo",
+          "headsign": "to Mabolo",
+          "osm_relation": 21251279,
+          "from": "Carbon Market",
+          "to": "Mabolo"
+        }
+      ]
+    },
+    {
+      "code": "03B",
+      "name": "Mabolo – Fuente – Carbon",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "03B-carbon",
+          "headsign": "to Carbon",
+          "osm_relation": 21251278,
+          "from": "Mabolo Church",
+          "to": "Carbon Market"
+        },
+        {
+          "id": "03B-mabolo",
+          "headsign": "to Mabolo",
+          "osm_relation": 21251277,
+          "from": "Carbon Market",
+          "to": "Mabolo Church"
+        }
+      ]
+    },
+    {
+      "code": "03Q",
+      "name": "Ayala – SM City",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "03Q-sm",
+          "headsign": "to SM City Cebu",
+          "osm_relation": 21267108,
+          "from": "Ayala Center Cebu",
+          "to": "SM City Cebu"
+        },
+        {
+          "id": "03Q-ayala",
+          "headsign": "to Ayala",
+          "osm_relation": 21267107,
+          "from": "SM City Cebu",
+          "to": "Ayala Center Cebu"
+        }
+      ]
+    },
+    {
+      "code": "04B",
+      "name": "Lahug – Escario – Carbon",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "04B-carbon",
+          "headsign": "to Carbon",
+          "osm_relation": 21251272,
+          "from": "Campo Lahug",
+          "to": "Carbon Market"
+        },
+        {
+          "id": "04B-lahug",
+          "headsign": "to Lahug",
+          "osm_relation": 21251271,
+          "from": "Carbon Market",
+          "to": "Campo Lahug"
+        }
+      ]
+    },
+    {
+      "code": "04L",
+      "name": "Lahug – SM City",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "04L-sm",
+          "headsign": "to SM City Cebu",
+          "osm_relation": 14991303,
+          "from": "JY Square Mall",
+          "to": "SM City Cebu"
+        },
+        {
+          "id": "04L-lahug",
+          "headsign": "to Lahug",
+          "osm_relation": 14991302,
+          "from": "SM City Cebu",
+          "to": "JY Square Mall"
+        }
+      ]
+    },
+    {
+      "code": "04M",
+      "name": "Lahug – Ayala",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "04M-ayala",
+          "headsign": "to Ayala",
+          "osm_relation": 20587180,
+          "from": "JY Square Mall",
+          "to": "Ayala Center Cebu"
+        },
+        {
+          "id": "04M-lahug",
+          "headsign": "to Lahug",
+          "osm_relation": 20587181,
+          "from": "Ayala Center Cebu",
+          "to": "JY Square Mall"
+        }
+      ]
+    },
+    {
+      "code": "06B",
+      "name": "Guadalupe – Jones – Carbon",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "06B-carbon",
+          "headsign": "to Carbon",
+          "osm_relation": 21142706,
+          "from": "Guadalupe",
+          "to": "Carbon Market"
+        },
+        {
+          "id": "06B-guadalupe",
+          "headsign": "to Guadalupe",
+          "osm_relation": 21142705,
+          "from": "Carbon Market",
+          "to": "Guadalupe"
+        }
+      ]
+    },
+    {
+      "code": "06H",
+      "name": "Guadalupe – SM City",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "06H-sm",
+          "headsign": "to SM City Cebu",
+          "osm_relation": 21267110,
+          "from": "Guadalupe",
+          "to": "SM City Cebu"
+        },
+        {
+          "id": "06H-guadalupe",
+          "headsign": "to Guadalupe",
+          "osm_relation": 21267109,
+          "from": "SM City Cebu",
+          "to": "Guadalupe"
+        }
+      ]
+    },
+    {
+      "code": "07B",
+      "name": "Banawa – Carbon",
+      "type": "traditional",
+      "landmarks": [
+        "Cebu Provincial Capitol"
+      ],
+      "directions": [
+        {
+          "id": "07B-carbon",
+          "headsign": "to Carbon",
+          "osm_relation": 21267106,
+          "from": "Banawa",
+          "to": "Carbon Market"
+        },
+        {
+          "id": "07B-banawa",
+          "headsign": "to Banawa",
+          "osm_relation": 21267105,
+          "from": "Carbon Market",
+          "to": "Banawa"
+        }
+      ]
+    },
+    {
+      "code": "09G",
+      "name": "Basak – Colon",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "09G-colon",
+          "headsign": "to Colon",
+          "osm_relation": 21241369,
+          "from": "Basak",
+          "to": "Colon Street"
+        },
+        {
+          "id": "09G-basak",
+          "headsign": "to Basak",
+          "osm_relation": 21241368,
+          "from": "Colon Street",
+          "to": "Basak"
+        }
+      ]
+    },
+    {
+      "code": "10F",
+      "name": "Bulacao – Colon",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "10F-colon",
+          "headsign": "to Colon",
+          "osm_relation": 21267100,
+          "from": "Bulacao",
+          "to": "Colon Street"
+        },
+        {
+          "id": "10F-bulacao",
+          "headsign": "to Bulacao",
+          "osm_relation": 21267099,
+          "from": "Colon Street",
+          "to": "Bulacao"
+        }
+      ]
+    },
+    {
+      "code": "10M",
+      "name": "Bulacao – Pardo – SM City",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "10M-sm",
+          "headsign": "to SM City Cebu",
+          "osm_relation": 21267096,
+          "from": "Bulacao",
+          "to": "SM City Cebu"
+        },
+        {
+          "id": "10M-bulacao",
+          "headsign": "to Bulacao",
+          "osm_relation": 21267095,
+          "from": "SM City Cebu",
+          "to": "Bulacao"
+        }
+      ]
+    },
+    {
+      "code": "11A",
+      "name": "Inayawan – Colon",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "11A-colon",
+          "headsign": "to Colon",
+          "osm_relation": 21363725,
+          "from": "Inayawan",
+          "to": "Colon Street"
+        },
+        {
+          "id": "11A-inayawan",
+          "headsign": "to Inayawan",
+          "osm_relation": 21363724,
+          "from": "Colon Street",
+          "to": "Inayawan"
+        }
+      ]
+    },
+    {
+      "code": "12L",
+      "name": "Labangon – Ayala",
+      "type": "traditional",
+      "_note": "OSM relation 3169782 is PTv1 with large gaps; snapped with OSRM instead.",
+      "directions": [
+        {
+          "id": "12L-ayala",
+          "headsign": "to Ayala",
+          "osrm_via": [
+            "Labangon",
+            "Cebu Provincial Capitol",
+            "Ayala Center Cebu"
+          ],
+          "from": "Labangon",
+          "to": "Ayala Center Cebu"
+        },
+        {
+          "id": "12L-labangon",
+          "headsign": "to Labangon",
+          "osrm_via": [
+            "Ayala Center Cebu",
+            "Cebu Provincial Capitol",
+            "Labangon"
+          ],
+          "from": "Ayala Center Cebu",
+          "to": "Labangon"
+        }
+      ]
+    },
+    {
+      "code": "13B",
+      "name": "Talamban – Ayala – Carbon",
+      "type": "traditional",
+      "landmarks": [
+        "Ayala Center Cebu"
+      ],
+      "directions": [
+        {
+          "id": "13B-carbon",
+          "headsign": "to Carbon",
+          "osm_relation": 21251281,
+          "from": "Talamban",
+          "to": "Carbon Market"
+        },
+        {
+          "id": "13B-talamban",
+          "headsign": "to Talamban",
+          "osm_relation": 21251282,
+          "from": "Carbon Market",
+          "to": "Talamban"
+        }
+      ]
+    },
+    {
+      "code": "13C",
+      "name": "Talamban – Ayala – Colon",
+      "type": "traditional",
+      "landmarks": [
+        "Ayala Center Cebu"
+      ],
+      "directions": [
+        {
+          "id": "13C-colon",
+          "headsign": "to Colon",
+          "osm_relation": 21251276,
+          "from": "Talamban",
+          "to": "Colon Street"
+        },
+        {
+          "id": "13C-talamban",
+          "headsign": "to Talamban",
+          "osm_relation": 21251275,
+          "from": "Colon Street",
+          "to": "Talamban"
+        }
+      ]
+    }
   ]
 }

@@ -1,30 +1,47 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+import 'dart:convert';
+import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:larga/main.dart';
+import 'package:larga/models/jeep_route.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  late RouteData data;
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  setUpAll(() {
+    final raw = File('assets/data/routes.json').readAsStringSync();
+    data = RouteData.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  test('bundled routes.json parses and every route is unverified', () {
+    expect(data.version, 1);
+    expect(data.routes, isNotEmpty);
+    for (final r in data.routes) {
+      expect(r.verified, isFalse, reason: r.code);
+      expect(r.directions, isNotEmpty, reason: r.code);
+      for (final d in r.directions) {
+        expect(d.path.length, greaterThanOrEqualTo(2), reason: d.id);
+      }
+    }
+  });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('search text matches codes and landmarks without accents', () {
+    final r13c = data.routes.firstWhere((r) => r.code == '13C');
+    expect(r13c.searchText, contains('13c'));
+    expect(r13c.searchText, contains('ayala'));
+    expect(normalizeSearch('Fuente Osmeña'), 'fuente osmena');
+  });
+
+  test('path falls back to straight lines between waypoints', () {
+    final d = RouteDirection(
+      id: 'x',
+      headsign: 'to Y',
+      waypoints: [
+        Waypoint.fromJson({'name': 'A', 'lat': 10.3, 'lng': 123.9}),
+        Waypoint.fromJson({'name': 'B', 'lat': 10.31, 'lng': 123.91}),
+      ],
+      path: const [],
+    );
+    expect(d.path.length, 2);
+    expect(d.lengthMeters, greaterThan(1000));
   });
 }
