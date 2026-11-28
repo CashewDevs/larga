@@ -9,7 +9,7 @@ import '../../core/app_scope.dart';
 const cebuCenter = LatLng(10.3157, 123.8954);
 final metroCebuBounds = LatLngBounds(const LatLng(9.95, 123.55), const LatLng(10.75, 124.25));
 
-/// Map with theme-matched CARTO tiles, visible attribution and the my-location dot.
+/// Map with OpenStreetMap tiles (darkened in dark mode), visible attribution and the my-location dot.
 class AppMap extends StatelessWidget {
   const AppMap({
     super.key,
@@ -50,15 +50,14 @@ class AppMap extends StatelessWidget {
         onLongPress: onLongPress == null ? null : (_, point) => onLongPress!(point),
       ),
       children: [
+        // OpenStreetMap standard tiles: free, no API key. Usage policy requires an identifying
+        // User-Agent (userAgentPackageName) and visible attribution; tiles are cached on device.
         TileLayer(
           key: ValueKey(dark),
-          urlTemplate: dark
-              ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-              : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-          subdomains: const ['a', 'b', 'c', 'd'],
-          retinaMode: RetinaMode.isHighDensity(context),
-          maxNativeZoom: 20,
+          urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+          maxNativeZoom: 19,
           userAgentPackageName: 'com.akihito0.larga',
+          tileBuilder: dark ? _darkTileBuilder : null,
         ),
         ...layers,
         const MyLocationLayer(),
@@ -67,6 +66,18 @@ class AppMap extends StatelessWidget {
     );
   }
 }
+
+/// Dark map from the light tiles: invert + 180° hue rotation (keeps water blue, parks green),
+/// then dimmed slightly with a lifted black point so it sits on the app's dark surfaces.
+Widget _darkTileBuilder(BuildContext context, Widget tile, TileImage _) => ColorFiltered(
+      colorFilter: const ColorFilter.matrix(<double>[
+        0.471, -1.173, -0.118, 0, 223, //
+        -0.349, -0.353, -0.118, 0, 223, //
+        -0.349, -1.173, 0.702, 0, 223, //
+        0, 0, 0, 1, 0, //
+      ]),
+      child: tile,
+    );
 
 class MyLocationLayer extends StatelessWidget {
   const MyLocationLayer({super.key});
@@ -119,7 +130,7 @@ class MyLocationDot extends StatelessWidget {
   }
 }
 
-/// Always-visible tile/data attribution, as required by OpenStreetMap and CARTO.
+/// Always-visible tile/data attribution, as required by the OpenStreetMap tile usage policy.
 class MapAttribution extends StatelessWidget {
   const MapAttribution({super.key, this.padding = EdgeInsets.zero});
 
@@ -143,7 +154,7 @@ class MapAttribution extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 child: Text(
-                  '© OpenStreetMap contributors © CARTO',
+                  '© OpenStreetMap contributors',
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
                 ),
               ),

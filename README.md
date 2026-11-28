@@ -23,4 +23,4 @@ flutter run
 
 ## License
 
-Code: [MIT](LICENSE). Data and map tiles: see [NOTICE.md](NOTICE.md) (OpenStreetMap ODbL, CARTO, CC BY-NC 3.0 sources).
+Code: [MIT](LICENSE). Data and map tiles: see [NOTICE.md](NOTICE.md) (OpenStreetMap ODbL, CC BY-NC 3.0 sources).

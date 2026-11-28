@@ -79,14 +79,8 @@ class SettingsScreen extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.map_outlined),
             title: const Text('© OpenStreetMap contributors'),
-            subtitle: const Text('Route geometry and map data, ODbL'),
+            subtitle: const Text('Map tiles, map data and route geometry, ODbL'),
             onTap: () => _open('https://www.openstreetmap.org/copyright'),
-          ),
-          ListTile(
-            leading: const Icon(Icons.layers_outlined),
-            title: const Text('© CARTO'),
-            subtitle: const Text('Voyager and Dark Matter map tiles'),
-            onTap: () => _open('https://carto.com/attributions'),
           ),
           ListTile(
             leading: const Icon(Icons.menu_book_outlined),
