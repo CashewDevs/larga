@@ -121,6 +121,8 @@ Settings → **Check for updates** reads the latest GitHub release:
 - **Newer data:** `routes.json` and `fares.json` attached to the release are used right away if their `revision` is higher than the app's. No reinstall needed.
 - **Newer app:** if the release tag (`vX.Y.Z`) is newer than the app's version, the app offers to download the attached `.apk`.
 
+**Signing:** release builds are signed with the key named in `android/key.properties` (git-ignored), which points to a keystore kept outside the repo. Android only installs an update signed with the same key as the installed app. If that keystore or its password is lost, existing users can't update; they would have to uninstall and reinstall. Keep a backup of both.
+
 **To publish a release:**
 
 1. Set `version:` in `pubspec.yaml` and `appVersion` in `lib/core/app_info.dart` to the same `X.Y.Z`. A test checks that they match.
