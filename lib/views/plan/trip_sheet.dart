@@ -289,8 +289,30 @@ class _GuideButton extends StatelessWidget {
   final PlanViewModel vm;
 
   Future<void> _start(BuildContext context) async {
-    final guidance = AppScope.of(context).guidance;
+    final scope = AppScope.of(context);
+    final guidance = scope.guidance;
     final messenger = ScaffoldMessenger.of(context);
+    if (!scope.settings.tripNoticeSeen) {
+      final go = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          icon: const Icon(Icons.navigation_rounded),
+          title: const Text('Larga will follow your trip'),
+          content: const Text(
+            'While a trip is guided, Larga uses your location even when the screen is off or the app is '
+            'closed, to alert you when to para and when you arrive. It stops when you arrive or tap Stop trip. '
+            'Your location stays on your phone.',
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.of(context).pop(false), child: const Text('Not now')),
+            FilledButton(onPressed: () => Navigator.of(context).pop(true), child: const Text('Start trip')),
+          ],
+        ),
+      );
+      if (go != true) return;
+      await scope.settings.markTripNoticeSeen();
+    }
+    await scope.settings.allowLocation();
     final ok = await guidance.start(
       trip,
       destination: vm.toPoint!,

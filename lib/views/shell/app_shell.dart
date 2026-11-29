@@ -8,6 +8,7 @@ import '../plan/plan_screen.dart';
 import '../plan/trip_alert_popup.dart';
 import '../routes/routes_screen.dart';
 import '../settings/settings_screen.dart';
+import 'welcome_screen.dart';
 import '../widgets/press_scale.dart';
 
 /// Bottom navigation (Plan / Routes / Settings). Only the selected tab is on screen;
@@ -61,7 +62,18 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    WidgetsBinding.instance.addPostFrameCallback((_) => AppScope.of(context).location.start());
+    WidgetsBinding.instance.addPostFrameCallback((_) => _welcomeAndLocate());
+  }
+
+  /// First run: explain location use before Android asks for it (Play policy, Data Privacy
+  /// Act). Location starts only once the user allowed it.
+  Future<void> _welcomeAndLocate() async {
+    final scope = AppScope.of(context);
+    if (!scope.settings.welcomed) {
+      final allow = await WelcomeScreen.show(context);
+      await scope.settings.finishWelcome(allowLocation: allow);
+    }
+    if (scope.settings.locationConsent) await scope.location.start();
   }
 
   @override
@@ -75,7 +87,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     // Coming back from the system settings: pick up a newly granted permission / enabled GPS.
-    if (state == AppLifecycleState.resumed) AppScope.of(context).location.start(request: false);
+    final scope = AppScope.of(context);
+    if (state == AppLifecycleState.resumed && scope.settings.locationConsent) scope.location.start(request: false);
   }
 
   void _select(int index) {

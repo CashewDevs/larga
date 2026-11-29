@@ -1,0 +1,7 @@
+{
+  "_comment": "Read by the app at startup (at most once a day). Lets the server addresses change, or a service be turned off with \"\", without an app update, as the OpenStreetMap Nominatim and FOSSGIS usage policies ask. Must stay valid JSON.",
+  "version": 1,
+  "search": "https://nominatim.openstreetmap.org",
+  "walking": "https://routing.openstreetmap.de/routed-foot",
+  "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+}

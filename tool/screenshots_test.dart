@@ -98,10 +98,10 @@ final _sampleVotes = MockClient((_) async {
   );
 });
 
-Future<void> _pumpApp(WidgetTester tester, ThemeMode mode, Size size) async {
+Future<void> _pumpApp(WidgetTester tester, ThemeMode mode, Size size, {bool welcomed = true}) async {
   // Tests draw shadows as solid outlines unless told otherwise.
   debugDisableShadows = false;
-  SharedPreferences.setMockInitialValues({});
+  SharedPreferences.setMockInitialValues({'welcomed_v1': welcomed, 'location_consent': welcomed});
   final prefs = await SharedPreferences.getInstance();
   final routes = RoutesViewModel(RouteRepository(bundle: _FileBundle()));
   await tester.runAsync(routes.load);
@@ -200,6 +200,13 @@ void main() {
       debugDisableShadows = true;
     });
   }
+
+  testWidgets('first run: welcome screen', (tester) async {
+    await _pumpApp(tester, ThemeMode.light, _size, welcomed: false);
+    await shot(tester, '0-welcome-light');
+    await tester.binding.setSurfaceSize(null);
+    debugDisableShadows = true;
+  });
 
   testWidgets('navigation bar on a small phone with large text', (tester) async {
     tester.platformDispatcher.textScaleFactorTestValue = 1.3;

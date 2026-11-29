@@ -156,6 +156,39 @@ class SettingsScreen extends StatelessWidget {
             trailing: const Icon(Icons.open_in_new_rounded),
             onTap: () => _open('$_repoUrl/issues/new?title=${Uri.encodeComponent('Wrong route: ')}'),
           ),
+          ListTile(
+            leading: const IconTile(Icons.edit_location_alt_rounded),
+            title: const Text('Report a map problem'),
+            subtitle: const Text('A missing road or gate? Fix it on OpenStreetMap'),
+            trailing: const Icon(Icons.open_in_new_rounded),
+            onTap: () => _open('https://www.openstreetmap.org/fixthemap'),
+          ),
+        ]),
+      ),
+      _Section(
+        title: 'Privacy & terms',
+        child: Column(children: [
+          ListTile(
+            leading: const IconTile(Icons.privacy_tip_rounded),
+            title: const Text('Privacy policy'),
+            subtitle: const Text('Location stays on your phone'),
+            trailing: const Icon(Icons.open_in_new_rounded),
+            onTap: () => _open(privacyUrl),
+          ),
+          ListTile(
+            leading: const IconTile(Icons.gavel_rounded),
+            title: const Text('Terms of use'),
+            subtitle: const Text('Free, as is; routes are unverified'),
+            trailing: const Icon(Icons.open_in_new_rounded),
+            onTap: () => _open(termsUrl),
+          ),
+          ListTile(
+            leading: const IconTile(Icons.mail_rounded),
+            title: const Text('Contact'),
+            subtitle: const Text('Questions or problems: GitHub issues'),
+            trailing: const Icon(Icons.open_in_new_rounded),
+            onTap: () => _open(contactUrl),
+          ),
         ]),
       ),
       _Section(
@@ -207,8 +240,8 @@ class SettingsScreen extends StatelessWidget {
               icon: const IconTile(Icons.menu_book_rounded),
               title: 'Cebu Jeepneys by John Mercado Lee',
               children: const [
-                InfoText('Some route descriptions were checked against Cebu Jeepneys by John Mercado Lee, '
-                    'licensed CC BY-NC 3.0 (non-commercial use with credit).'),
+                InfoText('Cebu Jeepneys by John Mercado Lee was consulted as a reference while choosing '
+                    'routes. No content from it is copied into Larga.'),
               ],
               linkLabel: 'cebujeepneys.weebly.com',
               linkUrl: 'https://cebujeepneys.weebly.com',

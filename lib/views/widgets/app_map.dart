@@ -5,6 +5,10 @@ import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/app_scope.dart';
+import '../../services/service_config.dart';
+import 'icon_tile.dart';
+import 'info_sheet.dart';
+import 'press_scale.dart';
 
 const cebuCenter = LatLng(10.3157, 123.8954);
 final metroCebuBounds = LatLngBounds(const LatLng(9.95, 123.55), const LatLng(10.75, 124.25));
@@ -54,7 +58,7 @@ class AppMap extends StatelessWidget {
         // User-Agent (userAgentPackageName) and visible attribution; tiles are cached on device.
         TileLayer(
           key: ValueKey(dark),
-          urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+          urlTemplate: ServiceConfigRepository.current.tileUrl,
           maxNativeZoom: 19,
           userAgentPackageName: 'com.akihito0.larga',
           tileBuilder: dark ? _darkTileBuilder : null,
@@ -149,8 +153,7 @@ class MapAttribution extends StatelessWidget {
             shape: const StadiumBorder(),
             clipBehavior: Clip.antiAlias,
             child: InkWell(
-              onTap: () => launchUrl(Uri.parse('https://www.openstreetmap.org/copyright'),
-                  mode: LaunchMode.externalApplication),
+              onTap: () => showMapCredits(context),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 child: Text(
@@ -164,4 +167,34 @@ class MapAttribution extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Map data credit and licence, plus a link to report map errors (FOSSGIS requires it).
+Future<void> showMapCredits(BuildContext context) {
+  Future<void> open(String url) => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+  return showInfoSheet(
+    context,
+    icon: const IconTile(Icons.map_rounded),
+    title: 'Map data',
+    children: [
+      const InfoText('Map data © OpenStreetMap contributors, available under the Open Database License '
+          '(ODbL). Map pictures by the OpenStreetMap Foundation; walking paths by OSRM on FOSSGIS servers.'),
+      const InfoText('See something wrong on the map, like a missing road or gate? Anyone can fix it on '
+          'OpenStreetMap, and the fix reaches every app that uses it.'),
+      PressScale(
+        child: FilledButton.icon(
+          onPressed: () => open('https://www.openstreetmap.org/fixthemap'),
+          icon: const Icon(Icons.edit_location_alt_rounded),
+          label: const Text('Report a map problem'),
+        ),
+      ),
+      PressScale(
+        child: OutlinedButton.icon(
+          onPressed: () => open('https://www.openstreetmap.org/copyright'),
+          icon: const Icon(Icons.copyright_rounded),
+          label: const Text('Copyright and licence'),
+        ),
+      ),
+    ],
+  );
 }

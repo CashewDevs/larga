@@ -86,6 +86,13 @@ Every route keeps `"verified": false` until someone checks it on the street.
 
 **Places:** `tool/build_places.py` builds `assets/data/places.json`, the offline place search (about 24k places) from [Overture Maps Places](https://docs.overturemaps.org/guides/places/). Run `python tool/build_places.py --help` for the one-time download step.
 
+## Online services and their rules
+
+The app uses free servers with usage policies: OpenStreetMap tiles and Nominatim (OSMF), and walking paths on routing.openstreetmap.de (FOSSGIS). Their addresses come from [`config/services.json`](config/services.json). The app reads it from GitHub at most once a day, with a bundled copy in `assets/data/services.json` as the default.
+- **To change a server or switch one off** (set it to `""`), edit `config/services.json` on `main`. The Nominatim policy requires this ability without an app update.
+- **Keep:** an identifying User-Agent, at most 1 request per second, search only on submit (no autocomplete), no offline tile downloads, and visible attribution with a "fix the map" link.
+- **Before any commercial use (e.g. ads):** move the build's road snapping off the OSRM demo server (non-commercial only), and expect to need paid or self-hosted maps if usage grows.
+
 ## Logo and icons
 
 `LargaLogoPainter` (`lib/views/widgets/larga_logo.dart`) is the single source of the logo. To regenerate the icons:

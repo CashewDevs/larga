@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 
 import '../core/app_info.dart';
+import 'service_config.dart';
 
 /// A walking path along the streets.
 class WalkPath {
@@ -22,7 +23,12 @@ class WalkPath {
 class WalkRouteService {
   WalkRouteService({http.Client? client}) : _client = client ?? http.Client();
 
-  static const _base = 'https://routing.openstreetmap.de/routed-foot/route/v1/driving';
+  /// Server from the remote service config (routing.openstreetmap.de by default).
+  static String _service(String service) {
+    final base = ServiceConfigRepository.current.walkingUrl;
+    if (base == null) throw const WalkUnavailableException();
+    return '$base/$service/v1/driving';
+  }
 
   final http.Client _client;
   final _cache = <String, WalkPath>{};
@@ -52,7 +58,7 @@ class WalkRouteService {
     final coords = points.map((p) => '${p.longitude},${p.latitude}').join(';');
     final src = List.generate(sources.length, (i) => i).join(';');
     final dst = List.generate(destinations.length, (i) => sources.length + i).join(';');
-    final uri = Uri.parse('${_base.replaceFirst('/route/', '/table/')}/$coords'
+    final uri = Uri.parse('${_service('table')}/$coords'
         '?sources=$src&destinations=$dst&annotations=distance');
     final response = await _client
         .get(uri, headers: {'User-Agent': 'Larga/$appVersion (+$repoUrl)'})
@@ -67,7 +73,7 @@ class WalkRouteService {
   }
 
   Future<WalkPath> _fetch(LatLng from, LatLng to) async {
-    final uri = Uri.parse('$_base/${from.longitude},${from.latitude};${to.longitude},${to.latitude}'
+    final uri = Uri.parse('${_service('route')}/${from.longitude},${from.latitude};${to.longitude},${to.latitude}'
         '?overview=full&geometries=geojson');
     final response = await _client
         .get(uri, headers: {'User-Agent': 'Larga/$appVersion (+$repoUrl)'})
@@ -95,4 +101,12 @@ class WalkRouteService {
     }
     return WalkPath(points: points, meters: meters);
   }
+}
+
+/// Street walking paths are switched off in the remote service config.
+class WalkUnavailableException implements Exception {
+  const WalkUnavailableException();
+
+  @override
+  String toString() => 'Walking paths are switched off';
 }

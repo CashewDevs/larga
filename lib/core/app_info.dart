@@ -4,6 +4,13 @@ const appVersion = '1.0.0';
 const repoSlug = 'CashewDevs/larga';
 const repoUrl = 'https://github.com/$repoSlug';
 
+/// Public pages (GitHub renders them; the app links to them).
+const privacyUrl = '$repoUrl/blob/main/docs/PRIVACY.md';
+const termsUrl = '$repoUrl/blob/main/docs/TERMS.md';
+
+/// Where people can reach the developer (FOSSGIS asks apps to show a contact).
+const contactUrl = '$repoUrl/issues';
+
 /// Compares dotted versions ("1.10.0" > "1.9.2"); a leading "v" and any "+build" are ignored.
 int compareVersions(String a, String b) {
   List<int> parts(String v) => v

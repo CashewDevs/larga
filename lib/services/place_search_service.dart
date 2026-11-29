@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 
 import '../models/place.dart';
+import 'service_config.dart';
 
 /// Online place search with OpenStreetMap Nominatim, limited to Metro Cebu.
 ///
@@ -31,7 +32,9 @@ class PlaceSearchService {
     if (wait > Duration.zero) await Future<void>.delayed(wait);
     _last = DateTime.now();
 
-    final uri = Uri.https('nominatim.openstreetmap.org', '/search', {
+    final base = ServiceConfigRepository.current.searchUrl;
+    if (base == null) throw PlaceSearchException('Online search is switched off for now.');
+    final uri = Uri.parse('$base/search').replace(queryParameters: {
       'q': q,
       'format': 'jsonv2',
       'limit': '10',

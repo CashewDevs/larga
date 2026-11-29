@@ -609,11 +609,14 @@ class _LocationBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final location = AppScope.of(context).location;
+    final scope = AppScope.of(context);
+    final location = scope.location;
+    final settings = scope.settings;
     return ListenableBuilder(
-      listenable: location,
+      listenable: Listenable.merge([location, settings]),
       builder: (context, _) {
         final (String, String)? content = switch (location.status) {
+          _ when !settings.locationConsent => ('Use your location to plan from where you are', 'Allow'),
           LocationStatus.serviceDisabled => ('Location (GPS) is turned off', 'Turn on'),
           LocationStatus.denied => ('Larga needs location to show where you are', 'Allow'),
           LocationStatus.deniedForever => ('Location is blocked for Larga', 'Settings'),
@@ -634,7 +637,11 @@ class _LocationBanner extends StatelessWidget {
                   key: ValueKey(location.status),
                   message: content.$1,
                   action: content.$2,
-                  onAction: location.fix,
+                  onAction: () async {
+                    // Tapping Allow is the consent; Android then asks for the permission.
+                    await settings.allowLocation();
+                    await location.fix();
+                  },
                 ),
         );
       },

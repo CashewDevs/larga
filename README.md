@@ -41,7 +41,7 @@ When a new version or new routes come out, go to **Settings → Check for update
   - walking directions along the streets
   - the "more places online" search
   - checking for updates
-- **Your privacy:** there is no account and no tracking. Your location stays on your phone. The only exception is that a walking direction sends its start and end points to the routing service that draws the path.
+- **Your privacy:** there is no account and no tracking. Your location stays on your phone. The only exception is that a walking direction sends its start and end points to the routing service that draws the path. Details: [privacy policy](docs/PRIVACY.md).
 
 ## Is a route right? Vote on it
 
@@ -62,5 +62,7 @@ Every route has its own page on GitHub where riders vote 👍 ("it rides like th
 ## Credits
 
 Map and route data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Place search from [Overture Maps](https://overturemaps.org). Route reference from [Cebu Jeepneys](https://cebujeepneys.weebly.com) by John Mercado Lee. Full details in [NOTICE.md](NOTICE.md).
+
+[Privacy policy](docs/PRIVACY.md) · [Terms of use](docs/TERMS.md) · Questions: [GitHub issues](https://github.com/CashewDevs/larga/issues)
 
 Larga is open source under the [MIT license](LICENSE).
