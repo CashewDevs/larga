@@ -222,6 +222,27 @@ void main() {
     });
   });
 
+  group('one ride', () {
+    test('a one-ride trip may ask for a longer walk (up to 900 m)', () {
+      final planner = TripPlanner([line('N1', south, corner)], fares);
+      // ~740 m east of the line at both ends: too far for a transfer trip, fine for one ride.
+      final trips = planner.plan(const LatLng(10.301, 123.9068), const LatLng(10.335, 123.9068));
+      expect(trips.single.codes, ['N1']);
+      expect(trips.single.walks.first.meters, greaterThan(600));
+    });
+
+    test('an extra jeep to save a short walk is dropped', () {
+      final planner = TripPlanner([
+        line('N1', south, corner),
+        // A short feeder from the start toward N1.
+        line('F1', const LatLng(10.3012, 123.9045), const LatLng(10.3012, 123.9003)),
+      ], fares);
+      final trips = planner.plan(const LatLng(10.3012, 123.9045), const LatLng(10.335, 123.9005));
+      expect(trips.first.codes, ['N1']);
+      expect(trips.any((t) => t.codes.join() == 'F1N1'), isFalse);
+    });
+  });
+
   group('two transfers', () {
     // N1 north, E1 east, then N3 north again from E1's east end.
     const northEast = LatLng(10.38, 123.94);

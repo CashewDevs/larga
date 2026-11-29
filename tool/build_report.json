@@ -19,7 +19,18 @@
   "52-guba: OSM relation 14140743 has gaps [(12, 74), (13, 255)]",
   "52-guba: path reversed to run Fuente Osmeña Circle -> Guba"
  ],
- "off_path": [],
+ "off_path": [
+  {
+   "direction": "42E-itpark",
+   "landmark": "Pardo",
+   "distance_m": 335
+  },
+  {
+   "direction": "42E-talisay",
+   "landmark": "Pardo",
+   "distance_m": 345
+  }
+ ],
  "stats": [
   {
    "direction": "01B-pier",
@@ -772,6 +783,22 @@
    "points": 65,
    "stops": 0,
    "km": 14.59
+  },
+  {
+   "direction": "42E-itpark",
+   "source": "osrm",
+   "points_raw": 714,
+   "points": 70,
+   "stops": 0,
+   "km": 17.12
+  },
+  {
+   "direction": "42E-talisay",
+   "source": "osrm",
+   "points_raw": 788,
+   "points": 91,
+   "stops": 0,
+   "km": 18.3
   },
   {
    "direction": "52-fuente",

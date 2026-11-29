@@ -316,6 +316,41 @@
       "lat": 10.4223,
       "lng": 123.9982,
       "q": "Liloan, Cebu"
+    },
+    "Talisay City College": {
+      "lat": 10.24299,
+      "lng": 123.84827,
+      "q": "Talisay City College, Talisay, Cebu"
+    },
+    "Dumlog, Talisay": {
+      "lat": 10.245,
+      "lng": 123.83955,
+      "q": "Dumlog, Talisay, Cebu"
+    },
+    "San Isidro, Talisay": {
+      "lat": 10.25988,
+      "lng": 123.84037,
+      "q": "San Isidro, Talisay, Cebu"
+    },
+    "Tabunok, Talisay": {
+      "lat": 10.2633,
+      "lng": 123.83905,
+      "q": "Tabunok, Talisay, Cebu"
+    },
+    "Salvador Extension": {
+      "lat": 10.30117,
+      "lng": 123.87836,
+      "q": "Salvador Extension, Cebu City"
+    },
+    "M. Velez Street": {
+      "lat": 10.31671,
+      "lng": 123.88818,
+      "q": "M. Velez Street, Cebu City"
+    },
+    "Escario Street": {
+      "lat": 10.31689,
+      "lng": 123.89277,
+      "q": "Escario Street, Cebu City"
     }
   },
   "routes": [
@@ -1343,6 +1378,70 @@
           "osm_graph": true,
           "from": "Liloan",
           "to": "SM City J Mall"
+        }
+      ]
+    },
+    {
+      "code": "42E",
+      "name": "Talisay – IT Park",
+      "type": "modern",
+      "references": [
+        "news-freeman-2021-12-13"
+      ],
+      "landmarks": [
+        "Dumlog, Talisay",
+        "San Isidro, Talisay",
+        "Tabunok, Talisay",
+        "Bulacao",
+        "Pardo",
+        "Basak",
+        "Punta Princesa",
+        "Salvador Extension",
+        "Banawa",
+        "M. Velez Street",
+        "Escario Street",
+        "JY Square Mall"
+      ],
+      "directions": [
+        {
+          "id": "42E-itpark",
+          "headsign": "to IT Park",
+          "osm_relation": null,
+          "from": "Talisay City College",
+          "to": "Cebu IT Park",
+          "osrm_via": [
+            "Talisay City College",
+            "Dumlog, Talisay",
+            "San Isidro, Talisay",
+            "Bulacao",
+            "Punta Princesa",
+            "Salvador Extension",
+            "Banawa",
+            "M. Velez Street",
+            "Escario Street",
+            "JY Square Mall",
+            "Cebu IT Park"
+          ]
+        },
+        {
+          "id": "42E-talisay",
+          "headsign": "to Talisay",
+          "osm_relation": null,
+          "from": "Cebu IT Park",
+          "to": "Talisay City College",
+          "osrm_via": [
+            "Cebu IT Park",
+            "JY Square Mall",
+            "Escario Street",
+            "M. Velez Street",
+            "Banawa",
+            "Salvador Extension",
+            "Punta Princesa",
+            "Bulacao",
+            "San Isidro, Talisay",
+            "Dumlog, Talisay",
+            "Talisay City College"
+          ]
         }
       ]
     },

@@ -26,6 +26,9 @@ class PlannerConfig {
     this.sideTolerance = 5,
     this.landmarkSideMin = 15,
     this.terminalRadius = 300,
+    this.maxWalkOneRide = 900,
+    this.oneRideSlack = 20 * 60,
+    this.oneRideKeep = 2,
   });
 
   /// Paths are resampled to points this far apart (metres).
@@ -72,6 +75,15 @@ class PlannerConfig {
   /// Boarding within this many metres of a route's start counts as boarding at its
   /// terminal (where jeeps leave nearly empty).
   final double terminalRadius;
+
+  /// One-ride trips may ask for a longer walk at either end (metres): riders often walk
+  /// ten minutes to skip a transfer.
+  final double maxWalkOneRide;
+
+  /// The best [oneRideKeep] one-ride trips stay in the results when they are at most
+  /// this many seconds slower than the fastest trip.
+  final double oneRideSlack;
+  final int oneRideKeep;
 
   double walkSeconds(double meters) => meters * walkDetour / walkSpeed;
   double rideSeconds(double meters) => meters / jeepSpeed;
@@ -127,17 +139,18 @@ class TripPlanner {
     final ox = _proj.x(from), oy = _proj.y(from);
     final dx = _proj.x(to), dy = _proj.y(to);
 
-    final reaches = [for (final line in _lines) _Reach.compute(line, ox, oy, dx, dy, c)];
+    final reaches = [for (final line in _lines) _Reach.compute(line, ox, oy, dx, dy, c, c.maxWalk)];
 
     final options = <TripOption>[];
 
-    // Direct trips: best board/alight pair on each direction.
-    for (final r in reaches) {
+    // Direct trips: best board/alight pair on each direction, with the longer walk limit.
+    for (final line in _lines) {
+      final r = _Reach.compute(line, ox, oy, dx, dy, c, c.maxWalkOneRide);
       if (!r.canBoard || !r.canAlight) continue;
       var best = double.infinity;
       var bestM = -1;
       for (var m = 0; m < r.line.length; m++) {
-        if (r.walkD[m] > c.maxWalk || r.g[m].isInfinite) continue;
+        if (r.walkD[m] > c.maxWalkOneRide || r.g[m].isInfinite) continue;
         final cost = r.g[m] + c.walkSeconds(r.walkD[m]);
         if (cost < best) {
           best = cost;
@@ -166,7 +179,10 @@ class TripPlanner {
     }
     final directs = {for (final o in byKey.values) if (o.transfers == 0) o.key: o};
     bool beatenByDirect(TripOption t) =>
-        t.codes.any((code) => (directs[code]?.totalSeconds ?? double.infinity) <= t.totalSeconds) ||
+        // One of its jeeps goes all the way and is at most a transfer's worth slower: an
+        // extra jeep (and fare) to save a short walk isn't worth it.
+        t.codes.any((code) =>
+            (directs[code]?.totalSeconds ?? double.infinity) <= t.totalSeconds + c.transferPenalty) ||
         // A direct trip at least as fast, as cheap and with as little walking.
         directs.values.any((d) =>
             d.totalSeconds <= t.totalSeconds && d.fare <= t.fare && d.walkMeters <= t.walkMeters);
@@ -174,7 +190,21 @@ class TripPlanner {
       for (final o in byKey.values)
         if (o.transfers == 0 || (!beatenByDirect(o) && (o.transfers < 2 || o.totalSeconds < fewer))) o,
     ];
-    return sortTrips(kept, TripSort.fastest).take(c.maxOptions).toList();
+    final top = sortTrips(kept, TripSort.fastest).take(c.maxOptions).toList();
+    if (top.isEmpty) return top;
+
+    // One ride beats two for most riders even when it's a little slower: keep the best
+    // one-ride trips in the list, in place of the slowest transfers.
+    final limit = top.first.totalSeconds + c.oneRideSlack;
+    final oneRides = sortTrips([for (final o in kept) if (o.transfers == 0 && o.totalSeconds <= limit) o], TripSort.fastest)
+        .take(c.oneRideKeep);
+    for (final o in oneRides) {
+      if (top.contains(o)) continue;
+      final drop = top.lastIndexWhere((t) => t.transfers > 0);
+      if (drop < 0) break;
+      top[drop] = o;
+    }
+    return sortTrips(top, TripSort.fastest);
   }
 
   /// Three jeeps: one boarded near the origin, any jeep in the middle, and one that gets
@@ -638,15 +668,15 @@ class _Line {
 class _Reach {
   _Reach(this.line, this.walkD, this.g, this.gFrom, this.h, this.hTo, this.canBoard, this.canAlight);
 
-  factory _Reach.compute(_Line line, double ox, double oy, double dx, double dy, PlannerConfig c) {
+  factory _Reach.compute(_Line line, double ox, double oy, double dx, double dy, PlannerConfig c, double maxWalk) {
     final n = line.length;
     final walkO = Float64List(n), walkD = Float64List(n);
     var canBoard = false, canAlight = false;
     for (var i = 0; i < n; i++) {
       walkO[i] = hypot(line.x[i] - ox, line.y[i] - oy);
       walkD[i] = hypot(line.x[i] - dx, line.y[i] - dy);
-      canBoard |= walkO[i] <= c.maxWalk;
-      canAlight |= walkD[i] <= c.maxWalk;
+      canBoard |= walkO[i] <= maxWalk;
+      canAlight |= walkD[i] <= maxWalk;
     }
     final g = Float64List(n)..fillRange(0, n, double.infinity);
     final gFrom = Int32List(n)..fillRange(0, n, -1);
@@ -660,7 +690,7 @@ class _Reach {
       var k = 0;
       for (var i = 0; i < n; i++) {
         while (k < n && cum[k] <= cum[i] - c.minRide) {
-          if (walkO[k] <= c.maxWalk) {
+          if (walkO[k] <= maxWalk) {
             final v = c.walkSeconds(walkO[k]) - c.rideSeconds(cum[k]);
             if (v < best) {
               best = v;
@@ -681,7 +711,7 @@ class _Reach {
       var m = n - 1;
       for (var j = n - 1; j >= 0; j--) {
         while (m >= 0 && cum[m] >= cum[j] + c.minRide) {
-          if (walkD[m] <= c.maxWalk) {
+          if (walkD[m] <= maxWalk) {
             final v = c.rideSeconds(cum[m]) + c.walkSeconds(walkD[m]);
             if (v < best) {
               best = v;
