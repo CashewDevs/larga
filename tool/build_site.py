@@ -27,6 +27,8 @@ SITE = "https://cashewdevs.github.io/lugar-lang/"
 REPO = "https://github.com/CashewDevs/lugar-lang"
 RELEASES = REPO + "/releases/latest"
 NAME = "Lugar Lang"
+# Google Search Console ownership check (URL-prefix property for SITE). Must stay on the home page.
+GOOGLE_VERIFICATION = "zv6xYDwEDwpi_XYIf7QhFeXEc46QscZW4TrBhew_gkY"
 
 e = html.escape
 
@@ -102,7 +104,7 @@ def svg_line(route, width=640, height=360, pad=24):
             + "".join(parts) + "</svg>")
 
 
-def page(title, description, path, body, *, json_ld=None, image="assets/og.png"):
+def page(title, description, path, body, *, json_ld=None, image="assets/og.png", head=""):
     url = SITE + path
     depth = path.count("/")
     base = "../" * depth
@@ -126,7 +128,7 @@ def page(title, description, path, body, *, json_ld=None, image="assets/og.png")
 <link rel="icon" href="{base}assets/logo.svg" type="image/svg+xml">
 <link rel="alternate" type="text/plain" href="{SITE}llms.txt" title="Summary for AI assistants">
 <link rel="stylesheet" href="{base}assets/site.css">
-{ld}
+{head}{ld}
 </head>
 <body>
 <header class="top"><a class="brand" href="{base}index.html"><img src="{base}assets/logo.svg" alt="" width="32" height="32"><span>{NAME}</span></a>
@@ -264,7 +266,9 @@ def home(data, fares, version):
     title = f"{NAME}: Cebu jeepney routes and trip planner app"
     desc = ("Free Android app for riding jeepneys in Metro Cebu: which jeep code to ride, where to wait, where to "
             f"para and the fare. {count} routes, works offline, open source.")
-    return page(title, desc, "index.html", body, json_ld=[app_ld, faq_ld])
+    verify = f'<meta name="google-site-verification" content="{GOOGLE_VERIFICATION}">
+'
+    return page(title, desc, "index.html", body, json_ld=[app_ld, faq_ld], head=verify)
 
 
 def routes_index(data, descs):
