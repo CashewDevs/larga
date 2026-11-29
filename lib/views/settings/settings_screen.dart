@@ -126,6 +126,13 @@ class SettingsScreen extends StatelessWidget {
             onTap: () => _open('https://www.openstreetmap.org/copyright'),
           ),
           ListTile(
+            leading: const Icon(Icons.storefront_outlined),
+            title: const Text('Overture Maps Foundation'),
+            subtitle: const Text('Offline place search (Overture Maps Places: Meta, Microsoft, Foursquare, '
+                'AllThePlaces), CDLA Permissive 2.0'),
+            onTap: () => _open('https://docs.overturemaps.org/attribution/'),
+          ),
+          ListTile(
             leading: const Icon(Icons.menu_book_outlined),
             title: const Text('Cebu Jeepneys by John Mercado Lee'),
             subtitle: const Text('Route reference, CC BY-NC 3.0'),

@@ -6,6 +6,7 @@ import 'core/app_scope.dart';
 import 'services/data_cache.dart';
 import 'services/fare_repository.dart';
 import 'services/location_service.dart';
+import 'services/place_repository.dart';
 import 'services/place_search_service.dart';
 import 'services/route_repository.dart';
 import 'services/settings_service.dart';
@@ -35,6 +36,7 @@ Future<void> main() async {
     updates: UpdateViewModel(service: UpdateService(), routes: routes, fares: fares),
     guidance: TripGuidanceViewModel(location: location, alerts: TripAlertService()),
     placeSearch: PlaceSearchService(),
+    places: PlaceRepository(),
     child: const LargaApp(),
   ));
 }

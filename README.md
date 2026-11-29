@@ -21,6 +21,8 @@ flutter run
 
 `tool/build_routes.py` (Python 3, standard library only) builds `assets/data/routes.json` from OpenStreetMap (Overpass), OSRM and Nominatim. See the script's `--help`.
 
+`tool/build_places.py` builds `assets/data/places.json`, the offline place search (about 24k Metro Cebu places from [Overture Maps Places](https://docs.overturemaps.org/guides/places/), free and open, no API key). Run `python tool/build_places.py --help` for the download step.
+
 [docs/ROUTES.md](docs/ROUTES.md) lists every route direction with its length, landmarks and a link to the OpenStreetMap relation it comes from, for checking routes one by one.
 
 Every build stamps a higher `revision`; for `assets/data/fares.json`, raise `revision` by hand whenever the rates change.

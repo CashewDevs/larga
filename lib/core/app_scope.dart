@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../services/place_repository.dart';
 import '../services/place_search_service.dart';
 import '../viewmodels/fares_view_model.dart';
 import '../viewmodels/location_view_model.dart';
@@ -20,6 +21,7 @@ class AppScope extends InheritedWidget {
     required this.updates,
     required this.guidance,
     required this.placeSearch,
+    this.places,
     required super.child,
   });
 
@@ -38,6 +40,9 @@ class AppScope extends InheritedWidget {
 
   /// Online place search (Nominatim); one instance so its rate limit and cache are shared.
   final PlaceSearchService placeSearch;
+
+  /// Bundled offline place directory (Overture Maps Places), loaded on first search.
+  final PlaceRepository? places;
 
   static AppScope of(BuildContext context) {
     final scope = context.getInheritedWidgetOfExactType<AppScope>();

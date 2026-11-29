@@ -6,7 +6,8 @@ import '../../models/place.dart';
 import '../../viewmodels/place_search_view_model.dart';
 import '../widgets/press_scale.dart';
 
-/// Full-screen place picker: landmarks on jeep routes as you type, OpenStreetMap search on submit.
+/// Full-screen place picker: landmarks on jeep routes and bundled places as you type,
+/// OpenStreetMap search on submit.
 class PlaceSearchScreen extends StatefulWidget {
   const PlaceSearchScreen({super.key, required this.title, required this.allowMyLocation});
 
@@ -30,7 +31,11 @@ class _PlaceSearchScreenState extends State<PlaceSearchScreen> {
   void initState() {
     super.initState();
     final scope = AppScope.of(context);
-    _vm = PlaceSearchViewModel(landmarks: scope.routes.data?.landmarks ?? const [], service: scope.placeSearch);
+    _vm = PlaceSearchViewModel(
+      landmarks: scope.routes.data?.landmarks ?? const [],
+      service: scope.placeSearch,
+      directory: scope.places?.load(),
+    );
   }
 
   @override
@@ -121,8 +126,16 @@ class _PlaceSearchScreenState extends State<PlaceSearchScreen> {
           subtitle: p.subtitle,
           onTap: () => _pick(p),
         ).poppyIn(i++),
+      if (_vm.places.isNotEmpty) const _Header('Places').poppyIn(i++),
+      for (final p in _vm.places)
+        _PlaceTile(
+          icon: Icons.storefront_rounded,
+          title: p.name,
+          subtitle: p.subtitle,
+          onTap: () => _pick(p),
+        ).poppyIn(i++),
       if (q.length >= 2) ...[
-        const _Header('Places on OpenStreetMap'),
+        const _Header('More places online (OpenStreetMap)'),
         switch (_vm.onlineState) {
           OnlineSearchState.idle => _PlaceTile(
               icon: Icons.travel_explore_rounded,
