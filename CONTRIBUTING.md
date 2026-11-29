@@ -69,6 +69,11 @@ python tool/build_routes.py --help
 
 Always run a full build before committing. `build --only CODE` writes a routes.json with only those routes.
 
+**Older relations with gaps:** many older Cebu relations hold both directions in one unordered set of ways, with gaps. Set `"osm_graph": true` on those directions. The builder then:
+- turns the ways into a small road network, respecting `forward`/`backward` roles;
+- finds the path between the direction's `from` and `to` landmarks;
+- road-snaps the gaps with OSRM. The build report lists every bridged gap.
+
 **To fix a wrong route:**
 - Best: fix the route relation on [openstreetmap.org](https://www.openstreetmap.org), then rebuild. That fixes it for every app that uses OpenStreetMap.
 - Otherwise: point the route to a better relation, or adjust its landmarks, in `tool/routes_seed.json`.

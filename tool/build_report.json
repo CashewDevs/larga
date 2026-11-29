@@ -1,5 +1,21 @@
 {
  "warnings": [
+  "12G-sm: bridged gaps in relation 3203041 with OSRM: [37, 55, 205] m",
+  "12G-labangon: bridged gaps in relation 3203041 with OSRM: [95, 36, 40, 92, 204, 676] m",
+  "12I-puntaprincesa: bridged gaps in relation 3203115 with OSRM: [204] m",
+  "12I-sm: bridged gaps in relation 3203115 with OSRM: [204] m",
+  "17B-carbon: bridged gaps in relation 3177015 with OSRM: [53, 161, 109, 164] m",
+  "17B-apas: bridged gaps in relation 3177015 with OSRM: [102, 252, 133] m",
+  "17C-carbon: bridged gaps in relation 3203945 with OSRM: [829] m",
+  "17C-apas: bridged gaps in relation 3203945 with OSRM: [84] m",
+  "17D-carbon: bridged gaps in relation 3204007 with OSRM: [161, 109, 455] m",
+  "17D-apas: bridged gaps in relation 3204007 with OSRM: [133] m",
+  "21D-pacific: bridged gaps in relation 3210109 with OSRM: [206, 27] m",
+  "21D-pburgos: bridged gaps in relation 3210109 with OSRM: [84, 146, 87, 63] m",
+  "22I-mandaue: bridged gaps in relation 3207277 with OSRM: [227] m",
+  "22I-countrymall: bridged gaps in relation 3207277 with OSRM: [164] m",
+  "25-liloan: bridged gaps in relation 3279746 with OSRM: [27, 455] m",
+  "25-mandaue: bridged gaps in relation 3279746 with OSRM: [455, 146] m",
   "52-guba: OSM relation 14140743 has gaps [(12, 74), (13, 255)]",
   "52-guba: path reversed to run Fuente Osmeña Circle -> Guba"
  ],
@@ -502,6 +518,54 @@
    "km": 7.82
   },
   {
+   "direction": "12D-colon",
+   "source": "osm",
+   "points_raw": 149,
+   "points": 29,
+   "stops": 0,
+   "km": 3.77
+  },
+  {
+   "direction": "12D-puntaprincesa",
+   "source": "osm",
+   "points_raw": 149,
+   "points": 29,
+   "stops": 0,
+   "km": 3.77
+  },
+  {
+   "direction": "12G-sm",
+   "source": "osm",
+   "points_raw": 211,
+   "points": 31,
+   "stops": 0,
+   "km": 6.33
+  },
+  {
+   "direction": "12G-labangon",
+   "source": "osm",
+   "points_raw": 236,
+   "points": 56,
+   "stops": 0,
+   "km": 7.36
+  },
+  {
+   "direction": "12I-puntaprincesa",
+   "source": "osm",
+   "points_raw": 266,
+   "points": 41,
+   "stops": 0,
+   "km": 7.3
+  },
+  {
+   "direction": "12I-sm",
+   "source": "osm",
+   "points_raw": 287,
+   "points": 47,
+   "stops": 0,
+   "km": 7.67
+  },
+  {
    "direction": "12L-ayala",
    "source": "osrm",
    "points_raw": 279,
@@ -550,6 +614,54 @@
    "km": 10.58
   },
   {
+   "direction": "17B-carbon",
+   "source": "osm",
+   "points_raw": 344,
+   "points": 46,
+   "stops": 0,
+   "km": 8.52
+  },
+  {
+   "direction": "17B-apas",
+   "source": "osm",
+   "points_raw": 376,
+   "points": 54,
+   "stops": 0,
+   "km": 10.25
+  },
+  {
+   "direction": "17C-carbon",
+   "source": "osm",
+   "points_raw": 330,
+   "points": 46,
+   "stops": 0,
+   "km": 9.32
+  },
+  {
+   "direction": "17C-apas",
+   "source": "osm",
+   "points_raw": 379,
+   "points": 48,
+   "stops": 0,
+   "km": 9.5
+  },
+  {
+   "direction": "17D-carbon",
+   "source": "osm",
+   "points_raw": 342,
+   "points": 46,
+   "stops": 0,
+   "km": 8.52
+  },
+  {
+   "direction": "17D-apas",
+   "source": "osm",
+   "points_raw": 364,
+   "points": 44,
+   "stops": 0,
+   "km": 9.33
+  },
+  {
    "direction": "20A-pacific",
    "source": "osm",
    "points_raw": 311,
@@ -582,6 +694,22 @@
    "km": 12.36
   },
   {
+   "direction": "21D-pacific",
+   "source": "osm",
+   "points_raw": 310,
+   "points": 52,
+   "stops": 0,
+   "km": 9.24
+  },
+  {
+   "direction": "21D-pburgos",
+   "source": "osm",
+   "points_raw": 347,
+   "points": 47,
+   "stops": 0,
+   "km": 8.78
+  },
+  {
    "direction": "22A-cebu",
    "source": "osm",
    "points_raw": 331,
@@ -612,6 +740,38 @@
    "points": 52,
    "stops": 29,
    "km": 9.4
+  },
+  {
+   "direction": "22I-mandaue",
+   "source": "osm",
+   "points_raw": 270,
+   "points": 31,
+   "stops": 0,
+   "km": 4.44
+  },
+  {
+   "direction": "22I-countrymall",
+   "source": "osm",
+   "points_raw": 263,
+   "points": 29,
+   "stops": 0,
+   "km": 4.76
+  },
+  {
+   "direction": "25-liloan",
+   "source": "osm",
+   "points_raw": 583,
+   "points": 58,
+   "stops": 0,
+   "km": 14.46
+  },
+  {
+   "direction": "25-mandaue",
+   "source": "osm",
+   "points_raw": 566,
+   "points": 65,
+   "stops": 0,
+   "km": 14.59
   },
   {
    "direction": "52-fuente",

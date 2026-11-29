@@ -306,6 +306,16 @@
       "lng": 123.98841,
       "q": "Mactan Economic Zone 1, Lapu-Lapu City",
       "note": "OSM MI-04B line end; not in Nominatim"
+    },
+    "Apas": {
+      "lat": 10.3406,
+      "lng": 123.9064,
+      "q": "Apas, Cebu City"
+    },
+    "Liloan": {
+      "lat": 10.4223,
+      "lng": 123.9982,
+      "q": "Liloan, Cebu"
     }
   },
   "routes": [
@@ -968,6 +978,75 @@
       ]
     },
     {
+      "code": "12D",
+      "name": "Punta Princesa – Downtown",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "12D-colon",
+          "headsign": "to Colon",
+          "osm_relation": 3203006,
+          "osm_graph": true,
+          "from": "Punta Princesa",
+          "to": "Colon Street"
+        },
+        {
+          "id": "12D-puntaprincesa",
+          "headsign": "to Punta Princesa",
+          "osm_relation": 3203006,
+          "osm_graph": true,
+          "from": "Colon Street",
+          "to": "Punta Princesa"
+        }
+      ]
+    },
+    {
+      "code": "12G",
+      "name": "Labangon – Colon – Pier – SM",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "12G-sm",
+          "headsign": "to SM City Cebu",
+          "osm_relation": 3203041,
+          "osm_graph": true,
+          "from": "Labangon",
+          "to": "SM City Cebu"
+        },
+        {
+          "id": "12G-labangon",
+          "headsign": "to Labangon",
+          "osm_relation": 3203041,
+          "osm_graph": true,
+          "from": "SM City Cebu",
+          "to": "Labangon"
+        }
+      ]
+    },
+    {
+      "code": "12I",
+      "name": "SM – Downtown – Punta Princesa",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "12I-puntaprincesa",
+          "headsign": "to Punta Princesa",
+          "osm_relation": 3203115,
+          "osm_graph": true,
+          "from": "SM City Cebu",
+          "to": "Punta Princesa"
+        },
+        {
+          "id": "12I-sm",
+          "headsign": "to SM City Cebu",
+          "osm_relation": 3203115,
+          "osm_graph": true,
+          "from": "Punta Princesa",
+          "to": "SM City Cebu"
+        }
+      ]
+    },
+    {
       "code": "12L",
       "name": "Labangon – Ayala",
       "type": "traditional",
@@ -1046,6 +1125,75 @@
       ]
     },
     {
+      "code": "17B",
+      "name": "Apas – Lahug – Carbon",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "17B-carbon",
+          "headsign": "to Carbon",
+          "osm_relation": 3177015,
+          "osm_graph": true,
+          "from": "Apas",
+          "to": "Carbon Market"
+        },
+        {
+          "id": "17B-apas",
+          "headsign": "to Apas",
+          "osm_relation": 3177015,
+          "osm_graph": true,
+          "from": "Carbon Market",
+          "to": "Apas"
+        }
+      ]
+    },
+    {
+      "code": "17C",
+      "name": "Apas – Lahug – Carbon (via Ramos, San Nicolas)",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "17C-carbon",
+          "headsign": "to Carbon",
+          "osm_relation": 3203945,
+          "osm_graph": true,
+          "from": "Apas",
+          "to": "Carbon Market"
+        },
+        {
+          "id": "17C-apas",
+          "headsign": "to Apas",
+          "osm_relation": 3203945,
+          "osm_graph": true,
+          "from": "Carbon Market",
+          "to": "Apas"
+        }
+      ]
+    },
+    {
+      "code": "17D",
+      "name": "Apas – Lahug – Carbon (via Escario, Jones, San Nicolas)",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "17D-carbon",
+          "headsign": "to Carbon",
+          "osm_relation": 3204007,
+          "osm_graph": true,
+          "from": "Apas",
+          "to": "Carbon Market"
+        },
+        {
+          "id": "17D-apas",
+          "headsign": "to Apas",
+          "osm_relation": 3204007,
+          "osm_graph": true,
+          "from": "Carbon Market",
+          "to": "Apas"
+        }
+      ]
+    },
+    {
       "code": "20A",
       "name": "Ayala – Pacific Mall (Mandaue)",
       "type": "traditional",
@@ -1082,6 +1230,29 @@
           "id": "21A-cathedral",
           "headsign": "to Cathedral",
           "osm_relation": 21241576,
+          "from": "Pacific Mall Mandaue",
+          "to": "Cebu Metropolitan Cathedral"
+        }
+      ]
+    },
+    {
+      "code": "21D",
+      "name": "P. Burgos – Pacific Mall (Mandaue)",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "21D-pacific",
+          "headsign": "to Pacific Mall",
+          "osm_relation": 3210109,
+          "osm_graph": true,
+          "from": "Cebu Metropolitan Cathedral",
+          "to": "Pacific Mall Mandaue"
+        },
+        {
+          "id": "21D-pburgos",
+          "headsign": "to P. Burgos",
+          "osm_relation": 3210109,
+          "osm_graph": true,
           "from": "Pacific Mall Mandaue",
           "to": "Cebu Metropolitan Cathedral"
         }
@@ -1126,6 +1297,52 @@
           "osm_relation": 3208008,
           "from": "Cebu Metropolitan Cathedral",
           "to": "Ouano, Mandaue"
+        }
+      ]
+    },
+    {
+      "code": "22I",
+      "name": "Country Mall – Mandaue City",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "22I-mandaue",
+          "headsign": "to Mandaue City",
+          "osm_relation": 3207277,
+          "osm_graph": true,
+          "from": "Gaisano Country Mall",
+          "to": "Mandaue City Hall"
+        },
+        {
+          "id": "22I-countrymall",
+          "headsign": "to Country Mall",
+          "osm_relation": 3207277,
+          "osm_graph": true,
+          "from": "Mandaue City Hall",
+          "to": "Gaisano Country Mall"
+        }
+      ]
+    },
+    {
+      "code": "25",
+      "name": "Mandaue – Liloan (via Makro)",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "25-liloan",
+          "headsign": "to Liloan",
+          "osm_relation": 3279746,
+          "osm_graph": true,
+          "from": "SM City J Mall",
+          "to": "Liloan"
+        },
+        {
+          "id": "25-mandaue",
+          "headsign": "to Mandaue",
+          "osm_relation": 3279746,
+          "osm_graph": true,
+          "from": "Liloan",
+          "to": "SM City J Mall"
         }
       ]
     },

@@ -16,6 +16,7 @@ import argparse
 import csv
 import datetime
 import hashlib
+import heapq
 import json
 import math
 import os
@@ -363,6 +364,101 @@ def osrm_path(points):
     return [(c[1], c[0]) for c in data["routes"][0]["geometry"]["coordinates"]]
 
 
+GRAPH_JOIN_M = 25.0  # way ends this close to another way are simply joined
+GRAPH_BRIDGE_M = 1500.0  # gaps up to this long are bridged (and road-snapped with OSRM)
+GRAPH_BRIDGE_COST = 4.0  # a bridged metre costs this much, so real ways win
+
+
+def relation_graph_path(rel_id, origin, terminus, report, direction_id):
+    """One direction through a relation whose ways are unordered or have gaps.
+
+    Older (PTv1) relations hold both directions in one unordered set of ways: role
+    "forward"/"backward" ways are used in one direction only, others both ways. The ways
+    become a small directed graph, gaps between way ends become penalised "bridge" edges,
+    and the cheapest path from the point nearest [origin] to the point nearest [terminus]
+    is the route. Bridges longer than GRAPH_JOIN_M are then road-snapped with OSRM.
+    """
+    data = overpass(_relation_query(rel_id))
+    rel = [el for el in data.get("elements", []) if el["type"] == "relation"][0]
+    index, coords, adj = {}, [], {}
+
+    def node(lat, lon):
+        key = (round(lat, 7), round(lon, 7))
+        if key not in index:
+            index[key] = len(coords)
+            coords.append((lat, lon))
+        return index[key]
+
+    def edge(a, b, w, bridge=False):
+        adj.setdefault(a, []).append((b, w, bridge))
+
+    ways = []
+    for m in rel.get("members", []):
+        if m["type"] != "way" or "geometry" not in m or m.get("role", "") in STOP_ROLES:
+            continue
+        ids = [node(g["lat"], g["lon"]) for g in m["geometry"]]
+        role = m.get("role", "")
+        for a, b in zip(ids, ids[1:]):
+            w = haversine(coords[a], coords[b])
+            if role != "backward":
+                edge(a, b, w)
+            if role != "forward":
+                edge(b, a, w)
+        ways.append(ids)
+
+    # Bridges: from each way end to the nearest point of every other way within reach.
+    for wi, ids in enumerate(ways):
+        for end in (ids[0], ids[-1]):
+            for wj, other in enumerate(ways):
+                if wi == wj:
+                    continue
+                d, k = min((haversine(coords[end], coords[k]), k) for k in other)
+                if 0 < d <= GRAPH_BRIDGE_M:
+                    w = d if d <= GRAPH_JOIN_M else d * GRAPH_BRIDGE_COST
+                    edge(end, k, w, d > GRAPH_JOIN_M)
+                    edge(k, end, w, d > GRAPH_JOIN_M)
+
+    def nearest(p):
+        return min(range(len(coords)), key=lambda i: haversine(coords[i], p))
+
+    start, goal = nearest(origin), nearest(terminus)
+    dist, prev = {start: 0.0}, {}
+    queue = [(0.0, start)]
+    while queue:
+        d, u = heapq.heappop(queue)
+        if u == goal:
+            break
+        if d > dist.get(u, float("inf")):
+            continue
+        for v, w, bridge in adj.get(u, []):
+            nd = d + w
+            if nd < dist.get(v, float("inf")):
+                dist[v] = nd
+                prev[v] = (u, bridge)
+                heapq.heappush(queue, (nd, v))
+    if goal not in prev and goal != start:
+        raise ValueError(f"no path through relation {rel_id}")
+
+    hops = []
+    v = goal
+    while v != start:
+        u, bridge = prev[v]
+        hops.append((u, v, bridge))
+        v = u
+    hops.reverse()
+    path, bridged = [coords[start]], []
+    for u, v, bridge in hops:
+        if bridge:
+            gap = haversine(coords[u], coords[v])
+            bridged.append(round(gap))
+            path.extend(osrm_path([coords[u], coords[v]])[1:] + [coords[v]])
+        else:
+            path.append(coords[v])
+    if bridged:
+        report["warnings"].append(f"{direction_id}: bridged gaps in relation {rel_id} with OSRM: {bridged} m")
+    return path
+
+
 def slice_round_trip(path, terminus, half):
     """For PTv1 relations that hold both directions in one line: split at the point nearest the far terminus."""
     k = nearest_index(path, terminus)
@@ -386,7 +482,10 @@ def build_direction(seed, route, d, report):
     terminus = landmark_point(seed, d["to"])
     path, source = None, None
 
-    if d.get("osm_relation"):
+    if d.get("osm_relation") and d.get("osm_graph"):
+        path = relation_graph_path(d["osm_relation"], origin, terminus, report, d["id"])
+        source = "osm"
+    elif d.get("osm_relation"):
         try:
             _tags, ways = relation_ways(d["osm_relation"])
             path, gaps = stitch(ways)
