@@ -266,8 +266,7 @@ def home(data, fares, version):
     title = f"{NAME}: Cebu jeepney routes and trip planner app"
     desc = ("Free Android app for riding jeepneys in Metro Cebu: which jeep code to ride, where to wait, where to "
             f"para and the fare. {count} routes, works offline, open source.")
-    verify = f'<meta name="google-site-verification" content="{GOOGLE_VERIFICATION}">
-'
+    verify = f'<meta name="google-site-verification" content="{GOOGLE_VERIFICATION}">\n'
     return page(title, desc, "index.html", body, json_ld=[app_ld, faq_ld], head=verify)
 
 
