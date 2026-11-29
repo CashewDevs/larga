@@ -8,6 +8,7 @@ import '../../models/fare.dart';
 import '../../models/jeep_route.dart';
 import '../../viewmodels/update_view_model.dart';
 import '../widgets/icon_tile.dart';
+import 'route_reviews_screen.dart';
 import '../widgets/info_sheet.dart';
 import '../widgets/larga_logo.dart';
 import '../widgets/press_scale.dart';
@@ -140,14 +141,22 @@ class SettingsScreen extends StatelessWidget {
         ),
       ),
       _Section(
-        title: 'Help',
-        child: ListTile(
-          leading: const IconTile(Icons.flag_rounded),
-          title: const Text('Report a wrong route'),
-          subtitle: const Text('Opens a GitHub issue'),
-          trailing: const Icon(Icons.open_in_new_rounded),
-          onTap: () => _open('$_repoUrl/issues/new?title=${Uri.encodeComponent('Wrong route: ')}'),
-        ),
+        title: 'Community',
+        child: Column(children: [
+          _DetailTile(
+            icon: Icons.how_to_vote_rounded,
+            title: 'Route reviews',
+            summary: 'Vote on whether routes are right',
+            onTap: () => Navigator.of(context).push(RouteReviewsScreen.page()),
+          ),
+          ListTile(
+            leading: const IconTile(Icons.flag_rounded),
+            title: const Text('Report a wrong route'),
+            subtitle: const Text('Opens a GitHub issue'),
+            trailing: const Icon(Icons.open_in_new_rounded),
+            onTap: () => _open('$_repoUrl/issues/new?title=${Uri.encodeComponent('Wrong route: ')}'),
+          ),
+        ]),
       ),
       _Section(
         title: 'Attributions',

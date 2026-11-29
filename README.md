@@ -43,6 +43,10 @@ When a new version or new routes come out, go to **Settings → Check for update
   - checking for updates
 - **Your privacy:** there is no account and no tracking. Your location stays on your phone. The only exception is that a walking direction sends its start and end points to the routing service that draws the path.
 
+## Is a route right? Vote on it
+
+Every route has its own page on GitHub where riders vote 👍 ("it rides like this") or 👎 ("something is wrong") and say what's different. In the app: **Settings → Route reviews** shows the votes for every route, and each route page has **Rate this route**. Voting needs a free GitHub account.
+
 ## Found a wrong route?
 
 [Report it here](https://github.com/CashewDevs/larga/issues/new?title=Wrong%20route%3A%20) (you need a free GitHub account), or use **Settings → Report a wrong route** in the app. Tell us:

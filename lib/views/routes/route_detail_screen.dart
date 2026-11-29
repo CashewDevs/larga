@@ -8,6 +8,7 @@ import '../../core/motion.dart';
 import '../../core/theme.dart';
 import '../../models/fare.dart';
 import '../../models/jeep_route.dart';
+import '../../models/route_review.dart';
 import '../../viewmodels/route_detail_view_model.dart';
 import '../widgets/app_map.dart';
 import '../widgets/info_sheet.dart';
@@ -404,6 +405,21 @@ class _Sheet extends StatelessWidget {
                         ),
                       ),
                     ).poppyIn(2),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: PressScale(
+                      child: TextButton.icon(
+                        style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 4)),
+                        onPressed: () => launchUrl(
+                          Uri.parse(AppScope.of(context).reviews?.issueUrlFor(route.code) ??
+                              RouteReview.searchUrl(route.code)),
+                          mode: LaunchMode.externalApplication,
+                        ),
+                        icon: const Icon(Icons.how_to_vote_rounded, size: 16),
+                        label: const Text('Rate this route: does it ride like this?'),
+                      ),
+                    ),
+                  ).poppyIn(2),
                   if (!route.verified) ...[
                     const SizedBox(height: 12),
                     _UnverifiedNote().poppyIn(3),

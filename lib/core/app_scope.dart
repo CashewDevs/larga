@@ -4,6 +4,7 @@ import '../services/place_repository.dart';
 import '../services/place_search_service.dart';
 import '../viewmodels/fares_view_model.dart';
 import '../viewmodels/location_view_model.dart';
+import '../viewmodels/route_reviews_view_model.dart';
 import '../viewmodels/routes_view_model.dart';
 import '../viewmodels/settings_view_model.dart';
 import '../viewmodels/trip_guidance_view_model.dart';
@@ -22,6 +23,7 @@ class AppScope extends InheritedWidget {
     required this.guidance,
     required this.placeSearch,
     this.places,
+    this.reviews,
     required super.child,
   });
 
@@ -43,6 +45,9 @@ class AppScope extends InheritedWidget {
 
   /// Bundled offline place directory (Overture Maps Places), loaded on first search.
   final PlaceRepository? places;
+
+  /// Riders' route votes from GitHub (Settings → Route reviews).
+  final RouteReviewsViewModel? reviews;
 
   static AppScope of(BuildContext context) {
     final scope = context.getInheritedWidgetOfExactType<AppScope>();

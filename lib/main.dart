@@ -11,11 +11,13 @@ import 'services/location_service.dart';
 import 'services/place_repository.dart';
 import 'services/place_search_service.dart';
 import 'services/route_repository.dart';
+import 'services/route_review_service.dart';
 import 'services/settings_service.dart';
 import 'services/trip_alert_service.dart';
 import 'services/update_service.dart';
 import 'viewmodels/fares_view_model.dart';
 import 'viewmodels/location_view_model.dart';
+import 'viewmodels/route_reviews_view_model.dart';
 import 'viewmodels/routes_view_model.dart';
 import 'viewmodels/settings_view_model.dart';
 import 'viewmodels/trip_guidance_view_model.dart';
@@ -43,6 +45,7 @@ Future<void> main() async {
     guidance: TripGuidanceViewModel(location: location, alerts: TripAlertService()),
     placeSearch: PlaceSearchService(),
     places: PlaceRepository(),
+    reviews: RouteReviewsViewModel(RouteReviewService(cache: cache)),
     child: const LargaApp(),
   ));
 }

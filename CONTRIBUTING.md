@@ -80,6 +80,8 @@ Always run a full build before committing. `build --only CODE` writes a routes.j
 
 Every route keeps `"verified": false` until someone checks it on the street.
 
+**Route reviews:** every route has one GitHub issue titled `Route <CODE>: <name>` with the `route-review` label. The app reads its 👍/👎 reactions and comment count (Settings → Route reviews). After adding routes, run `python tool/route_issues.py` (needs `gh`, logged in) to create the missing issues. Use `--dry-run` first.
+
 **Fares:** `assets/data/fares.json`. Raise its `revision` whenever the rates change.
 
 **Places:** `tool/build_places.py` builds `assets/data/places.json`, the offline place search (about 24k places) from [Overture Maps Places](https://docs.overturemaps.org/guides/places/). Run `python tool/build_places.py --help` for the one-time download step.

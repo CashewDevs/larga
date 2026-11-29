@@ -20,12 +20,16 @@ import 'package:larga/services/fare_repository.dart';
 import 'package:larga/services/location_service.dart';
 import 'package:larga/services/place_repository.dart';
 import 'package:larga/services/place_search_service.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:larga/services/route_repository.dart';
+import 'package:larga/services/route_review_service.dart';
 import 'package:larga/services/settings_service.dart';
 import 'package:larga/services/trip_alert_service.dart';
 import 'package:larga/services/update_service.dart';
 import 'package:larga/viewmodels/fares_view_model.dart';
 import 'package:larga/viewmodels/location_view_model.dart';
+import 'package:larga/viewmodels/route_reviews_view_model.dart';
 import 'package:larga/viewmodels/routes_view_model.dart';
 import 'package:larga/viewmodels/settings_view_model.dart';
 import 'package:larga/viewmodels/trip_guidance_view_model.dart';
@@ -79,6 +83,21 @@ Future<void> shot(WidgetTester tester, String name) async {
   });
 }
 
+/// Sample votes so the Route reviews screen has something to show.
+final _sampleVotes = MockClient((_) async {
+  Map<String, dynamic> issue(String code, int up, int down, int comments) => {
+        'title': 'Route $code: x',
+        'html_url': 'https://github.com/CashewDevs/larga/issues/1',
+        'comments': comments,
+        'reactions': {'+1': up, '-1': down},
+      };
+  return http.Response(
+    jsonEncode([issue('13C', 1, 4, 3), issue('04L', 6, 0, 1), issue('12L', 2, 2, 2), issue('42E', 3, 1, 0)]),
+    200,
+    headers: {'content-type': 'application/json; charset=utf-8'},
+  );
+});
+
 Future<void> _pumpApp(WidgetTester tester, ThemeMode mode, Size size) async {
   // Tests draw shadows as solid outlines unless told otherwise.
   debugDisableShadows = false;
@@ -106,6 +125,7 @@ Future<void> _pumpApp(WidgetTester tester, ThemeMode mode, Size size) async {
       updates: UpdateViewModel(service: UpdateService(), routes: routes, fares: fares),
       placeSearch: PlaceSearchService(),
       places: PlaceRepository(bundle: _FileBundle()),
+      reviews: RouteReviewsViewModel(RouteReviewService(client: _sampleVotes)),
       child: const LargaApp(),
     ),
   ));
@@ -166,6 +186,10 @@ void main() {
 
       await tester.tap(find.text('Settings'));
       await shot(tester, '8-settings-$m');
+      await tester.tap(find.text('Route reviews'));
+      await shot(tester, '11-reviews-$m');
+      await tester.tap(find.byTooltip('Back'));
+      await settle(tester);
       await tester.tap(find.text('Current rates'));
       await shot(tester, '9-rates-sheet-$m');
       await tester.tapAt(const Offset(20, 20));
