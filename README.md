@@ -1,3 +1,5 @@
+<img src="assets/brand/logo.svg" alt="Larga logo" width="96">
+
 # Larga — Cebu Jeepney Route & Trip Planner
 
 An open-source, offline-first Flutter app for riding jeepneys in Metro Cebu:

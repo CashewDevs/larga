@@ -37,7 +37,7 @@ class LocationService {
           notificationTitle: 'Larga is guiding your trip',
           notificationText: 'Following your location to tell you when to para. Stop the trip in the app.',
           notificationChannelName: 'Trip guidance',
-          notificationIcon: AndroidResource(name: 'ic_launcher', defType: 'mipmap'),
+          notificationIcon: AndroidResource(name: 'ic_stat_larga', defType: 'drawable'),
           enableWakeLock: true,
           setOngoing: true,
         ),

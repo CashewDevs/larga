@@ -54,6 +54,7 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -99,3 +100,17 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# Launcher icons from assets/brand (rendered by tool/render_logo_test.dart):
+#   flutter test tool/render_logo_test.dart && dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/brand/icon.png
+  remove_alpha_ios: true
+  min_sdk_android: 21
+  adaptive_icon_background: "#1E6BFF"
+  adaptive_icon_foreground: assets/brand/icon_foreground.png
+  # The PNGs already keep the mark inside the safe zone.
+  adaptive_icon_foreground_inset: 0
+  adaptive_icon_monochrome: assets/brand/icon_monochrome.png

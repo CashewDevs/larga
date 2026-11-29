@@ -7,6 +7,7 @@ import '../../core/motion.dart';
 import '../../models/fare.dart';
 import '../../models/jeep_route.dart';
 import '../../viewmodels/update_view_model.dart';
+import '../widgets/larga_logo.dart';
 import '../widgets/press_scale.dart';
 
 const _repoUrl = repoUrl;
@@ -139,8 +140,8 @@ class SettingsScreen extends StatelessWidget {
             onTap: () => _open('https://cebujeepneys.weebly.com'),
           ),
           ListTile(
-            leading: const Icon(Icons.code_rounded),
-            title: const Text('Larga is open source'),
+            leading: const LargaLogo(size: 40),
+            title: const Text('Larga $appVersion is open source'),
             subtitle: const Text('MIT license · github.com/CashewDevs/larga'),
             onTap: () => _open(_repoUrl),
           ),
