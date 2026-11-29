@@ -15,7 +15,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lugar_lang/app.dart';
 import 'package:lugar_lang/core/theme.dart';
-import 'package:lugar_lang/models/release.dart';
 import 'package:lugar_lang/views/settings/update_dialog.dart';
 import 'package:lugar_lang/views/shell/intro_screen.dart';
 import 'package:lugar_lang/core/app_scope.dart';
@@ -250,19 +249,30 @@ void main() {
     testWidgets('update popup (${brightness.name})', (tester) async {
       debugDisableShadows = false;
       await tester.binding.setSurfaceSize(_size);
-      final release = ReleaseInfo.fromJson({
-        'tag_name': 'v1.1.0',
+      final release = {
+        'tag_name': 'v9.1.0',
         'html_url': 'https://example.org',
         'body': _sampleNotes,
-        'assets': const [],
-      });
+        'assets': [
+          {'name': 'lugar-lang.apk', 'browser_download_url': 'https://dl.test/a.apk', 'size': 54400000},
+        ],
+      };
+      final updates = UpdateViewModel(
+        service: UpdateService(client: MockClient((_) async => http.Response(jsonEncode(release), 200))),
+        routes: RoutesViewModel(RouteRepository(bundle: _FileBundle())),
+        fares: FaresViewModel(
+          FareRepository(bundle: _FileBundle()),
+          FareTable.fromJson(jsonDecode(File('assets/data/fares.json').readAsStringSync()) as Map<String, dynamic>),
+        ),
+      );
+      await tester.runAsync(updates.check);
       await tester.pumpWidget(RepaintBoundary(
         key: _boundary,
         child: MaterialApp(
           theme: buildTheme(brightness),
           home: Builder(
             builder: (context) => Scaffold(
-              body: Center(child: TextButton(onPressed: () => showUpdateDialog(context, release), child: const Text('open'))),
+              body: Center(child: TextButton(onPressed: () => showUpdateDialog(context, updates), child: const Text('open'))),
             ),
           ),
         ),

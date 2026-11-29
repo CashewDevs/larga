@@ -391,23 +391,37 @@ class _UpdateTile extends StatelessWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            'The download opens in your browser. Android will ask you to allow installing apps '
-                            'from it; your settings and saved data are kept.',
+                            switch (updates.downloadState) {
+                              DownloadState.downloading => updates.progress == null
+                                  ? 'Downloading…'
+                                  : 'Downloading… ${(updates.progress! * 100).round()}%',
+                              DownloadState.ready => 'Downloaded. Tap Install to finish.',
+                              _ => 'Downloads inside the app, then Android asks you to install it. Your settings stay.',
+                            },
                             style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
                           ),
                           const SizedBox(height: 12),
                           PressScale(
                             child: FilledButton.icon(
-                              onPressed: () => launchUrl(Uri.parse(updates.downloadUrl!),
-                                  mode: LaunchMode.externalApplication),
-                              icon: const Icon(Icons.download_rounded),
-                              label: Text('Download Lugar Lang ${release.version}'),
+                              onPressed: () => showUpdateDialog(
+                                context,
+                                updates,
+                                needed: updates.dataNeedsNewerApp && !updates.appUpdateAvailable,
+                                startDownload: updates.downloadState == DownloadState.idle ||
+                                    updates.downloadState == DownloadState.failed,
+                              ),
+                              icon: Icon(updates.downloadState == DownloadState.ready
+                                  ? Icons.install_mobile_rounded
+                                  : Icons.download_rounded),
+                              label: Text(updates.downloadState == DownloadState.ready
+                                  ? 'Install Lugar Lang ${release.version}'
+                                  : 'Update to Lugar Lang ${release.version}'),
                             ),
                           ),
                           const SizedBox(height: 6),
                           PressScale(
                             child: OutlinedButton.icon(
-                              onPressed: () => showUpdateDialog(context, release,
+                              onPressed: () => showUpdateDialog(context, updates,
                                   needed: updates.dataNeedsNewerApp && !updates.appUpdateAvailable),
                               icon: const Icon(Icons.article_rounded),
                               label: const Text("What's new"),

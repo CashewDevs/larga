@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../core/app_scope.dart';
@@ -85,9 +87,9 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     final updates = AppScope.of(context).updates;
     final popup = await updates.checkIfDue();
     if (!mounted) return;
-    final release = updates.release;
-    if (popup && release != null) {
-      await showUpdateDialog(context, release, needed: updates.dataNeedsNewerApp && !updates.appUpdateAvailable);
+    unawaited(updates.cleanDownloads());
+    if (popup && updates.release != null) {
+      await showUpdateDialog(context, updates, needed: updates.dataNeedsNewerApp && !updates.appUpdateAvailable);
     } else if (updates.status == UpdateStatus.updated) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Updated: ${updates.changes.join(', ')}')),

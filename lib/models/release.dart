@@ -12,24 +12,31 @@ class ReleaseInfo {
     this.routesUrl,
     this.faresUrl,
     this.notes = '',
+    this.apkSize,
+    this.apkSha256,
   });
 
   factory ReleaseInfo.fromJson(Map<String, dynamic> json) {
-    String? asset(bool Function(String name) match) {
+    Map<String, dynamic>? find(bool Function(String name) match) {
       for (final a in (json['assets'] as List? ?? const []).cast<Map<String, dynamic>>()) {
-        final name = (a['name'] as String? ?? '').toLowerCase();
-        if (match(name)) return a['browser_download_url'] as String?;
+        if (match((a['name'] as String? ?? '').toLowerCase())) return a;
       }
       return null;
     }
+
+    String? asset(bool Function(String name) match) => find(match)?['browser_download_url'] as String?;
+    // Prefer the stable name (the website links to it), else any APK.
+    final apk = find((n) => n == 'lugar-lang.apk') ?? find((n) => n.endsWith('.apk'));
+    final digest = apk?['digest'] as String?;
 
     return ReleaseInfo(
       tag: json['tag_name'] as String? ?? '',
       name: json['name'] as String? ?? '',
       htmlUrl: json['html_url'] as String? ?? '',
       publishedAt: DateTime.tryParse(json['published_at'] as String? ?? ''),
-      // Prefer the stable name (the website links to it), else any APK.
-      apkUrl: asset((n) => n == 'lugar-lang.apk') ?? asset((n) => n.endsWith('.apk')),
+      apkUrl: apk?['browser_download_url'] as String?,
+      apkSize: (apk?['size'] as num?)?.toInt(),
+      apkSha256: digest != null && digest.startsWith('sha256:') ? digest.substring(7).toLowerCase() : null,
       routesUrl: asset((n) => n == 'routes.json'),
       faresUrl: asset((n) => n == 'fares.json'),
       notes: (json['body'] as String? ?? '').trim(),
@@ -46,6 +53,10 @@ class ReleaseInfo {
 
   /// The release notes (Markdown), shown in the update popup.
   final String notes;
+
+  /// Size and SHA-256 of the APK as GitHub reports them, to check the download.
+  final int? apkSize;
+  final String? apkSha256;
 
   /// "1.1.0" from the tag "v1.1.0".
   String get version => tag.replaceFirst(RegExp('^[vV]'), '');

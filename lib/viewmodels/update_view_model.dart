@@ -1,9 +1,12 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 
 import '../core/app_info.dart';
 import '../models/fare.dart';
 import '../models/jeep_route.dart';
 import '../models/release.dart';
+import '../services/apk_installer.dart';
 import '../services/data_cache.dart';
 import '../services/fare_repository.dart';
 import '../services/route_repository.dart';
@@ -26,6 +29,9 @@ enum UpdateStatus {
   error,
 }
 
+/// The in-app download of a newer APK.
+enum DownloadState { idle, downloading, ready, failed }
+
 /// "Check for updates": reads the latest GitHub release, switches to its newer route / fare
 /// data right away, and reports when a newer app version (APK) is available.
 class UpdateViewModel extends ChangeNotifier {
@@ -35,7 +41,8 @@ class UpdateViewModel extends ChangeNotifier {
     required this._fares,
     this.currentAppVersion = appVersion,
     this._cache,
-  });
+    ApkInstaller? installer,
+  }) : _installer = installer ?? ApkInstaller();
 
   /// The automatic check runs at most this often (on app start).
   static const autoCheckEvery = Duration(days: 1);
@@ -46,6 +53,26 @@ class UpdateViewModel extends ChangeNotifier {
   final FaresViewModel _fares;
   final String currentAppVersion;
   final DataCache? _cache;
+  final ApkInstaller _installer;
+
+  DownloadState _download = DownloadState.idle;
+  int _received = 0;
+  int? _total;
+  String? _downloadError;
+  String? _installError;
+  File? _apk;
+  bool _cancel = false;
+
+  DownloadState get downloadState => _download;
+
+  /// 0–1 while downloading (null when the size is unknown).
+  double? get progress => _total == null || _total == 0 ? null : (_received / _total!).clamp(0.0, 1.0);
+  int get receivedBytes => _received;
+  int? get totalBytes => _total;
+  String? get downloadError => _downloadError;
+
+  /// Why Android's installer didn't open, if it didn't.
+  String? get installError => _installError;
 
   UpdateStatus _status = UpdateStatus.idle;
   ReleaseInfo? _release;
@@ -82,6 +109,60 @@ class UpdateViewModel extends ChangeNotifier {
     await _cache?.write(_lastAutoCheckKey, time.toIso8601String());
     return appUpdateAvailable || dataNeedsNewerApp;
   }
+
+  /// Downloads the newer APK inside the app (no browser), then opens Android's installer.
+  Future<void> downloadUpdate() async {
+    final release = _release;
+    final url = release?.apkUrl;
+    if (release == null || url == null || _download == DownloadState.downloading) return;
+    _download = DownloadState.downloading;
+    _received = 0;
+    _total = release.apkSize;
+    _downloadError = null;
+    _installError = null;
+    _cancel = false;
+    notifyListeners();
+    var shown = -1;
+    try {
+      _apk = await _installer.download(
+        url,
+        version: release.version,
+        size: release.apkSize,
+        sha256Hex: release.apkSha256,
+        cancelled: () => _cancel,
+        onProgress: (received, total) {
+          _received = received;
+          _total = total;
+          final percent = progress == null ? received ~/ 1000000 : (progress! * 100).floor();
+          if (percent != shown) {
+            shown = percent;
+            notifyListeners();
+          }
+        },
+      );
+      _download = DownloadState.ready;
+      notifyListeners();
+      await install();
+    } on ApkException catch (e) {
+      _download = e.cancelled ? DownloadState.idle : DownloadState.failed;
+      _downloadError = e.cancelled ? null : e.message;
+      notifyListeners();
+    }
+  }
+
+  void cancelDownload() => _cancel = true;
+
+  /// Opens Android's installer for the downloaded APK (the user confirms there).
+  Future<void> install() async {
+    final apk = _apk;
+    if (apk == null) return;
+    _installError = await _installer.install(apk);
+    notifyListeners();
+  }
+
+  /// Removes downloaded APKs that are no longer needed (e.g. after updating).
+  Future<void> cleanDownloads() =>
+      _installer.clean(keepVersion: appUpdateAvailable ? _release?.version : null);
 
   Future<void> check() async {
     if (checking) return;

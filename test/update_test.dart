@@ -217,7 +217,7 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
-    expect(find.text('Download Lugar Lang 99.0.0'), findsOneWidget);
+    expect(find.text('Update to Lugar Lang 99.0.0'), findsOneWidget);
     expect(find.textContaining('is available (you have $appVersion)'), findsOneWidget);
     await tester.binding.setSurfaceSize(null);
   });
