@@ -80,8 +80,13 @@ class RideLeg extends TripLeg {
   String get toward => direction.headsign.replaceFirst(RegExp(r'^to\s+', caseSensitive: false), '');
 
   /// "Wait on the east side of the road, jeep heading north toward SM City Cebu".
-  String get waitText =>
-      'Wait on the ${board.side.word} side of the road, jeep heading ${board.heading.word} toward $toward';
+  String get waitText => '$waitSideText, jeep heading ${board.heading.word} toward $toward';
+
+  /// "Wait on the east side of the road".
+  String get waitSideText => 'Wait on the ${board.side.word} side of the road';
+
+  /// "Jeep heading north toward SM City Cebu".
+  String get headingText => 'Jeep heading ${board.heading.word} toward $toward';
 
   /// "Para (get off) near Ayala Center Cebu".
   String get paraText => 'Para (get off) ${alight.nearText ?? 'at the pin on the map'}';

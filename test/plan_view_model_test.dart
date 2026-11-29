@@ -1,0 +1,141 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:latlong2/latlong.dart';
+import 'package:larga/models/fare.dart';
+import 'package:larga/models/place.dart';
+import 'package:larga/models/trip.dart';
+import 'package:larga/services/location_service.dart';
+import 'package:larga/services/place_search_service.dart';
+import 'package:larga/services/route_repository.dart';
+import 'package:larga/services/settings_service.dart';
+import 'package:larga/viewmodels/location_view_model.dart';
+import 'package:larga/viewmodels/place_search_view_model.dart';
+import 'package:larga/viewmodels/plan_view_model.dart';
+import 'package:larga/viewmodels/routes_view_model.dart';
+import 'package:larga/viewmodels/settings_view_model.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Serves project files as assets.
+class _FileBundle extends CachingAssetBundle {
+  @override
+  Future<ByteData> load(String key) async => ByteData.sublistView(await File(key).readAsBytes());
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  late RoutesViewModel routes;
+  late SettingsViewModel settings;
+  late PlanViewModel vm;
+
+  Place landmark(String name) => routes.data!.landmarks.firstWhere((p) => p.name == name);
+
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    settings = SettingsViewModel(SettingsService(await SharedPreferences.getInstance()));
+    routes = RoutesViewModel(RouteRepository(bundle: _FileBundle()));
+    await routes.load();
+    final fares = FareTable.fromJson(
+        jsonDecode(File('assets/data/fares.json').readAsStringSync()) as Map<String, dynamic>);
+    vm = PlanViewModel(
+      routes: routes,
+      location: LocationViewModel(LocationService()), // never started: no GPS fix
+      settings: settings,
+      fares: fares,
+    );
+  });
+
+  test('plans between two landmarks, sorts, selects and backs out', () {
+    expect(vm.ready, isTrue);
+    vm.setFrom(landmark('JY Square Mall'));
+    vm.setTo(landmark('Ayala Center Cebu'));
+    expect(vm.canPlan, isTrue);
+    vm.plan();
+    expect(vm.status, PlanStatus.results);
+    expect(vm.trips, isNotEmpty);
+
+    vm.setSort(TripSort.cheapest);
+    for (var i = 1; i < vm.trips.length; i++) {
+      expect(vm.trips[i - 1].fare, lessThanOrEqualTo(vm.trips[i].fare));
+    }
+
+    vm.select(vm.trips.first);
+    expect(vm.selected, isNotNull);
+    expect(vm.back(), isTrue); // trip -> options
+    expect(vm.selected, isNull);
+    expect(vm.status, PlanStatus.results);
+    expect(vm.back(), isTrue); // options -> card
+    expect(vm.status, PlanStatus.idle);
+    expect(vm.back(), isFalse); // nothing left: let the app close
+  });
+
+  test('turning on the discount re-plans with lower fares and keeps the selection', () async {
+    vm.setFrom(landmark('JY Square Mall'));
+    vm.setTo(landmark('Ayala Center Cebu'));
+    vm.plan();
+    final trip = vm.trips.first;
+    vm.select(trip);
+    await settings.setFareDiscount(true);
+    expect(vm.selected?.key, trip.key);
+    expect(vm.selected!.fare, lessThan(trip.fare));
+  });
+
+  test('my location without a GPS fix asks for a start', () {
+    vm.setTo(landmark('Ayala Center Cebu'));
+    vm.plan();
+    expect(vm.status, PlanStatus.needOrigin);
+  });
+
+  test('swap and changing a point clears the results', () {
+    vm.setFrom(landmark('Talamban'));
+    vm.setTo(landmark('Carbon Market'));
+    vm.plan();
+    expect(vm.showingSheet, isTrue);
+    vm.swap();
+    expect(vm.from.name, 'Carbon Market');
+    expect(vm.to!.name, 'Talamban');
+    expect(vm.status, PlanStatus.idle);
+  });
+
+  test('long-press pin is named after a close landmark', () {
+    final ayala = landmark('Ayala Center Cebu').point!;
+    vm.setPending(LatLng(ayala.latitude + 0.0005, ayala.longitude));
+    vm.usePending(asStart: false);
+    expect(vm.pending, isNull);
+    expect(vm.to!.kind, PlaceKind.pin);
+    expect(vm.to!.name, 'Near Ayala Center Cebu');
+    expect(vm.pinAt(const LatLng(10.40, 123.99)).name, 'Dropped pin');
+  });
+
+  test('nothing nearby -> noTrips with the straight-line distance', () {
+    vm.setFrom(Place(kind: PlaceKind.pin, name: 'a', point: const LatLng(10.40, 123.99)));
+    vm.setTo(Place(kind: PlaceKind.pin, name: 'b', point: const LatLng(10.405, 123.99)));
+    vm.plan();
+    expect(vm.status, PlanStatus.noTrips);
+    expect(vm.walkOnlyMeters, closeTo(553, 10));
+    expect(vm.walkOnlySeconds, greaterThan(500));
+  });
+
+  test('landmark search filters locally, accent-insensitive, and by jeep code', () {
+    final search = PlaceSearchViewModel(landmarks: routes.data!.landmarks, service: PlaceSearchService());
+    search.setQuery('fuente osmena');
+    expect(search.local.map((p) => p.name), contains('Fuente Osmeña Circle'));
+    search.setQuery('13c');
+    expect(search.local.map((p) => p.name), contains('Talamban'));
+    search.setQuery('');
+    expect(search.local.length, routes.data!.landmarks.length);
+    search.dispose();
+  });
+
+  test('parses Nominatim results', () {
+    const body = '[{"lat":"10.3317","lon":"123.9061","name":"IT Park",'
+        '"display_name":"IT Park, Apas, Cebu City, Central Visayas, Philippines"}]';
+    final places = PlaceSearchService.parse(body);
+    expect(places.single.name, 'IT Park');
+    expect(places.single.subtitle, 'Apas, Cebu City, Central Visayas');
+    expect(places.single.point, const LatLng(10.3317, 123.9061));
+  });
+}

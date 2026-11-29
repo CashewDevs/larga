@@ -1,5 +1,7 @@
 import 'package:latlong2/latlong.dart';
 
+import 'place.dart';
+
 enum JeepType {
   traditional,
   modern;
@@ -116,6 +118,34 @@ class RouteData {
   final int version;
   final String updated;
   final List<JeepRoute> routes;
+
+  /// Every named landmark once, with the codes of the jeeps that pass it, sorted by name.
+  late final List<Place> landmarks = _landmarks();
+
+  List<Place> _landmarks() {
+    final points = <String, LatLng>{};
+    final codes = <String, Set<String>>{};
+    for (final r in routes) {
+      for (final d in r.directions) {
+        for (final w in d.waypoints) {
+          if (!w.landmark) continue;
+          points.putIfAbsent(w.name, () => w.point);
+          (codes[w.name] ??= <String>{}).add(r.code);
+        }
+      }
+    }
+    final names = points.keys.toList()..sort();
+    return [
+      for (final n in names)
+        Place(
+          kind: PlaceKind.landmark,
+          name: n,
+          point: points[n],
+          codes: codes[n]!.toList()..sort(),
+          subtitle: 'Jeeps: ${(codes[n]!.toList()..sort()).join(', ')}',
+        ),
+    ];
+  }
 }
 
 String normalizeSearch(String input) {

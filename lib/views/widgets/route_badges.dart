@@ -4,11 +4,24 @@ import '../../models/jeep_route.dart';
 
 /// Pill with the jeepney code (e.g. "04L"). Shared as a Hero between the list and detail.
 class RouteCodeBadge extends StatelessWidget {
-  const RouteCodeBadge({super.key, required this.code, this.large = false, this.hero = true});
+  const RouteCodeBadge({
+    super.key,
+    required this.code,
+    this.large = false,
+    this.small = false,
+    this.hero = true,
+    this.color,
+  });
 
   final String code;
   final bool large;
+
+  /// Compact pill for trip options and map markers.
+  final bool small;
   final bool hero;
+
+  /// Background; defaults to the primary colour.
+  final Color? color;
 
   static String heroTag(String code) => 'route-code-$code';
 
@@ -17,14 +30,17 @@ class RouteCodeBadge extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final badge = Material(
-      color: scheme.primary,
+      color: color ?? scheme.primary,
       shape: const StadiumBorder(),
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: large ? 18 : 14, vertical: large ? 10 : 8),
+        padding: EdgeInsets.symmetric(
+          horizontal: large ? 18 : (small ? 9 : 14),
+          vertical: large ? 10 : (small ? 3 : 8),
+        ),
         child: Text(
           code,
-          style: (large ? text.titleLarge : text.titleMedium)?.copyWith(
-            color: scheme.onPrimary,
+          style: (large ? text.titleLarge : (small ? text.labelLarge : text.titleMedium))?.copyWith(
+            color: color == null ? scheme.onPrimary : _onColor(color!),
             fontWeight: FontWeight.w800,
             letterSpacing: 0.5,
           ),
@@ -33,6 +49,9 @@ class RouteCodeBadge extends StatelessWidget {
     );
     return hero ? Hero(tag: heroTag(code), child: badge) : badge;
   }
+
+  static Color _onColor(Color c) =>
+      ThemeData.estimateBrightnessForColor(c) == Brightness.dark ? Colors.white : Colors.black;
 }
 
 /// Small rounded label, used for the jeep type and the "Unverified" warning.
