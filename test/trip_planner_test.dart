@@ -212,6 +212,38 @@ void main() {
     });
   });
 
+  group('two transfers', () {
+    // N1 north, E1 east, then N3 north again from E1's east end.
+    const northEast = LatLng(10.38, 123.94);
+    final threeJeeps = [
+      line('N1', south, corner, bName: 'Corner'),
+      line('E1', corner, east, aName: 'Corner', bName: 'East End'),
+      line('N3', east, northEast, aName: 'East End', bName: 'North East'),
+    ];
+    const from = LatLng(10.301, 123.9005), to = LatLng(10.375, 123.9405);
+
+    test('three jeeps when two can not make it', () {
+      final trips = TripPlanner(threeJeeps, fares).plan(from, to);
+      expect(trips, isNotEmpty);
+      final t = trips.first;
+      expect(t.codes, ['N1', 'E1', 'N3']);
+      expect(t.transfers, 2);
+      expect(t.legs.map((l) => l.runtimeType),
+          [WalkLeg, RideLeg, WalkLeg, RideLeg, WalkLeg, RideLeg, WalkLeg]);
+      final legSum = t.legs.fold<double>(0, (s, l) => s + l.seconds);
+      expect(t.totalSeconds, closeTo(legSum + 600, 1e-6));
+      expect(t.fare, t.rides.fold<double>(0, (s, r) => s + r.fare));
+    });
+
+    test('no third jeep when two jeeps are as fast', () {
+      // D1 runs from the corner straight to the north-east: N1 then D1 is shorter.
+      final trips = TripPlanner([...threeJeeps, line('D1', corner, northEast)], fares).plan(from, to);
+      expect(trips, isNotEmpty);
+      expect(trips.first.codes, ['N1', 'D1']);
+      expect(trips.every((t) => t.transfers <= 1), isTrue);
+    });
+  });
+
   group('sorting and formatting', () {
     test('fastest / cheapest / least walking', () {
       final planner = TripPlanner([

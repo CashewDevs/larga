@@ -72,7 +72,7 @@ class PlannerConfig {
   double rideSeconds(double meters) => meters / jeepSpeed;
 }
 
-/// On-device trip planner: walk → jeep → (one optional transfer) → walk.
+/// On-device trip planner: walk → jeep → (up to two transfers) → walk.
 ///
 /// Built once when the route data loads; [plan] is then a pure function of the
 /// two points and the discount flag.
@@ -84,6 +84,13 @@ class TripPlanner {
         final line = _Line(_lines.length, route, direction, _proj, config.sampleSpacing);
         _lines.add(line);
         _byDirection[direction.id] = line;
+      }
+    }
+    // Every resampled point, bucketed by transfer radius, for finding transfers.
+    for (final line in _lines) {
+      for (var k = 0; k < line.length; k++) {
+        final key = _cellKey((line.x[k] / config.transferRadius).floor(), (line.y[k] / config.transferRadius).floor());
+        (_grid[key] ??= []).add(line.id << 16 | k);
       }
     }
     final seen = <String>{};
@@ -104,6 +111,7 @@ class TripPlanner {
   final _lines = <_Line>[];
   final _byDirection = <String, _Line>{};
   final _landmarks = <(String, double, double)>[];
+  final _grid = <int, List<int>>{};
 
   /// Number of resampled points across all directions (for diagnostics).
   int get sampleCount => _lines.fold(0, (s, l) => s + l.length);
@@ -137,9 +145,14 @@ class TripPlanner {
 
     options.addAll(_transfers(reaches, from, to, discounted));
 
+    // A third jeep only when it beats every trip with fewer jeeps (and walking): mostly
+    // places two jeeps can't reach. Riders prefer fewer transfers at the same time.
+    final walkAll = c.walkSeconds(_proj.distance(from, to));
+    final fewer = options.fold(walkAll, (best, o) => math.min(best, o.totalSeconds));
+    options.addAll(_twoTransfers(reaches, from, to, discounted, budget: fewer - 2 * c.transferPenalty));
+
     // Keep the best option per jeep sequence, drop anything slower than walking the
     // whole way, and drop transfers that are no faster than staying on one of their jeeps.
-    final walkAll = c.walkSeconds(_proj.distance(from, to));
     final byKey = <String, TripOption>{};
     for (final o in options) {
       if (o.totalSeconds >= walkAll) continue;
@@ -152,9 +165,145 @@ class TripPlanner {
         // A direct trip at least as fast, as cheap and with as little walking.
         directs.values.any((d) =>
             d.totalSeconds <= t.totalSeconds && d.fare <= t.fare && d.walkMeters <= t.walkMeters);
-    final kept = [for (final o in byKey.values) if (o.transfers == 0 || !beatenByDirect(o)) o];
+    final kept = [
+      for (final o in byKey.values)
+        if (o.transfers == 0 || (!beatenByDirect(o) && (o.transfers < 2 || o.totalSeconds < fewer))) o,
+    ];
     return sortTrips(kept, TripSort.fastest).take(c.maxOptions).toList();
   }
+
+  /// Three jeeps: one boarded near the origin, any jeep in the middle, and one that gets
+  /// off near the destination (e.g. CIT → E-Mall → Parkmall → UCLM).
+  ///
+  /// Same idea as [_Reach]: the cost of boarding each middle point after the first
+  /// transfer, then a prefix scan along the middle line for the cost of riding there, then
+  /// the second transfer onto a last jeep. Transfer penalties are the same for every
+  /// three-jeep trip, so they are left out of the comparison here.
+  ///
+  /// [budget]: walking + riding seconds a trip must beat to be worth building; it prunes
+  /// the search to almost nothing when a good trip with fewer jeeps exists.
+  List<TripOption> _twoTransfers(
+    List<_Reach> reaches,
+    LatLng from,
+    LatLng to,
+    bool discounted, {
+    required double budget,
+  }) {
+    if (budget <= 0) return const [];
+    final c = config;
+    final firsts = [for (final r in reaches) if (r.canBoard) r];
+    final lasts = [for (final r in reaches) if (r.canAlight) r];
+    if (firsts.isEmpty || lasts.isEmpty) return const [];
+    final n = _lines.length;
+
+    // 1. Least cost to board each middle point, and where that transfer came from.
+    final board = List<Float64List?>.filled(n, null);
+    final boardFrom = List<Int32List?>.filled(n, null); // first line id << 16 | index
+    for (final a in firsts) {
+      for (var i = 0; i < a.line.length; i++) {
+        final gi = a.g[i];
+        if (gi >= budget) continue;
+        _near(a.line.x[i], a.line.y[i], (m, j, d) {
+          if (m.route.code == a.line.route.code) return;
+          final cost = gi + c.walkSeconds(d);
+          if (cost >= budget) return;
+          final row = board[m.id] ??= Float64List(m.length)..fillRange(0, m.length, double.infinity);
+          if (cost < row[j]) {
+            row[j] = cost;
+            (boardFrom[m.id] ??= Int32List(m.length))[j] = a.line.id << 16 | i;
+          }
+        });
+      }
+    }
+
+    // 2. Least cost to be riding at each middle point, boarded at least minRide earlier.
+    final riding = List<Float64List?>.filled(n, null);
+    final ridingFrom = List<Int32List?>.filled(n, null);
+    for (var id = 0; id < n; id++) {
+      final b = board[id];
+      if (b == null) continue;
+      final line = _lines[id], cum = line.cum, len = line.length;
+      final row = Float64List(len)..fillRange(0, len, double.infinity);
+      final from = Int32List(len)..fillRange(0, len, -1);
+      var best = double.infinity;
+      var bestK = -1;
+      var k = 0;
+      for (var i = 0; i < len; i++) {
+        while (k < len && cum[k] <= cum[i] - c.minRide) {
+          final v = b[k] - c.rideSeconds(cum[k]);
+          if (v < best) {
+            best = v;
+            bestK = k;
+          }
+          k++;
+        }
+        if (bestK >= 0) {
+          row[i] = best + c.rideSeconds(cum[i]);
+          from[i] = bestK;
+        }
+      }
+      riding[id] = row;
+      ridingFrom[id] = from;
+    }
+
+    // 3. Second transfer onto a last jeep; best per (first, middle, last) line.
+    final lastById = {for (final r in lasts) r.line.id: r};
+    final best = <int, (double, int, int, int, int, int, int, int)>{};
+    for (var id = 0; id < n; id++) {
+      final row = riding[id];
+      if (row == null) continue;
+      final mid = _lines[id];
+      for (var k = 0; k < mid.length; k++) {
+        final rk = row[k];
+        if (rk >= budget) continue;
+        final j = ridingFrom[id]![k];
+        final src = boardFrom[id]![j];
+        final first = _lines[src >> 16];
+        _near(mid.x[k], mid.y[k], (last, jc, d) {
+          final r = lastById[last.id];
+          if (r == null || r.h[jc].isInfinite) return;
+          if (last.route.code == mid.route.code || last.route.code == first.route.code) return;
+          final cost = rk + c.walkSeconds(d) + r.h[jc];
+          if (cost >= budget) return;
+          final triple = (first.id * n + id) * n + last.id;
+          final prev = best[triple];
+          if (prev == null || cost < prev.$1) best[triple] = (cost, first.id, src & 0xFFFF, id, j, k, last.id, jc);
+        });
+      }
+    }
+
+    // Build only the cheapest few: each trip names its stops and landmarks.
+    final ranked = best.values.toList()..sort((a, b) => a.$1.compareTo(b.$1));
+    final reach = {for (final r in reaches) r.line.id: r};
+    return [
+      for (final (_, a, i, m, j, k, l, jc) in ranked.take(40))
+        _trip([
+          (_lines[a], reach[a]!.gFrom[i], i),
+          (_lines[m], j, k),
+          (_lines[l], jc, reach[l]!.hTo[jc]),
+        ], from, to, discounted),
+    ];
+  }
+
+  /// Calls [visit] with every resampled point (on any line) within the transfer radius.
+  void _near(double x, double y, void Function(_Line line, int index, double meters) visit) {
+    final cell = config.transferRadius;
+    final cx = (x / cell).floor(), cy = (y / cell).floor();
+    for (var gx = cx - 1; gx <= cx + 1; gx++) {
+      for (var gy = cy - 1; gy <= cy + 1; gy++) {
+        final bucket = _grid[_cellKey(gx, gy)];
+        if (bucket == null) continue;
+        for (final enc in bucket) {
+          final line = _lines[enc >> 16];
+          final j = enc & 0xFFFF;
+          final d = hypot(line.x[j] - x, line.y[j] - y);
+          if (d <= config.transferRadius) visit(line, j, d);
+        }
+      }
+    }
+  }
+
+  static int _cellKey(int cx, int cy) => (cx + 50000) * 100000 + (cy + 50000);
 
   List<TripOption> _transfers(List<_Reach> reaches, LatLng from, LatLng to, bool discounted) {
     final c = config;
