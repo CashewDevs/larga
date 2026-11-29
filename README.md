@@ -6,11 +6,15 @@
 
 Free, no account, and it works even without internet.
 
+<a href="https://github.com/CashewDevs/larga/releases/latest"><img src="https://img.shields.io/badge/Download-Android%20APK-1E6BFF?style=for-the-badge&logo=android&logoColor=white" alt="Download the Android APK" height="40"></a>
+
+*(Placeholder: the download goes live with the first release.)*
+
 > **Developer?** See the [developer guide](CONTRIBUTING.md).
 
 ## What Larga does
 
-- **Plans your trip.** Pick where you're going: search a place, or press and hold on the map. Larga shows the ways to get there: the walk to the jeep, which jeep code to ride, any transfer, and the walk at the end.
+- **Plans your trip.** Pick where you're going: search a place, or press and hold on the map. Then tap **Larga na!** Larga shows the ways to get there: the walk to the jeep, which jeep code to ride, any transfer, and the walk at the end.
 - **Shows exactly where to wait.** A pin marks the side of the road to stand on, and the app tells you whether you need to cross first.
 - **Tells you when to get off.** Tap **Start trip**. Your phone vibrates and pops up a reminder when your stop is near, even with the screen off.
 - **Estimates the fare.** Turn on the student / senior / PWD discount in Settings and the estimates include it.
@@ -46,6 +50,10 @@ When a new version or new routes come out, go to **Settings → Check for update
 - the jeep code (e.g. 04L)
 - where it actually goes (street names or landmarks)
 - when you rode it
+
+## Why "Larga"?
+
+*Larga* is Cebuano for "to set off". **Larga na!** means "Let's go!"
 
 ## Credits
 

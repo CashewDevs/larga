@@ -87,7 +87,7 @@ void main() {
       expect(find.text('JY Square Mall'), findsOneWidget);
       expect(find.text('Ayala Center Cebu'), findsOneWidget);
 
-      await tester.tap(find.text('Plan trip'));
+      await tester.tap(find.text('Larga na!'));
       await settle(tester);
       expect(find.textContaining('to get there'), findsOneWidget);
       expect(find.text('Least walking'), findsOneWidget);
@@ -109,7 +109,7 @@ void main() {
       expect(find.textContaining('to get there'), findsOneWidget);
       await tester.tap(find.byTooltip('Close'));
       await settle(tester);
-      expect(find.text('Plan trip'), findsOneWidget);
+      expect(find.text('Larga na!'), findsOneWidget);
 
       await tester.binding.setSurfaceSize(null);
     });

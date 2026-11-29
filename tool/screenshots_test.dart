@@ -149,7 +149,7 @@ void main() {
       await settle(tester);
       await shot(tester, '3-plan-set-$m');
 
-      await tester.tap(find.text('Plan trip'));
+      await tester.tap(find.text('Larga na!'));
       await shot(tester, '4-options-$m');
       await tester.tap(find.textContaining('No transfer').first);
       await shot(tester, '5-trip-$m');

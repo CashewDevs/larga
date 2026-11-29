@@ -26,6 +26,25 @@ class LargaLogo extends StatelessWidget {
       );
 }
 
+/// Just the mark (no tile), sized and coloured like an icon: it follows the surrounding
+/// [IconTheme], e.g. inside a button.
+class LargaMark extends StatelessWidget {
+  const LargaMark({super.key, this.size});
+
+  final double? size;
+
+  @override
+  Widget build(BuildContext context) {
+    final icon = IconTheme.of(context);
+    final side = size ?? icon.size ?? 24;
+    return CustomPaint(
+      size: Size.square(side),
+      // Scaled up so the mark, not its tile padding, fills the icon box.
+      painter: LargaLogoPainter(foreground: icon.color ?? Colors.white, scale: 1.65),
+    );
+  }
+}
+
 class LargaLogoPainter extends CustomPainter {
   const LargaLogoPainter({this.background, this.foreground = Colors.white, this.scale = 1});
 

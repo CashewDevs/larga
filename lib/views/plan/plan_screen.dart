@@ -13,6 +13,7 @@ import '../../viewmodels/location_view_model.dart';
 import '../../services/walk_route_service.dart';
 import '../../viewmodels/plan_view_model.dart';
 import '../widgets/app_map.dart';
+import '../widgets/larga_logo.dart';
 import '../widgets/map_animator.dart';
 import '../widgets/press_scale.dart';
 import 'place_search_screen.dart';
@@ -424,7 +425,8 @@ class _TripRow extends StatelessWidget {
   }
 }
 
-/// "Plan trip" pill, shown once a destination is set and the sheet is closed.
+/// "Larga na!" ("Let's go!" in Cebuano, and the app's name) with the logo mark: plans the
+/// trip. Shown once a destination is set and the sheet is closed.
 class _PlanButton extends StatelessWidget {
   const _PlanButton({required this.vm});
 
@@ -451,8 +453,8 @@ class _PlanButton extends StatelessWidget {
                 child: PressScale(
                   child: FilledButton.icon(
                     onPressed: vm.canPlan ? vm.plan : null,
-                    icon: const Icon(Icons.route_rounded),
-                    label: Text(vm.ready ? 'Plan trip' : 'Loading routes…'),
+                    icon: const LargaMark(),
+                    label: Text(vm.ready ? 'Larga na!' : 'Loading routes…', semanticsLabel: 'Larga na! Plan the trip'),
                     style: FilledButton.styleFrom(
                       elevation: 4,
                       shadowColor: Theme.of(context).colorScheme.primary.withValues(alpha: 0.5),
