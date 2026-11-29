@@ -10,6 +10,7 @@ import '../../models/fare.dart';
 import '../../models/jeep_route.dart';
 import '../../viewmodels/route_detail_view_model.dart';
 import '../widgets/app_map.dart';
+import '../widgets/info_sheet.dart';
 import '../widgets/map_animator.dart';
 import '../widgets/press_scale.dart';
 import '../widgets/route_badges.dart';
@@ -406,6 +407,10 @@ class _Sheet extends StatelessWidget {
                   if (!route.verified) ...[
                     const SizedBox(height: 12),
                     _UnverifiedNote().poppyIn(3),
+                  ],
+                  if (route.note != null) ...[
+                    const SizedBox(height: 8),
+                    InfoNote(route.note!).poppyIn(3),
                   ],
                   const SizedBox(height: 16),
                   Text(dir.hasStops ? 'Stops' : 'Landmarks',

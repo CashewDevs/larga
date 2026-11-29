@@ -847,6 +847,22 @@
    "points": 31,
    "stops": 10,
    "km": 5.88
+  },
+  {
+   "direction": "NAGA-IT-itpark",
+   "source": "osrm",
+   "points_raw": 1023,
+   "points": 109,
+   "stops": 0,
+   "km": 26.83
+  },
+  {
+   "direction": "NAGA-IT-naga",
+   "source": "osrm",
+   "points_raw": 1114,
+   "points": 111,
+   "stops": 0,
+   "km": 27.4
   }
  ]
 }

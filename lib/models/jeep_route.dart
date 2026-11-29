@@ -91,6 +91,7 @@ class JeepRoute {
     required this.type,
     required this.verified,
     required this.sources,
+    this.note,
     required this.directions,
   });
 
@@ -100,6 +101,7 @@ class JeepRoute {
         type: JeepType.parse(json['type'] as String?),
         verified: json['verified'] as bool? ?? false,
         sources: [for (final s in (json['sources'] as List? ?? const [])) s as String],
+        note: json['note'] as String?,
         directions: [
           for (final d in json['directions'] as List) RouteDirection.fromJson(d as Map<String, dynamic>),
         ],
@@ -110,6 +112,9 @@ class JeepRoute {
   final JeepType type;
   final bool verified;
   final List<String> sources;
+
+  /// A caveat for the route page, e.g. that the code on the windshield is unconfirmed.
+  final String? note;
   final List<RouteDirection> directions;
 
   /// Lower-cased, accent-free text used for search (code, name, headsigns, landmarks).

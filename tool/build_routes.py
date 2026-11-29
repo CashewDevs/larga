@@ -569,6 +569,8 @@ def cmd_build(args):
             "type": route.get("type", "traditional"),
             "verified": False,
             "sources": sources,
+            # A caveat shown on the route page (e.g. an unconfirmed code).
+            **({"note": route["note"]} if route.get("note") else {}),
             "directions": dirs,
         })
 

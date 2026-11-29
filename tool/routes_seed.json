@@ -351,6 +351,26 @@
       "lat": 10.31689,
       "lng": 123.89277,
       "q": "Escario Street, Cebu City"
+    },
+    "Naga City Hall": {
+      "lat": 10.20712,
+      "lng": 123.75992,
+      "q": "Naga City Hall, Naga, Cebu"
+    },
+    "Minglanilla": {
+      "lat": 10.24603,
+      "lng": 123.7956,
+      "q": "Minglanilla Municipal Hall, Cebu"
+    },
+    "N. Bacalso Avenue (CIT)": {
+      "lat": 10.2958,
+      "lng": 123.88392,
+      "q": "N. Bacalso Avenue, Cebu City"
+    },
+    "Escario – Gorordo": {
+      "lat": 10.31901,
+      "lng": 123.90091,
+      "q": "N. Escario Street, Cebu City"
     }
   },
   "routes": [
@@ -1505,6 +1525,65 @@
           "osm_relation": 20605536,
           "from": "MEPZ 1, Lapu-Lapu",
           "to": "Tamiya, Lapu-Lapu"
+        }
+      ]
+    },
+    {
+      "code": "NAGA-IT",
+      "name": "Naga – IT Park",
+      "type": "modern",
+      "note": "The code on the windshield is not confirmed yet; \"NAGA-IT\" stands in for it. Streets after Bulacao reported by a rider.",
+      "references": [
+        "rider-report",
+        "news-philstar-2023-02-02"
+      ],
+      "landmarks": [
+        "Minglanilla",
+        "Tabunok, Talisay",
+        "Bulacao",
+        "Cebu Institute of Technology – University",
+        "Fuente Osmeña Circle",
+        "Cebu Provincial Capitol",
+        "JY Square Mall"
+      ],
+      "directions": [
+        {
+          "id": "NAGA-IT-itpark",
+          "headsign": "to IT Park",
+          "osm_relation": null,
+          "from": "Naga City Hall",
+          "to": "Cebu IT Park",
+          "osrm_via": [
+            "Naga City Hall",
+            "Minglanilla",
+            "Tabunok, Talisay",
+            "Bulacao",
+            "N. Bacalso Avenue (CIT)",
+            "Fuente Osmeña Circle",
+            "Cebu Provincial Capitol",
+            "Escario – Gorordo",
+            "JY Square Mall",
+            "Cebu IT Park"
+          ]
+        },
+        {
+          "id": "NAGA-IT-naga",
+          "headsign": "to Naga",
+          "osm_relation": null,
+          "from": "Cebu IT Park",
+          "to": "Naga City Hall",
+          "osrm_via": [
+            "Cebu IT Park",
+            "JY Square Mall",
+            "Escario – Gorordo",
+            "Cebu Provincial Capitol",
+            "Fuente Osmeña Circle",
+            "N. Bacalso Avenue (CIT)",
+            "Bulacao",
+            "Tabunok, Talisay",
+            "Minglanilla",
+            "Naga City Hall"
+          ]
         }
       ]
     }
