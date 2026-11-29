@@ -13,7 +13,7 @@ import '../../viewmodels/location_view_model.dart';
 import '../../services/walk_route_service.dart';
 import '../../viewmodels/plan_view_model.dart';
 import '../widgets/app_map.dart';
-import '../widgets/larga_logo.dart';
+import '../widgets/app_logo.dart';
 import '../widgets/map_animator.dart';
 import '../widgets/press_scale.dart';
 import 'place_search_screen.dart';
@@ -425,8 +425,8 @@ class _TripRow extends StatelessWidget {
   }
 }
 
-/// "Larga na!" ("Let's go!" in Cebuano, and the app's name) with the logo mark: plans the
-/// trip. Shown once a destination is set and the sheet is closed.
+/// "Tara na!" ("Let's go!") with the logo mark: plans the trip. Shown once a destination is
+/// set and the sheet is closed.
 class _PlanButton extends StatelessWidget {
   const _PlanButton({required this.vm});
 
@@ -453,8 +453,8 @@ class _PlanButton extends StatelessWidget {
                 child: PressScale(
                   child: FilledButton.icon(
                     onPressed: vm.canPlan ? vm.plan : null,
-                    icon: const LargaMark(),
-                    label: Text(vm.ready ? 'Larga na!' : 'Loading routes…', semanticsLabel: 'Larga na! Plan the trip'),
+                    icon: const AppMark(),
+                    label: Text(vm.ready ? 'Tara na!' : 'Loading routes…', semanticsLabel: 'Tara na! Plan the trip'),
                     style: FilledButton.styleFrom(
                       elevation: 4,
                       shadowColor: Theme.of(context).colorScheme.primary.withValues(alpha: 0.5),
@@ -618,8 +618,8 @@ class _LocationBanner extends StatelessWidget {
         final (String, String)? content = switch (location.status) {
           _ when !settings.locationConsent => ('Use your location to plan from where you are', 'Allow'),
           LocationStatus.serviceDisabled => ('Location (GPS) is turned off', 'Turn on'),
-          LocationStatus.denied => ('Larga needs location to show where you are', 'Allow'),
-          LocationStatus.deniedForever => ('Location is blocked for Larga', 'Settings'),
+          LocationStatus.denied => ('Lugar Lang needs location to show where you are', 'Allow'),
+          LocationStatus.deniedForever => ('Location is blocked for Lugar Lang', 'Settings'),
           LocationStatus.unknown || LocationStatus.granted => null,
         };
         return AnimatedSwitcher(

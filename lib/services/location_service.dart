@@ -34,10 +34,10 @@ class LocationService {
         distanceFilter: 5,
         intervalDuration: const Duration(seconds: 3),
         foregroundNotificationConfig: const ForegroundNotificationConfig(
-          notificationTitle: 'Larga is guiding your trip',
+          notificationTitle: 'Lugar Lang is guiding your trip',
           notificationText: 'Following your location to tell you when to para. Stop the trip in the app.',
           notificationChannelName: 'Trip guidance',
-          notificationIcon: AndroidResource(name: 'ic_stat_larga', defType: 'drawable'),
+          notificationIcon: AndroidResource(name: 'ic_stat_lugarlang', defType: 'drawable'),
           enableWakeLock: true,
           setOngoing: true,
         ),

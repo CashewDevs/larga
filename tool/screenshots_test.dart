@@ -13,28 +13,28 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:larga/app.dart';
-import 'package:larga/core/app_scope.dart';
-import 'package:larga/models/fare.dart';
-import 'package:larga/services/fare_repository.dart';
-import 'package:larga/services/location_service.dart';
-import 'package:larga/services/place_repository.dart';
-import 'package:larga/services/place_search_service.dart';
+import 'package:lugar_lang/app.dart';
+import 'package:lugar_lang/core/app_scope.dart';
+import 'package:lugar_lang/models/fare.dart';
+import 'package:lugar_lang/services/fare_repository.dart';
+import 'package:lugar_lang/services/location_service.dart';
+import 'package:lugar_lang/services/place_repository.dart';
+import 'package:lugar_lang/services/place_search_service.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:larga/services/route_repository.dart';
-import 'package:larga/services/route_review_service.dart';
-import 'package:larga/services/settings_service.dart';
-import 'package:larga/services/trip_alert_service.dart';
-import 'package:larga/services/update_service.dart';
-import 'package:larga/viewmodels/fares_view_model.dart';
-import 'package:larga/viewmodels/location_view_model.dart';
-import 'package:larga/viewmodels/route_reviews_view_model.dart';
-import 'package:larga/viewmodels/routes_view_model.dart';
-import 'package:larga/viewmodels/settings_view_model.dart';
-import 'package:larga/viewmodels/trip_guidance_view_model.dart';
-import 'package:larga/viewmodels/update_view_model.dart';
-import 'package:larga/views/routes/routes_screen.dart';
+import 'package:lugar_lang/services/route_repository.dart';
+import 'package:lugar_lang/services/route_review_service.dart';
+import 'package:lugar_lang/services/settings_service.dart';
+import 'package:lugar_lang/services/trip_alert_service.dart';
+import 'package:lugar_lang/services/update_service.dart';
+import 'package:lugar_lang/viewmodels/fares_view_model.dart';
+import 'package:lugar_lang/viewmodels/location_view_model.dart';
+import 'package:lugar_lang/viewmodels/route_reviews_view_model.dart';
+import 'package:lugar_lang/viewmodels/routes_view_model.dart';
+import 'package:lugar_lang/viewmodels/settings_view_model.dart';
+import 'package:lugar_lang/viewmodels/trip_guidance_view_model.dart';
+import 'package:lugar_lang/viewmodels/update_view_model.dart';
+import 'package:lugar_lang/views/routes/routes_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _FileBundle extends CachingAssetBundle {
@@ -87,7 +87,7 @@ Future<void> shot(WidgetTester tester, String name) async {
 final _sampleVotes = MockClient((_) async {
   Map<String, dynamic> issue(String code, int up, int down, int comments) => {
         'title': 'Route $code: x',
-        'html_url': 'https://github.com/CashewDevs/larga/issues/1',
+        'html_url': 'https://github.com/CashewDevs/lugar-lang/issues/1',
         'comments': comments,
         'reactions': {'+1': up, '-1': down},
       };
@@ -126,7 +126,7 @@ Future<void> _pumpApp(WidgetTester tester, ThemeMode mode, Size size, {bool welc
       placeSearch: PlaceSearchService(),
       places: PlaceRepository(bundle: _FileBundle()),
       reviews: RouteReviewsViewModel(RouteReviewService(client: _sampleVotes)),
-      child: const LargaApp(),
+      child: const LugarLangApp(),
     ),
   ));
 }
@@ -145,7 +145,7 @@ void main() {
     });
     messenger.setMockMethodCallHandler(
       const MethodChannel('plugins.flutter.io/path_provider'),
-      (call) async => Directory.systemTemp.createTempSync('larga').path,
+      (call) async => Directory.systemTemp.createTempSync('lugar_lang').path,
     );
   });
 
@@ -169,7 +169,7 @@ void main() {
       await settle(tester);
       await shot(tester, '3-plan-set-$m');
 
-      await tester.tap(find.text('Larga na!'));
+      await tester.tap(find.text('Tara na!'));
       await shot(tester, '4-options-$m');
       await tester.tap(find.textContaining('No transfer').first);
       await shot(tester, '5-trip-$m');

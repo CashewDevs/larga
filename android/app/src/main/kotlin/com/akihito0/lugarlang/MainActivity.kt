@@ -1,4 +1,4 @@
-package com.akihito0.larga
+package com.akihito0.lugarlang
 
 import io.flutter.embedding.android.FlutterActivity
 

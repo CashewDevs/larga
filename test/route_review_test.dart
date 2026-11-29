@@ -4,17 +4,17 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:larga/models/route_review.dart';
-import 'package:larga/services/data_cache.dart';
-import 'package:larga/services/route_repository.dart';
-import 'package:larga/services/route_review_service.dart';
-import 'package:larga/viewmodels/route_reviews_view_model.dart';
+import 'package:lugar_lang/models/route_review.dart';
+import 'package:lugar_lang/services/data_cache.dart';
+import 'package:lugar_lang/services/route_repository.dart';
+import 'package:lugar_lang/services/route_review_service.dart';
+import 'package:lugar_lang/viewmodels/route_reviews_view_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Map<String, dynamic> issue(String title, {int up = 0, int down = 0, int comments = 0, int number = 1}) => {
       'number': number,
       'title': title,
-      'html_url': 'https://github.com/CashewDevs/larga/issues/$number',
+      'html_url': 'https://github.com/CashewDevs/lugar-lang/issues/$number',
       'comments': comments,
       'reactions': {'+1': up, '-1': down, 'total_count': up + down},
     };

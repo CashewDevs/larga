@@ -1,7 +1,7 @@
 /// Keep in sync with `version:` in pubspec.yaml (a test checks this).
 const appVersion = '1.0.0';
 
-const repoSlug = 'CashewDevs/larga';
+const repoSlug = 'CashewDevs/lugar-lang';
 const repoUrl = 'https://github.com/$repoSlug';
 
 /// Public pages (GitHub renders them; the app links to them).

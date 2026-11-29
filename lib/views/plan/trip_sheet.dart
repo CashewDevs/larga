@@ -264,7 +264,7 @@ class TripSheet extends StatelessWidget {
       _Message(
         icon: Icons.location_searching_rounded,
         title: 'Where are you starting?',
-        body: 'Larga doesn\'t know your location yet. Turn on location, or choose a starting point.',
+        body: 'Lugar Lang doesn\'t know your location yet. Turn on location, or choose a starting point.',
         actions: [
           FilledButton(onPressed: onChooseStart, child: const Text('Choose start')),
           FilledButton.tonal(
@@ -297,9 +297,9 @@ class _GuideButton extends StatelessWidget {
         context: context,
         builder: (context) => AlertDialog(
           icon: const Icon(Icons.navigation_rounded),
-          title: const Text('Larga will follow your trip'),
+          title: const Text('Lugar Lang will follow your trip'),
           content: const Text(
-            'While a trip is guided, Larga uses your location even when the screen is off or the app is '
+            'While a trip is guided, Lugar Lang uses your location even when the screen is off or the app is '
             'closed, to alert you when to para and when you arrive. It stops when you arrive or tap Stop trip. '
             'Your location stays on your phone.',
           ),
@@ -321,7 +321,7 @@ class _GuideButton extends StatelessWidget {
     if (!ok) {
       messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(const SnackBar(content: Text('Turn on location so Larga can tell you when to para.')));
+        ..showSnackBar(const SnackBar(content: Text('Turn on location so Lugar Lang can tell you when to para.')));
     }
   }
 

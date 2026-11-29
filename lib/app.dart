@@ -4,8 +4,8 @@ import 'core/app_scope.dart';
 import 'core/theme.dart';
 import 'views/shell/app_shell.dart';
 
-class LargaApp extends StatelessWidget {
-  const LargaApp({super.key});
+class LugarLangApp extends StatelessWidget {
+  const LugarLangApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +13,7 @@ class LargaApp extends StatelessWidget {
     return ListenableBuilder(
       listenable: settings,
       builder: (context, _) => MaterialApp(
-        title: 'Larga',
+        title: 'Lugar Lang',
         debugShowCheckedModeBanner: false,
         theme: buildTheme(Brightness.light),
         darkTheme: buildTheme(Brightness.dark),

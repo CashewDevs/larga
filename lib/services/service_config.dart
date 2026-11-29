@@ -87,7 +87,7 @@ class ServiceConfigRepository {
     if (!force && last != null && DateTime.now().difference(last) < refreshEvery) return;
     try {
       final response = await _client
-          .get(remoteUri, headers: {'User-Agent': 'Larga/$appVersion (+$repoUrl)'})
+          .get(remoteUri, headers: {'User-Agent': 'LugarLang/$appVersion (+$repoUrl)'})
           .timeout(const Duration(seconds: 10));
       if (response.statusCode != 200) return;
       final config = parse(response.body);

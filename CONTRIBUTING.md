@@ -1,6 +1,6 @@
 # Developer guide
 
-For people who want to build Larga, fix a route or contribute code. Users: see the [README](README.md).
+For people who want to build Lugar Lang, fix a route or contribute code. Users: see the [README](README.md).
 
 ## Build and run
 
@@ -95,7 +95,7 @@ The app uses free servers with usage policies: OpenStreetMap tiles and Nominatim
 
 ## Logo and icons
 
-`LargaLogoPainter` (`lib/views/widgets/larga_logo.dart`) is the single source of the logo. To regenerate the icons:
+`AppLogoPainter` (`lib/views/widgets/app_logo.dart`) is the single source of the logo. To regenerate the icons:
 
 ```bash
 flutter test tool/render_logo_test.dart   # renders assets/brand/*.png and the notification icon
@@ -114,8 +114,8 @@ Settings → **Check for updates** reads the latest GitHub release:
 
 1. Set `version:` in `pubspec.yaml` and `appVersion` in `lib/core/app_info.dart` to the same `X.Y.Z`. A test checks that they match.
 2. `flutter build apk --release`
-3. `cp build/app/outputs/flutter-apk/app-release.apk larga-X.Y.Z.apk`
-4. `gh release create vX.Y.Z larga-X.Y.Z.apk assets/data/routes.json assets/data/fares.json --title "Larga X.Y.Z" --notes "What changed"`
+3. `cp build/app/outputs/flutter-apk/app-release.apk lugar-lang-X.Y.Z.apk`
+4. `gh release create vX.Y.Z lugar-lang-X.Y.Z.apk assets/data/routes.json assets/data/fares.json --title "Lugar Lang X.Y.Z" --notes "What changed"`
 
 **Data-only update** (new routes or fares, same app): rebuild the data, commit it, then replace the files on the latest release:
 

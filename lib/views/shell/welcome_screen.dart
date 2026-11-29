@@ -4,7 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/app_info.dart';
 import '../../core/motion.dart';
 import '../widgets/icon_tile.dart';
-import '../widgets/larga_logo.dart';
+import '../widgets/app_logo.dart';
 import '../widgets/press_scale.dart';
 
 /// First run: what the app does, what happens to your location, and the terms, shown before
@@ -35,9 +35,9 @@ class WelcomeScreen extends StatelessWidget {
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(24, 32, 24, 16),
                   children: [
-                    const Align(alignment: Alignment.centerLeft, child: LargaLogo(size: 64)).poppyIn(i++),
+                    const Align(alignment: Alignment.centerLeft, child: AppLogo(size: 64)).poppyIn(i++),
                     const SizedBox(height: 20),
-                    Text('Welcome to Larga', style: text.headlineMedium).poppyIn(i++),
+                    Text('Welcome to Lugar Lang', style: text.headlineMedium).poppyIn(i++),
                     const SizedBox(height: 6),
                     Text(
                       'Find which jeepney to ride in Metro Cebu, where to wait and where to para.',
@@ -47,7 +47,7 @@ class WelcomeScreen extends StatelessWidget {
                     const _Point(
                       icon: Icons.my_location_rounded,
                       title: 'Your location stays on your phone',
-                      body: 'Larga uses it to plan trips from where you are and to alert you when to para. '
+                      body: 'Lugar Lang uses it to plan trips from where you are and to alert you when to para. '
                           'To draw walking paths, only the start and end of each walk are sent to the '
                           'OpenStreetMap routing service.',
                     ).poppyIn(i++),

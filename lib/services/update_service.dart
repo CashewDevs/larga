@@ -14,7 +14,7 @@ class UpdateService {
   static final latestReleaseUri = Uri.https('api.github.com', '/repos/$repoSlug/releases/latest');
   static const _headers = {
     'Accept': 'application/vnd.github+json',
-    'User-Agent': 'Larga/$appVersion (+$repoUrl)',
+    'User-Agent': 'LugarLang/$appVersion (+$repoUrl)',
   };
 
   /// Null when the repository has no published release yet.

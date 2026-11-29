@@ -1,20 +1,20 @@
-<img src="assets/brand/logo.svg" alt="Larga logo" width="96">
+<img src="assets/brand/logo.svg" alt="Lugar Lang logo" width="96">
 
-# Larga
+# Lugar Lang
 
-**Find the right jeepney in Metro Cebu.** Tell Larga where you're going and it tells you which jeep to ride, where to wait, where to *para*, and about how much it costs.
+**Find the right jeepney in Metro Cebu.** Tell Lugar Lang where you're going and it tells you which jeep to ride, where to wait, where to *para*, and about how much it costs.
 
 Free, no account, and it works even without internet.
 
-<a href="https://github.com/CashewDevs/larga/releases/latest"><img src="https://img.shields.io/badge/Download-Android%20APK-1E6BFF?style=for-the-badge&logo=android&logoColor=white" alt="Download the Android APK" height="40"></a>
+<a href="https://github.com/CashewDevs/lugar-lang/releases/latest"><img src="https://img.shields.io/badge/Download-Android%20APK-1E6BFF?style=for-the-badge&logo=android&logoColor=white" alt="Download the Android APK" height="40"></a>
 
 *(Placeholder: the download goes live with the first release.)*
 
 > **Developer?** See the [developer guide](CONTRIBUTING.md).
 
-## What Larga does
+## What Lugar Lang does
 
-- **Plans your trip.** Pick where you're going: search a place, or press and hold on the map. Then tap **Larga na!** Larga shows the ways to get there: the walk to the jeep, which jeep code to ride, any transfer, and the walk at the end.
+- **Plans your trip.** Pick where you're going: search a place, or press and hold on the map. Then tap **Tara na!** Lugar Lang shows the ways to get there: the walk to the jeep, which jeep code to ride, any transfer, and the walk at the end.
 - **Shows exactly where to wait.** A pin marks the side of the road to stand on, and the app tells you whether you need to cross first.
 - **Tells you when to get off.** Tap **Start trip**. Your phone vibrates and pops up a reminder when your stop is near, even with the screen off.
 - **Estimates the fare.** Turn on the student / senior / PWD discount in Settings and the estimates include it.
@@ -23,12 +23,12 @@ Free, no account, and it works even without internet.
 
 ## Get the app (Android)
 
-Larga is for Android 7.0 or newer. It is not on the Play Store yet.
+Lugar Lang is for Android 7.0 or newer. It is not on the Play Store yet.
 
-1. On your phone, open the [latest release](https://github.com/CashewDevs/larga/releases/latest).
-2. Under **Assets**, tap the file that ends in **.apk**, e.g. `larga-1.0.0.apk`.
+1. On your phone, open the [latest release](https://github.com/CashewDevs/lugar-lang/releases/latest).
+2. Under **Assets**, tap the file that ends in **.apk**, e.g. `lugar-lang-1.0.0.apk`.
 3. Open the downloaded file. If Android asks, allow your browser to install apps.
-4. Tap **Install**, then open **Larga**.
+4. Tap **Install**, then open **Lugar Lang**.
 
 When a new version or new routes come out, go to **Settings → Check for updates** in the app.
 
@@ -49,20 +49,20 @@ Every route has its own page on GitHub where riders vote 👍 ("it rides like th
 
 ## Found a wrong route?
 
-[Report it here](https://github.com/CashewDevs/larga/issues/new?title=Wrong%20route%3A%20) (you need a free GitHub account), or use **Settings → Report a wrong route** in the app. Tell us:
+[Report it here](https://github.com/CashewDevs/lugar-lang/issues/new?title=Wrong%20route%3A%20) (you need a free GitHub account), or use **Settings → Report a wrong route** in the app. Tell us:
 
 - the jeep code (e.g. 04L)
 - where it actually goes (street names or landmarks)
 - when you rode it
 
-## Why "Larga"?
+## Why "Lugar Lang"?
 
-*Larga* is Cebuano for "to set off". **Larga na!** means "Let's go!"
+"*Lugar lang!*" is what every Cebu rider says to tell the driver to stop: "Just here, please." Getting you to that moment at the right place is what this app is for.
 
 ## Credits
 
 Map and route data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Place search from [Overture Maps](https://overturemaps.org). Route reference from [Cebu Jeepneys](https://cebujeepneys.weebly.com) by John Mercado Lee. Full details in [NOTICE.md](NOTICE.md).
 
-[Privacy policy](docs/PRIVACY.md) · [Terms of use](docs/TERMS.md) · Questions: [GitHub issues](https://github.com/CashewDevs/larga/issues)
+[Privacy policy](docs/PRIVACY.md) · [Terms of use](docs/TERMS.md) · Questions: [GitHub issues](https://github.com/CashewDevs/lugar-lang/issues)
 
-Larga is open source under the [MIT license](LICENSE).
+Lugar Lang is open source under the [MIT license](LICENSE).

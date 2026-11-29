@@ -6,25 +6,25 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:larga/core/app_info.dart';
-import 'package:larga/core/app_scope.dart';
-import 'package:larga/core/theme.dart';
-import 'package:larga/models/release.dart';
-import 'package:larga/services/data_cache.dart';
-import 'package:larga/services/fare_repository.dart';
-import 'package:larga/services/location_service.dart';
-import 'package:larga/services/place_search_service.dart';
-import 'package:larga/services/route_repository.dart';
-import 'package:larga/services/settings_service.dart';
-import 'package:larga/services/trip_alert_service.dart';
-import 'package:larga/services/update_service.dart';
-import 'package:larga/viewmodels/fares_view_model.dart';
-import 'package:larga/viewmodels/location_view_model.dart';
-import 'package:larga/viewmodels/routes_view_model.dart';
-import 'package:larga/viewmodels/settings_view_model.dart';
-import 'package:larga/viewmodels/trip_guidance_view_model.dart';
-import 'package:larga/viewmodels/update_view_model.dart';
-import 'package:larga/views/settings/settings_screen.dart';
+import 'package:lugar_lang/core/app_info.dart';
+import 'package:lugar_lang/core/app_scope.dart';
+import 'package:lugar_lang/core/theme.dart';
+import 'package:lugar_lang/models/release.dart';
+import 'package:lugar_lang/services/data_cache.dart';
+import 'package:lugar_lang/services/fare_repository.dart';
+import 'package:lugar_lang/services/location_service.dart';
+import 'package:lugar_lang/services/place_search_service.dart';
+import 'package:lugar_lang/services/route_repository.dart';
+import 'package:lugar_lang/services/settings_service.dart';
+import 'package:lugar_lang/services/trip_alert_service.dart';
+import 'package:lugar_lang/services/update_service.dart';
+import 'package:lugar_lang/viewmodels/fares_view_model.dart';
+import 'package:lugar_lang/viewmodels/location_view_model.dart';
+import 'package:lugar_lang/viewmodels/routes_view_model.dart';
+import 'package:lugar_lang/viewmodels/settings_view_model.dart';
+import 'package:lugar_lang/viewmodels/trip_guidance_view_model.dart';
+import 'package:lugar_lang/viewmodels/update_view_model.dart';
+import 'package:lugar_lang/views/settings/settings_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _FileBundle extends CachingAssetBundle {
@@ -36,11 +36,11 @@ Map<String, dynamic> _json(String path) => jsonDecode(File(path).readAsStringSyn
 
 Map<String, dynamic> _release(String tag, {bool data = true}) => {
       'tag_name': tag,
-      'name': 'Larga $tag',
-      'html_url': 'https://github.com/CashewDevs/larga/releases/tag/$tag',
+      'name': 'Lugar Lang $tag',
+      'html_url': 'https://github.com/CashewDevs/lugar-lang/releases/tag/$tag',
       'published_at': '2026-11-30T08:00:00Z',
       'assets': [
-        {'name': 'larga-${tag.substring(1)}.apk', 'browser_download_url': 'https://dl.test/larga.apk'},
+        {'name': 'lugar-lang-${tag.substring(1)}.apk', 'browser_download_url': 'https://dl.test/lugar-lang.apk'},
         if (data) ...[
           {'name': 'routes.json', 'browser_download_url': 'https://dl.test/routes.json'},
           {'name': 'fares.json', 'browser_download_url': 'https://dl.test/fares.json'},
@@ -66,7 +66,7 @@ void main() {
   test('release assets are recognised', () {
     final r = ReleaseInfo.fromJson(_release('v1.2.0'));
     expect(r.version, '1.2.0');
-    expect(r.apkUrl, 'https://dl.test/larga.apk');
+    expect(r.apkUrl, 'https://dl.test/lugar-lang.apk');
     expect(r.routesUrl, 'https://dl.test/routes.json');
     expect(r.faresUrl, 'https://dl.test/fares.json');
   });
@@ -146,7 +146,7 @@ void main() {
       await updates.check();
       expect(updates.status, UpdateStatus.upToDate);
       expect(updates.appUpdateAvailable, isTrue);
-      expect(updates.downloadUrl, 'https://dl.test/larga.apk');
+      expect(updates.downloadUrl, 'https://dl.test/lugar-lang.apk');
     });
 
     test('data in a newer format is not applied', () async {
@@ -217,7 +217,7 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
-    expect(find.text('Download Larga 1.1.0'), findsOneWidget);
+    expect(find.text('Download Lugar Lang 1.1.0'), findsOneWidget);
     expect(find.textContaining('is available (you have $appVersion)'), findsOneWidget);
     await tester.binding.setSurfaceSize(null);
   });

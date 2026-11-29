@@ -2,7 +2,7 @@
 
 *Last updated: November 29, 2026*
 
-Larga is a free, open-source jeepney trip planner for Metro Cebu, made as a personal project. By using the app, you agree to these terms.
+Lugar Lang is a free, open-source jeepney trip planner for Metro Cebu, made as a personal project. By using the app, you agree to these terms.
 
 ## Routes and fares are guidance, not guarantees
 
@@ -20,7 +20,7 @@ When in doubt, ask the driver or other riders.
 
 ## Provided as is
 
-Larga is provided free and **as is, without any warranty**. To the extent permitted by law, the developer is not liable for any loss, delay, cost or harm that comes from using the app or relying on its information. The app's source code is licensed under the [MIT License](../LICENSE), which contains the same disclaimer.
+Lugar Lang is provided free and **as is, without any warranty**. To the extent permitted by law, the developer is not liable for any loss, delay, cost or harm that comes from using the app or relying on its information. The app's source code is licensed under the [MIT License](../LICENSE), which contains the same disclaimer.
 
 ## Third-party services
 
@@ -32,7 +32,7 @@ Votes and comments are posted on GitHub under your own account and follow [GitHu
 
 ## No affiliation
 
-Larga is independent. It is not affiliated with, endorsed by or connected to:
+Lugar Lang is independent. It is not affiliated with, endorsed by or connected to:
 - the LTFRB, DOTr or any government agency;
 - any jeepney operator or cooperative, including brands such as Mango Jeep;
 - any mall, school or business named in the app.
@@ -45,4 +45,4 @@ Map and route data © OpenStreetMap contributors, under the [Open Database Licen
 
 ## Changes and contact
 
-These terms may change; the current version is always on this page. Questions: [open an issue on GitHub](https://github.com/CashewDevs/larga/issues).
+These terms may change; the current version is always on this page. Questions: [open an issue on GitHub](https://github.com/CashewDevs/lugar-lang/issues).

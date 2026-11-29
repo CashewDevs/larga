@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:larga/models/fare.dart';
-import 'package:larga/models/jeep_route.dart';
+import 'package:lugar_lang/models/fare.dart';
+import 'package:lugar_lang/models/jeep_route.dart';
 
 void main() {
   late FareTable fares;

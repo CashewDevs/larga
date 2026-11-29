@@ -4,23 +4,23 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:larga/core/app_scope.dart';
-import 'package:larga/core/theme.dart';
-import 'package:larga/models/fare.dart';
-import 'package:larga/services/fare_repository.dart';
-import 'package:larga/services/location_service.dart';
-import 'package:larga/services/place_search_service.dart';
-import 'package:larga/services/route_repository.dart';
-import 'package:larga/services/settings_service.dart';
-import 'package:larga/services/trip_alert_service.dart';
-import 'package:larga/services/update_service.dart';
-import 'package:larga/viewmodels/fares_view_model.dart';
-import 'package:larga/viewmodels/location_view_model.dart';
-import 'package:larga/viewmodels/routes_view_model.dart';
-import 'package:larga/viewmodels/settings_view_model.dart';
-import 'package:larga/viewmodels/trip_guidance_view_model.dart';
-import 'package:larga/viewmodels/update_view_model.dart';
-import 'package:larga/views/plan/plan_screen.dart';
+import 'package:lugar_lang/core/app_scope.dart';
+import 'package:lugar_lang/core/theme.dart';
+import 'package:lugar_lang/models/fare.dart';
+import 'package:lugar_lang/services/fare_repository.dart';
+import 'package:lugar_lang/services/location_service.dart';
+import 'package:lugar_lang/services/place_search_service.dart';
+import 'package:lugar_lang/services/route_repository.dart';
+import 'package:lugar_lang/services/settings_service.dart';
+import 'package:lugar_lang/services/trip_alert_service.dart';
+import 'package:lugar_lang/services/update_service.dart';
+import 'package:lugar_lang/viewmodels/fares_view_model.dart';
+import 'package:lugar_lang/viewmodels/location_view_model.dart';
+import 'package:lugar_lang/viewmodels/routes_view_model.dart';
+import 'package:lugar_lang/viewmodels/settings_view_model.dart';
+import 'package:lugar_lang/viewmodels/trip_guidance_view_model.dart';
+import 'package:lugar_lang/viewmodels/update_view_model.dart';
+import 'package:lugar_lang/views/plan/plan_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _FileBundle extends CachingAssetBundle {
@@ -87,7 +87,7 @@ void main() {
       expect(find.text('JY Square Mall'), findsOneWidget);
       expect(find.text('Ayala Center Cebu'), findsOneWidget);
 
-      await tester.tap(find.text('Larga na!'));
+      await tester.tap(find.text('Tara na!'));
       await settle(tester);
       expect(find.textContaining('to get there'), findsOneWidget);
       expect(find.text('Least walking'), findsOneWidget);
@@ -109,7 +109,7 @@ void main() {
       expect(find.textContaining('to get there'), findsOneWidget);
       await tester.tap(find.byTooltip('Close'));
       await settle(tester);
-      expect(find.text('Larga na!'), findsOneWidget);
+      expect(find.text('Tara na!'), findsOneWidget);
 
       await tester.binding.setSurfaceSize(null);
     });

@@ -3,12 +3,12 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:larga/services/data_cache.dart';
-import 'package:larga/services/place_search_service.dart';
-import 'package:larga/services/service_config.dart';
-import 'package:larga/services/settings_service.dart';
-import 'package:larga/services/walk_route_service.dart';
-import 'package:larga/viewmodels/settings_view_model.dart';
+import 'package:lugar_lang/services/data_cache.dart';
+import 'package:lugar_lang/services/place_search_service.dart';
+import 'package:lugar_lang/services/service_config.dart';
+import 'package:lugar_lang/services/settings_service.dart';
+import 'package:lugar_lang/services/walk_route_service.dart';
+import 'package:lugar_lang/viewmodels/settings_view_model.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

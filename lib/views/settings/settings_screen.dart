@@ -10,7 +10,7 @@ import '../../viewmodels/update_view_model.dart';
 import '../widgets/icon_tile.dart';
 import 'route_reviews_screen.dart';
 import '../widgets/info_sheet.dart';
-import '../widgets/larga_logo.dart';
+import '../widgets/app_logo.dart';
 import '../widgets/press_scale.dart';
 
 const _repoUrl = repoUrl;
@@ -241,7 +241,7 @@ class SettingsScreen extends StatelessWidget {
               title: 'Cebu Jeepneys by John Mercado Lee',
               children: const [
                 InfoText('Cebu Jeepneys by John Mercado Lee was consulted as a reference while choosing '
-                    'routes. No content from it is copied into Larga.'),
+                    'routes. No content from it is copied into Lugar Lang.'),
               ],
               linkLabel: 'cebujeepneys.weebly.com',
               linkUrl: 'https://cebujeepneys.weebly.com',
@@ -253,14 +253,14 @@ class SettingsScreen extends StatelessWidget {
             summary: 'Font, packages and data',
             onTap: () => showLicensePage(
               context: context,
-              applicationName: 'Larga',
+              applicationName: 'Lugar Lang',
               applicationVersion: appVersion,
-              applicationIcon: const Padding(padding: EdgeInsets.all(12), child: LargaLogo(size: 56)),
+              applicationIcon: const Padding(padding: EdgeInsets.all(12), child: AppLogo(size: 56)),
             ),
           ),
           ListTile(
-            leading: const LargaLogo(size: 40),
-            title: const Text('Larga is open source'),
+            leading: const AppLogo(size: 40),
+            title: const Text('Lugar Lang is open source'),
             subtitle: const Text('Version $appVersion · MIT license', maxLines: 1, overflow: TextOverflow.ellipsis),
             trailing: const Icon(Icons.open_in_new_rounded),
             onTap: () => _open(_repoUrl),
@@ -346,7 +346,7 @@ class _UpdateTile extends StatelessWidget {
       builder: (context, _) {
         final release = updates.release;
         final (String subtitle, IconData icon) = switch (updates.status) {
-          UpdateStatus.idle => ('Larga v$appVersion · tap to check', Icons.system_update_rounded),
+          UpdateStatus.idle => ('Lugar Lang v$appVersion · tap to check', Icons.system_update_rounded),
           UpdateStatus.checking => ('Checking GitHub…', Icons.system_update_rounded),
           UpdateStatus.upToDate => ('You have the latest routes and fares.', Icons.check_circle_rounded),
           UpdateStatus.updated => ('Updated: ${updates.changes.join(', ')}. Already in use.', Icons.check_circle_rounded),
@@ -385,7 +385,7 @@ class _UpdateTile extends StatelessWidget {
                           Text(
                             updates.dataNeedsNewerApp
                                 ? 'New route data needs the new app version ${release.version}.'
-                                : 'Larga ${release.version} is available (you have $appVersion).',
+                                : 'Lugar Lang ${release.version} is available (you have $appVersion).',
                             style: Theme.of(context).textTheme.bodyMedium,
                           ),
                           const SizedBox(height: 4),
@@ -400,7 +400,7 @@ class _UpdateTile extends StatelessWidget {
                               onPressed: () => launchUrl(Uri.parse(updates.downloadUrl!),
                                   mode: LaunchMode.externalApplication),
                               icon: const Icon(Icons.download_rounded),
-                              label: Text('Download Larga ${release.version}'),
+                              label: Text('Download Lugar Lang ${release.version}'),
                             ),
                           ),
                         ],

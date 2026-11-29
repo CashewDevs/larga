@@ -18,7 +18,7 @@ class TripAlertService {
     if (_ready) return;
     await _notifications.initialize(
       settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@drawable/ic_stat_larga'),
+        android: AndroidInitializationSettings('@drawable/ic_stat_lugarlang'),
         iOS: DarwinInitializationSettings(
           requestAlertPermission: false,
           requestBadgePermission: false,

@@ -4,15 +4,15 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:larga/models/fare.dart';
-import 'package:larga/models/jeep_route.dart';
-import 'package:larga/models/trip.dart';
-import 'package:larga/models/trip_alert.dart';
-import 'package:larga/services/location_service.dart';
-import 'package:larga/services/trip_alert_service.dart';
-import 'package:larga/services/trip_planner.dart';
-import 'package:larga/viewmodels/location_view_model.dart';
-import 'package:larga/viewmodels/trip_guidance_view_model.dart';
+import 'package:lugar_lang/models/fare.dart';
+import 'package:lugar_lang/models/jeep_route.dart';
+import 'package:lugar_lang/models/trip.dart';
+import 'package:lugar_lang/models/trip_alert.dart';
+import 'package:lugar_lang/services/location_service.dart';
+import 'package:lugar_lang/services/trip_alert_service.dart';
+import 'package:lugar_lang/services/trip_planner.dart';
+import 'package:lugar_lang/viewmodels/location_view_model.dart';
+import 'package:lugar_lang/viewmodels/trip_guidance_view_model.dart';
 
 /// GPS we can move by hand.
 class _FakeLocation extends LocationService {

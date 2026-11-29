@@ -61,7 +61,7 @@ class WalkRouteService {
     final uri = Uri.parse('${_service('table')}/$coords'
         '?sources=$src&destinations=$dst&annotations=distance');
     final response = await _client
-        .get(uri, headers: {'User-Agent': 'Larga/$appVersion (+$repoUrl)'})
+        .get(uri, headers: {'User-Agent': 'LugarLang/$appVersion (+$repoUrl)'})
         .timeout(const Duration(seconds: 12));
     if (response.statusCode != 200) throw http.ClientException('HTTP ${response.statusCode}', uri);
     final json = jsonDecode(response.body) as Map<String, dynamic>;
@@ -76,7 +76,7 @@ class WalkRouteService {
     final uri = Uri.parse('${_service('route')}/${from.longitude},${from.latitude};${to.longitude},${to.latitude}'
         '?overview=full&geometries=geojson');
     final response = await _client
-        .get(uri, headers: {'User-Agent': 'Larga/$appVersion (+$repoUrl)'})
+        .get(uri, headers: {'User-Agent': 'LugarLang/$appVersion (+$repoUrl)'})
         .timeout(const Duration(seconds: 12));
     if (response.statusCode != 200) throw http.ClientException('HTTP ${response.statusCode}', uri);
     return parse(response.body, from, to);

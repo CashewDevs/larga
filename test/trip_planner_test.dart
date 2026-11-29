@@ -3,11 +3,11 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:larga/core/geo.dart';
-import 'package:larga/models/fare.dart';
-import 'package:larga/models/jeep_route.dart';
-import 'package:larga/models/trip.dart';
-import 'package:larga/services/trip_planner.dart';
+import 'package:lugar_lang/core/geo.dart';
+import 'package:lugar_lang/models/fare.dart';
+import 'package:lugar_lang/models/jeep_route.dart';
+import 'package:lugar_lang/models/trip.dart';
+import 'package:lugar_lang/services/trip_planner.dart';
 
 /// A straight jeep line between two points; [both] adds the reverse direction.
 JeepRoute line(String code, LatLng a, LatLng b, {String aName = 'A', String bName = 'B', bool both = true}) {

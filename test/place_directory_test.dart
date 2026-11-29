@@ -1,11 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:larga/models/place.dart';
-import 'package:larga/models/place_directory.dart';
-import 'package:larga/services/place_repository.dart';
-import 'package:larga/services/place_search_service.dart';
-import 'package:larga/viewmodels/place_search_view_model.dart';
+import 'package:lugar_lang/models/place.dart';
+import 'package:lugar_lang/models/place_directory.dart';
+import 'package:lugar_lang/services/place_repository.dart';
+import 'package:lugar_lang/services/place_search_service.dart';
+import 'package:lugar_lang/viewmodels/place_search_view_model.dart';
 import 'package:latlong2/latlong.dart';
 
 PlaceDirectory _directory() => PlaceDirectory.fromJson({

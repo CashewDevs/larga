@@ -2,23 +2,23 @@
 
 *Last updated: November 29, 2026*
 
-Larga is a free, open-source jeepney trip planner for Metro Cebu, made as a personal project. This page explains what happens to your information when you use the app.
+Lugar Lang is a free, open-source jeepney trip planner for Metro Cebu, made as a personal project. This page explains what happens to your information when you use the app.
 
-**The short version:** Larga has no account, no tracking and no server of its own. Your location stays on your phone. A few free map services that the app talks to directly see some information, explained below.
+**The short version:** Lugar Lang has no account, no tracking and no server of its own. Your location stays on your phone. A few free map services that the app talks to directly see some information, explained below.
 
 ## Who is responsible
 
-The Larga developer, publishing the app at [github.com/CashewDevs/larga](https://github.com/CashewDevs/larga). To ask a question or make a request about your privacy, [open an issue on GitHub](https://github.com/CashewDevs/larga/issues).
+The Lugar Lang developer, publishing the app at [github.com/CashewDevs/lugar-lang](https://github.com/CashewDevs/lugar-lang). To ask a question or make a request about your privacy, [open an issue on GitHub](https://github.com/CashewDevs/lugar-lang/issues).
 
-## What Larga does on your phone
+## What Lugar Lang does on your phone
 
-- **Your location.** Only after you tap **Allow location**: to show where you are, to plan trips from your location, and during a guided trip to alert you when to *para* and when you arrive. During a guided trip, Larga keeps reading your location while the screen is off or the app is closed. A notification shows while this happens, and it stops when you arrive or tap **Stop trip**. Your location is never stored or sent to the developer.
-- **Your settings.** Your theme, fare discount and similar choices, plus downloaded route data and the last route votes, are stored only on your phone. Uninstalling Larga deletes them.
-- **No accounts, ads, analytics or tracking.** Larga does not collect or sell personal information.
+- **Your location.** Only after you tap **Allow location**: to show where you are, to plan trips from your location, and during a guided trip to alert you when to *para* and when you arrive. During a guided trip, Lugar Lang keeps reading your location while the screen is off or the app is closed. A notification shows while this happens, and it stops when you arrive or tap **Stop trip**. Your location is never stored or sent to the developer.
+- **Your settings.** Your theme, fare discount and similar choices, plus downloaded route data and the last route votes, are stored only on your phone. Uninstalling Lugar Lang deletes them.
+- **No accounts, ads, analytics or tracking.** Lugar Lang does not collect or sell personal information.
 
 ## What other services see
 
-Larga connects directly to these services. Like any website, they see your phone's internet (IP) address, and they receive only what is listed:
+Lugar Lang connects directly to these services. Like any website, they see your phone's internet (IP) address, and they receive only what is listed:
 
 | Service | When | What it receives |
 |---|---|---|
@@ -35,7 +35,7 @@ Under the Philippine Data Privacy Act of 2012 (RA 10173), you have the right to 
 
 ## Children
 
-Larga is a general transit tool and is not directed at children.
+Lugar Lang is a general transit tool and is not directed at children.
 
 ## Changes
 

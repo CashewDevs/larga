@@ -2,11 +2,11 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-/// Larga's mark: a route line shaped like an "L" that starts at a ring (where you board)
+/// Lugar Lang's mark: a route line shaped like an "L" that starts at a ring (where you board)
 /// and ends at a dot (where you para). Same geometry as assets/brand/logo.svg and the
 /// launcher icons (rendered by tool/render_logo_test.dart).
-class LargaLogo extends StatelessWidget {
-  const LargaLogo({super.key, this.size = 48, this.background, this.foreground});
+class AppLogo extends StatelessWidget {
+  const AppLogo({super.key, this.size = 48, this.background, this.foreground});
 
   final double size;
 
@@ -21,15 +21,15 @@ class LargaLogo extends StatelessWidget {
         borderRadius: BorderRadius.circular(size * 0.28),
         child: CustomPaint(
           size: Size.square(size),
-          painter: LargaLogoPainter(background: background ?? brandBlue, foreground: foreground ?? Colors.white),
+          painter: AppLogoPainter(background: background ?? brandBlue, foreground: foreground ?? Colors.white),
         ),
       );
 }
 
 /// Just the mark (no tile), sized and coloured like an icon: it follows the surrounding
 /// [IconTheme], e.g. inside a button.
-class LargaMark extends StatelessWidget {
-  const LargaMark({super.key, this.size});
+class AppMark extends StatelessWidget {
+  const AppMark({super.key, this.size});
 
   final double? size;
 
@@ -40,13 +40,13 @@ class LargaMark extends StatelessWidget {
     return CustomPaint(
       size: Size.square(side),
       // Scaled up so the mark, not its tile padding, fills the icon box.
-      painter: LargaLogoPainter(foreground: icon.color ?? Colors.white, scale: 1.65),
+      painter: AppLogoPainter(foreground: icon.color ?? Colors.white, scale: 1.65),
     );
   }
 }
 
-class LargaLogoPainter extends CustomPainter {
-  const LargaLogoPainter({this.background, this.foreground = Colors.white, this.scale = 1});
+class AppLogoPainter extends CustomPainter {
+  const AppLogoPainter({this.background, this.foreground = Colors.white, this.scale = 1});
 
   /// Null paints only the mark (transparent background, e.g. an adaptive icon foreground).
   final Color? background;
@@ -108,6 +108,6 @@ class LargaLogoPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(LargaLogoPainter old) =>
+  bool shouldRepaint(AppLogoPainter old) =>
       old.background != background || old.foreground != foreground || old.scale != scale;
 }

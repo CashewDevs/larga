@@ -13,7 +13,7 @@ import 'service_config.dart';
 class PlaceSearchService {
   PlaceSearchService({http.Client? client}) : _client = client ?? http.Client();
 
-  static const userAgent = 'Larga/1.0 (com.akihito0.larga; +https://github.com/CashewDevs/larga)';
+  static const userAgent = 'LugarLang/1.0 (com.akihito0.lugarlang; +https://github.com/CashewDevs/lugar-lang)';
 
   /// west, north, east, south
   static const viewbox = '123.82,10.42,124.00,10.22';

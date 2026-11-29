@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Larga route data pipeline (Python 3 standard library only).
+"""Lugar Lang route data pipeline (Python 3 standard library only).
 
 Commands:
   discover          List OSM route relations in the Metro Cebu bbox -> tool/osm_relations.csv
@@ -35,7 +35,7 @@ REL_CSV = os.path.join(TOOL, "osm_relations.csv")
 GEO_REPORT = os.path.join(TOOL, "geocode_report.csv")
 
 BBOX = (10.22, 123.82, 10.42, 124.00)  # south, west, north, east
-USER_AGENT = "LargaRouteBuilder/0.1 (+https://github.com/CashewDevs/larga)"
+USER_AGENT = "LugarLangRouteBuilder/0.1 (+https://github.com/CashewDevs/lugar-lang)"
 OVERPASS = "https://overpass-api.de/api/interpreter"
 OVERPASS_MIRRORS = ["https://overpass.kumi.systems/api/interpreter",
                     "https://overpass.private.coffee/api/interpreter"]

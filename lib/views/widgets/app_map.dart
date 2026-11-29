@@ -60,7 +60,7 @@ class AppMap extends StatelessWidget {
           key: ValueKey(dark),
           urlTemplate: ServiceConfigRepository.current.tileUrl,
           maxNativeZoom: 19,
-          userAgentPackageName: 'com.akihito0.larga',
+          userAgentPackageName: 'com.akihito0.lugarlang',
           tileBuilder: dark ? _darkTileBuilder : null,
         ),
         ...layers,

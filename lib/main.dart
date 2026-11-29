@@ -45,7 +45,7 @@ Future<void> main() async {
       ['OpenStreetMap data (routes, stops, map, walking paths)'],
       'Map data © OpenStreetMap contributors, available under the Open Database License (ODbL) 1.0: '
           'https://opendatacommons.org/licenses/odbl/1-0/ . The route database derived from it '
-          '(assets/data/routes.json) is published under the ODbL at https://github.com/CashewDevs/larga .',
+          '(assets/data/routes.json) is published under the ODbL at https://github.com/CashewDevs/lugar-lang .',
     );
   });
   final prefs = await SharedPreferences.getInstance();
@@ -69,6 +69,6 @@ Future<void> main() async {
     placeSearch: PlaceSearchService(),
     places: PlaceRepository(),
     reviews: RouteReviewsViewModel(RouteReviewService(cache: cache)),
-    child: const LargaApp(),
+    child: const LugarLangApp(),
   ));
 }

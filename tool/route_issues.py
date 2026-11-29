@@ -23,7 +23,7 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROUTES = os.path.join(ROOT, "assets", "data", "routes.json")
-REPO = "CashewDevs/larga"
+REPO = "CashewDevs/lugar-lang"
 LABEL = "route-review"
 ROUTE_INDEX_URL = f"https://github.com/{REPO}/blob/main/docs/ROUTES.md"
 
@@ -42,17 +42,17 @@ def title(route):
 def body(route):
     heads = " / ".join(d["headsign"] for d in route["directions"])
     kind = "modern" if route.get("type") == "modern" else "traditional"
-    return f"""Is **{route['code']} ({route['name']})** right in Larga? ({kind} jeep, {heads})
+    return f"""Is **{route['code']} ({route['name']})** right in Lugar Lang? ({kind} jeep, {heads})
 
 **Vote with a reaction on this post:**
-- 👍 you have ridden it and the route in Larga matches
+- 👍 you have ridden it and the route in Lugar Lang matches
 - 👎 something is wrong
 
 **Then comment** with what is different (streets, stops, terminals, the real code on the windshield) and roughly when you rode it.
 
 You can check the route in the app (Routes tab, search `{route['code']}`) or in the [route list]({ROUTE_INDEX_URL}).
 
-<sub>One issue per route, created by `tool/route_issues.py`. Larga reads the votes in Settings → Route reviews.</sub>
+<sub>One issue per route, created by `tool/route_issues.py`. Lugar Lang reads the votes in Settings → Route reviews.</sub>
 """
 
 

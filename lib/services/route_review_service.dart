@@ -15,7 +15,7 @@ class RouteReviewService {
   static const cacheKey = 'data.reviews_json';
   static const _headers = {
     'Accept': 'application/vnd.github+json',
-    'User-Agent': 'Larga/$appVersion (+$repoUrl)',
+    'User-Agent': 'LugarLang/$appVersion (+$repoUrl)',
   };
 
   final http.Client _client;
