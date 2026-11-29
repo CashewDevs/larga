@@ -86,7 +86,8 @@ void main() {
       // Open the first option (its first code badge in the sheet).
       await tester.tap(find.textContaining('No transfer').first);
       await settle(tester);
-      expect(find.textContaining('Wait on the'), findsWidgets);
+      expect(find.textContaining('at the pin'), findsWidgets);
+      expect(find.textContaining('comes from your left'), findsWidgets);
       expect(find.textContaining('Para (get off)'), findsWidgets);
       expect(find.textContaining('Total fare'), findsOneWidget);
 

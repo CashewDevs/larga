@@ -23,21 +23,36 @@ List<Widget> planLayers(BuildContext context, PlanViewModel vm) {
     MarkerLayer(markers: [
       if (trip != null)
         for (final (i, ride) in trip.rides.indexed) ...[
+          // Code badge mid-ride, so it never covers the pins.
           Marker(
-            key: ValueKey('alight-${trip.key}-$i'),
-            point: ride.alight.point,
-            width: 22,
-            height: 22,
-            child: _StopDot(color: rideColor(scheme, i)).animate().scaleXY(begin: 0, curve: Curves.easeOutBack),
-          ),
-          Marker(
-            key: ValueKey('board-${trip.key}-$i'),
-            point: ride.board.point,
+            key: ValueKey('code-${trip.key}-$i'),
+            point: ride.path[ride.path.length ~/ 2],
             width: 64,
             height: 30,
             child: Center(
               child: RouteCodeBadge(code: ride.route.code, small: true, hero: false, color: rideColor(scheme, i)),
             ).animate().scaleXY(begin: 0, delay: 120.ms, curve: Curves.easeOutBack),
+          ),
+          // Teardrop pins on the curb where the jeep stops: where to wait, where to para.
+          Marker(
+            key: ValueKey('para-${trip.key}-$i'),
+            point: ride.alight.curb,
+            width: _TripPin.size,
+            height: _TripPin.size,
+            alignment: Alignment.topCenter,
+            child: _TripPin(color: rideColor(scheme, i), icon: Icons.notifications_active_rounded)
+                .animate()
+                .scaleXY(begin: 0, delay: 200.ms, alignment: Alignment.bottomCenter, curve: Curves.easeOutBack),
+          ),
+          Marker(
+            key: ValueKey('wait-${trip.key}-$i'),
+            point: ride.board.curb,
+            width: _TripPin.size,
+            height: _TripPin.size,
+            alignment: Alignment.topCenter,
+            child: _TripPin(color: rideColor(scheme, i), icon: Icons.front_hand_rounded)
+                .animate()
+                .scaleXY(begin: 0, delay: 80.ms, alignment: Alignment.bottomCenter, curve: Curves.easeOutBack),
           ),
         ],
       if (from != null)
@@ -113,6 +128,36 @@ List<LatLng> tripPoints(TripOption trip) => [
           RideLeg r => r.path,
         },
     ];
+
+/// Map pin (round head, pointed tip) whose tip marks the exact spot; [icon] sits in the head.
+class _TripPin extends StatelessWidget {
+  const _TripPin({required this.color, required this.icon});
+
+  static const size = 46.0;
+
+  final Color color;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    // The location_on glyph's head is centred at x 50%, y ~37.5% of its box.
+    const head = size * 0.375;
+    const inner = 17.0;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Icon(Icons.location_on, size: size, color: color, shadows: const [
+          Shadow(color: Colors.black45, blurRadius: 6, offset: Offset(0, 2)),
+        ]),
+        Positioned(
+          left: (size - inner) / 2,
+          top: head - inner / 2,
+          child: Icon(icon, size: inner, color: Colors.white),
+        ),
+      ],
+    );
+  }
+}
 
 class _StopDot extends StatelessWidget {
   const _StopDot({required this.color, this.filled = false});

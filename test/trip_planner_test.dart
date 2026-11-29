@@ -77,7 +77,20 @@ void main() {
       expect(ride.board.heading, Compass.north);
       expect(ride.board.side, Compass.east);
       expect(ride.alight.side, Compass.east);
-      expect(ride.waitText, 'Wait on the east side of the road, jeep heading north toward North Plaza');
+      // Start is east of the line = the curb side when heading north: no crossing.
+      expect(ride.board.crossing, Crossing.none);
+      expect(ride.alight.crossing, Crossing.none);
+      expect(
+        ride.waitText,
+        'Wait at the pin, on your side of the road. Near South Gate. '
+        'Face the road: N1 to North Plaza comes from your left',
+      );
+      expect(ride.afterAlightText, 'Your destination is on this side, no need to cross');
+      // The pin is ~9 m east of the line, and the walk ends exactly there.
+      expect(ride.board.curb.longitude, greaterThan(123.9));
+      expect(const Distance()(ride.board.point, ride.board.curb), closeTo(9, 0.5));
+      expect(t.walks.first.to, ride.board.curb);
+      expect(t.walks.last.from, ride.alight.curb);
       expect(ride.board.landmark, 'South Gate');
       // North Plaza is ~555 m past the alight point, beyond the 400 m landmark radius.
       expect(ride.alight.landmark, isNull);
@@ -88,6 +101,40 @@ void main() {
       expect(t.walks.first.meters, lessThan(100));
       expect(t.walks.last.meters, lessThan(100));
       expect(ride.path.first.latitude, lessThan(ride.path.last.latitude));
+    });
+
+    test('start across the road -> cross; destination across -> cross after para', () {
+      final planner = TripPlanner([line('N1', south, corner)], fares);
+      // Heading north the jeep stops on the east curb; start and end are west of the road.
+      final ride = planner.plan(const LatLng(10.301, 123.8995), const LatLng(10.335, 123.8995)).single.rides.single;
+      expect(ride.direction.id, 'N1-fwd');
+      expect(ride.board.crossing, Crossing.cross);
+      expect(ride.waitTitle, 'Cross the road, then wait at the pin');
+      expect(ride.alight.crossing, Crossing.cross);
+      expect(ride.afterAlightText, 'Then cross the road to reach your destination');
+    });
+
+    test('landmark side: same side vs across the road', () {
+      JeepRoute withLandmark(LatLng landmark) => JeepRoute(
+            code: 'N1',
+            name: 'x',
+            type: JeepType.traditional,
+            verified: false,
+            sources: const [],
+            directions: [
+              RouteDirection(
+                id: 'N1-fwd',
+                headsign: 'to North',
+                waypoints: [Waypoint(name: 'Mall', point: landmark)],
+                path: const [south, corner],
+              ),
+            ],
+          );
+      const from = LatLng(10.301, 123.9005), to = LatLng(10.335, 123.9005);
+      final east = TripPlanner([withLandmark(const LatLng(10.3012, 123.9004))], fares).plan(from, to).single;
+      expect(east.rides.single.board.landmarkCue, 'On the same side as Mall');
+      final west = TripPlanner([withLandmark(const LatLng(10.3012, 123.8996))], fares).plan(from, to).single;
+      expect(west.rides.single.board.landmarkCue, 'Across the road from Mall');
     });
 
     test('takes the reverse direction when travelling south', () {

@@ -22,6 +22,9 @@ class PlannerConfig {
     this.maxOptions = 5,
     this.landmarkRadius = 400,
     this.bearingWindow = 25,
+    this.curbOffset = 9,
+    this.sideTolerance = 5,
+    this.landmarkSideMin = 15,
   });
 
   /// Paths are resampled to points this far apart (metres).
@@ -54,6 +57,16 @@ class PlannerConfig {
 
   /// The road bearing at a stop is measured over ± this many metres of path.
   final double bearingWindow;
+
+  /// The wait / para pin sits this far right of the route line (metres), on the curb
+  /// where jeeps stop.
+  final double curbOffset;
+
+  /// A point closer than this to the route line can't be said to be on either side.
+  final double sideTolerance;
+
+  /// A landmark closer than this to the route line gets "near", not "same side / across".
+  final double landmarkSideMin;
 
   double walkSeconds(double meters) => meters * walkDetour / walkSpeed;
   double rideSeconds(double meters) => meters / jeepSpeed;
@@ -115,13 +128,7 @@ class TripPlanner {
         }
       }
       if (bestM < 0) continue;
-      final k = r.gFrom[bestM];
-      final line = r.line;
-      options.add(TripOption(transferPenalty: c.transferPenalty, legs: [
-        _walk(from, line.latLngAt(k), WalkKind.toStop),
-        _ride(line, k, bestM, discounted),
-        _walk(line.latLngAt(bestM), to, WalkKind.toDestination),
-      ]));
+      options.add(_trip([(r.line, r.gFrom[bestM], bestM)], from, to, discounted));
     }
 
     options.addAll(_transfers(reaches, from, to, discounted));
@@ -194,14 +201,25 @@ class TripPlanner {
 
     return [
       for (final (_, a, i, b, j) in best.values)
-        TripOption(transferPenalty: c.transferPenalty, legs: [
-          _walk(from, a.line.latLngAt(a.gFrom[i]), WalkKind.toStop),
-          _ride(a.line, a.gFrom[i], i, discounted),
-          _walk(a.line.latLngAt(i), b.line.latLngAt(j), WalkKind.transfer),
-          _ride(b.line, j, b.hTo[j], discounted),
-          _walk(b.line.latLngAt(b.hTo[j]), to, WalkKind.toDestination),
-        ]),
+        _trip([(a.line, a.gFrom[i], i), (b.line, j, b.hTo[j])], from, to, discounted),
     ];
+  }
+
+  /// Builds walk → ride (→ walk → ride) → walk. Walks end and start at the curb pins,
+  /// so the dashed line shows which side of the road to stand on.
+  TripOption _trip(List<(_Line, int, int)> rides, LatLng from, LatLng to, bool discounted) {
+    final alightCurbs = [for (final (line, _, a) in rides) _curb(line, line.cum[a])];
+    final legs = <TripLeg>[];
+    for (var r = 0; r < rides.length; r++) {
+      final (line, b, a) = rides[r];
+      final comeFrom = r == 0 ? from : alightCurbs[r - 1];
+      final ride = _ride(line, b, a, discounted, comeFrom: comeFrom, goTo: r == rides.length - 1 ? to : null);
+      legs
+        ..add(_walk(comeFrom, ride.board.curb, r == 0 ? WalkKind.toStop : WalkKind.transfer))
+        ..add(ride);
+    }
+    legs.add(_walk(alightCurbs.last, to, WalkKind.toDestination));
+    return TripOption(legs: legs, transferPenalty: config.transferPenalty);
   }
 
   WalkLeg _walk(LatLng from, LatLng to, WalkKind kind) {
@@ -209,14 +227,14 @@ class TripPlanner {
     return WalkLeg(from: from, to: to, kind: kind, meters: m, seconds: config.walkSeconds(m));
   }
 
-  RideLeg _ride(_Line line, int board, int alight, bool discounted) {
+  RideLeg _ride(_Line line, int board, int alight, bool discounted, {required LatLng comeFrom, LatLng? goTo}) {
     final start = line.cum[board], end = line.cum[alight];
     final meters = end - start;
     return RideLeg(
       route: line.route,
       direction: line.direction,
-      board: _stop(line, start),
-      alight: _stop(line, end),
+      board: _stop(line, start, reference: comeFrom),
+      alight: _stop(line, end, reference: goTo),
       path: line.slice(start, end),
       fare: fares.fare(line.route.type, meters, discounted: discounted),
       meters: meters,
@@ -224,26 +242,58 @@ class TripPlanner {
     );
   }
 
-  StopInfo _stop(_Line line, double along) {
+  /// Unit vector pointing to the right of travel at [along] (x east, y north).
+  (double, double) _right(_Line line, double along) {
+    final rad = line.bearingAt(along, config.bearingWindow) * math.pi / 180;
+    return (math.cos(rad), -math.sin(rad));
+  }
+
+  LatLng _curb(_Line line, double along) {
     final (px, py) = line.pointAt(along);
+    final (rx, ry) = _right(line, along);
+    return _proj.toLatLng(px + rx * config.curbOffset, py + ry * config.curbOffset);
+  }
+
+  /// [reference]: where you walk from (boarding) or to (getting off), to tell whether
+  /// you have to cross the road.
+  StopInfo _stop(_Line line, double along, {LatLng? reference}) {
+    final (px, py) = line.pointAt(along);
+    final (rx, ry) = _right(line, along);
+    // Signed distance from the route line, positive on the curb (right) side.
+    double lateral(double x, double y) => (x - px) * rx + (y - py) * ry;
+
+    var crossing = Crossing.unknown;
+    if (reference != null) {
+      final d = lateral(_proj.x(reference), _proj.y(reference));
+      if (d.abs() >= config.sideTolerance) crossing = d > 0 ? Crossing.none : Crossing.cross;
+    }
+    final landmark = _nearestLandmark(px, py);
+    bool? sameSide;
+    if (landmark != null) {
+      final d = lateral(landmark.$2, landmark.$3);
+      if (d.abs() >= config.landmarkSideMin) sameSide = d > 0;
+    }
     return StopInfo(
       point: _proj.toLatLng(px, py),
+      curb: _proj.toLatLng(px + rx * config.curbOffset, py + ry * config.curbOffset),
       bearing: line.bearingAt(along, config.bearingWindow),
-      landmark: _nearestLandmark(px, py),
+      landmark: landmark?.$1,
+      landmarkSameSide: sameSide,
+      crossing: crossing,
     );
   }
 
-  String? _nearestLandmark(double x, double y) {
-    String? name;
+  (String, double, double)? _nearestLandmark(double x, double y) {
+    (String, double, double)? found;
     var best = config.landmarkRadius;
-    for (final (n, lx, ly) in _landmarks) {
-      final d = hypot(lx - x, ly - y);
+    for (final l in _landmarks) {
+      final d = hypot(l.$2 - x, l.$3 - y);
       if (d <= best) {
         best = d;
-        name = n;
+        found = l;
       }
     }
-    return name;
+    return found;
   }
 }
 

@@ -148,7 +148,7 @@ class _PlanScreenState extends State<PlanScreen> with TickerProviderStateMixin {
 
   void _focus(LatLng point) {
     final sheet = MediaQuery.of(context).size.height * _sheetInitial;
-    _animator.moveTo(point, 17, offset: Offset(0, -sheet / 2 + (_cardHeight / 2)));
+    _animator.moveTo(point, 18, offset: Offset(0, -sheet / 2 + (_cardHeight / 2)));
   }
 
   @override

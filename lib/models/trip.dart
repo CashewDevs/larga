@@ -4,11 +4,36 @@ import '../core/geo.dart';
 import 'fare.dart';
 import 'jeep_route.dart';
 
+/// Whether you have to cross the road between the curb where the jeep stops and where
+/// you walk from (boarding) or to (getting off).
+enum Crossing {
+  /// You are already on the curb side.
+  none,
+
+  /// The jeep stops on the far side of the road.
+  cross,
+
+  /// Too close to the road to tell (or a transfer); rely on the pin on the map.
+  unknown,
+}
+
 /// Where you board or get off a jeep, with the road direction at that spot.
 class StopInfo {
-  const StopInfo({required this.point, required this.bearing, this.landmark});
+  const StopInfo({
+    required this.point,
+    required this.curb,
+    required this.bearing,
+    this.landmark,
+    this.landmarkSameSide,
+    this.crossing = Crossing.unknown,
+  });
 
+  /// On the route line (road centre).
   final LatLng point;
+
+  /// Where to stand: a few metres to the right of the line, on the curb where the jeep
+  /// stops. The Philippines drives on the right, so that is the right of travel.
+  final LatLng curb;
 
   /// Direction the jeep is travelling here (degrees, 0 = north).
   final double bearing;
@@ -16,14 +41,29 @@ class StopInfo {
   /// Nearest known landmark, if one is close enough to name.
   final String? landmark;
 
+  /// True when [landmark] is on the curb side, false when it is across the road, null
+  /// when it is too close to the road to say.
+  final bool? landmarkSameSide;
+
+  final Crossing crossing;
+
   Compass get heading => Compass.fromBearing(bearing);
 
-  /// The Philippines drives on the right, so the curb on the jeep's right is where
-  /// passengers wait and get off.
+  /// Compass side of the curb (right of travel). Not shown to riders, who can't be
+  /// expected to know north on the street; see [landmarkCue] and [crossing] instead.
   Compass get side => Compass.fromBearing(bearing + 90);
 
   /// "near JY Square Mall", or null when no landmark is close.
   String? get nearText => landmark == null ? null : 'near $landmark';
+
+  /// "On the same side as CIT" / "Across the road from CIT" / "Near CIT".
+  String? get landmarkCue => landmark == null
+      ? null
+      : switch (landmarkSameSide) {
+          true => 'On the same side as $landmark',
+          false => 'Across the road from $landmark',
+          null => 'Near $landmark',
+        };
 }
 
 enum WalkKind { toStop, transfer, toDestination }
@@ -79,20 +119,30 @@ class RideLeg extends TripLeg {
   /// "SM City Cebu" from the headsign "to SM City Cebu".
   String get toward => direction.headsign.replaceFirst(RegExp(r'^to\s+', caseSensitive: false), '');
 
-  /// "Wait on the east side of the road, jeep heading north toward SM City Cebu".
-  String get waitText => '$waitSideText, jeep heading ${board.heading.word} toward $toward';
+  /// "Cross the road, then wait at the pin".
+  String get waitTitle => switch (board.crossing) {
+        Crossing.none => 'Wait at the pin, on your side of the road',
+        Crossing.cross => 'Cross the road, then wait at the pin',
+        Crossing.unknown => 'Wait at the pin on the map',
+      };
 
-  /// "Wait on the east side of the road".
-  String get waitSideText => 'Wait on the ${board.side.word} side of the road';
+  /// "Face the road: 10F to Colon comes from your left". Jeeps keep right, so standing
+  /// on their curb and facing the road, they always approach from your left.
+  String get lookText => 'Face the road: ${route.code} to $toward comes from your left';
 
-  /// "Jeep heading north toward SM City Cebu".
-  String get headingText => 'Jeep heading ${board.heading.word} toward $toward';
+  /// Everything a rider needs at the stop, in one sentence list.
+  String get waitText => [waitTitle, ?board.landmarkCue, lookText].join('. ');
 
   /// "Para (get off) near Ayala Center Cebu".
   String get paraText => 'Para (get off) ${alight.nearText ?? 'at the pin on the map'}';
 
-  /// "You get off on the west side of the road".
-  String get alightSideText => 'You get off on the ${alight.side.word} side of the road';
+  /// After getting off on the last jeep: do you cross to reach the destination?
+  /// Null on a transfer (the next wait step says it).
+  String? get afterAlightText => switch (alight.crossing) {
+        Crossing.none => 'Your destination is on this side, no need to cross',
+        Crossing.cross => 'Then cross the road to reach your destination',
+        Crossing.unknown => null,
+      };
 
   String get fareText => formatFareEstimate(fare);
 }

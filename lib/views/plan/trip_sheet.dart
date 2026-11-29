@@ -139,6 +139,7 @@ class TripSheet extends StatelessWidget {
     final destination = vm.to?.name ?? 'your destination';
     final steps = <_StepData>[];
     var ride = 0;
+    final lastRide = trip.rides.last;
     for (var i = 0; i < trip.legs.length; i++) {
       switch (trip.legs[i]) {
         case WalkLeg w:
@@ -162,9 +163,9 @@ class TripSheet extends StatelessWidget {
             ..add(_StepData(
               icon: Icons.front_hand_rounded,
               color: color,
-              title: r.waitSideText,
-              subtitle: '${r.headingText}${r.board.nearText == null ? '' : '\nStop ${r.board.nearText}'}',
-              point: r.board.point,
+              title: r.waitTitle,
+              subtitle: [?r.board.landmarkCue, r.lookText].join('\n'),
+              point: r.board.curb,
             ))
             ..add(_StepData(
               code: r.route.code,
@@ -177,8 +178,12 @@ class TripSheet extends StatelessWidget {
               icon: Icons.notifications_active_rounded,
               color: color,
               title: r.paraText,
-              subtitle: r.alightSideText,
-              point: r.alight.point,
+              subtitle: [
+                (identical(r, lastRide) ? r.afterAlightText : null) ??
+                    'Get off at the pin, then walk to the next jeep',
+                'Say "Lugar lang!" so the driver stops',
+              ].join('\n'),
+              point: r.alight.curb,
             ));
       }
     }
