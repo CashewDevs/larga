@@ -4,9 +4,10 @@ const appVersion = '1.0.0';
 const repoSlug = 'CashewDevs/lugar-lang';
 const repoUrl = 'https://github.com/$repoSlug';
 
-/// Public pages (GitHub renders them; the app links to them).
-const privacyUrl = '$repoUrl/blob/main/docs/PRIVACY.md';
-const termsUrl = '$repoUrl/blob/main/docs/TERMS.md';
+/// The project website (GitHub Pages, from docs/) and its public pages.
+const websiteUrl = 'https://cashewdevs.github.io/lugar-lang/';
+const privacyUrl = '${websiteUrl}PRIVACY.html';
+const termsUrl = '${websiteUrl}TERMS.html';
 
 /// Where people can reach the developer (FOSSGIS asks apps to show a contact).
 const contactUrl = '$repoUrl/issues';
