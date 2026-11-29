@@ -21,6 +21,8 @@ flutter run
 
 `tool/build_routes.py` (Python 3, standard library only) builds `assets/data/routes.json` from OpenStreetMap (Overpass), OSRM and Nominatim. See the script's `--help`.
 
+[docs/ROUTES.md](docs/ROUTES.md) lists every route direction with its length, landmarks and a link to the OpenStreetMap relation it comes from, for checking routes one by one.
+
 Every build stamps a higher `revision`; for `assets/data/fares.json`, raise `revision` by hand whenever the rates change.
 
 ## Releasing (and in-app updates)

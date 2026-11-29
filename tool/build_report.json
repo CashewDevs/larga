@@ -1,5 +1,8 @@
 {
- "warnings": [],
+ "warnings": [
+  "52-guba: OSM relation 14140743 has gaps [(12, 74), (13, 255)]",
+  "52-guba: path reversed to run Fuente Osmeña Circle -> Guba"
+ ],
  "off_path": [],
  "stats": [
   {
@@ -43,6 +46,20 @@
    "points_raw": 253,
    "points": 41,
    "km": 7.9
+  },
+  {
+   "direction": "01Kx-parkmall",
+   "source": "osm",
+   "points_raw": 481,
+   "points": 83,
+   "km": 13.0
+  },
+  {
+   "direction": "01Kx-seaside",
+   "source": "osm",
+   "points_raw": 444,
+   "points": 75,
+   "km": 12.16
   },
   {
    "direction": "02B-robinsons",
@@ -141,6 +158,48 @@
    "points_raw": 303,
    "points": 36,
    "km": 6.96
+  },
+  {
+   "direction": "04D-carbon",
+   "source": "osm",
+   "points_raw": 399,
+   "points": 62,
+   "km": 9.48
+  },
+  {
+   "direction": "04D-plazahousing",
+   "source": "osm",
+   "points_raw": 344,
+   "points": 55,
+   "km": 8.19
+  },
+  {
+   "direction": "04H-carbon",
+   "source": "osm",
+   "points_raw": 346,
+   "points": 56,
+   "km": 8.62
+  },
+  {
+   "direction": "04H-plazahousing",
+   "source": "osm",
+   "points_raw": 363,
+   "points": 57,
+   "km": 8.58
+  },
+  {
+   "direction": "04I-carbon",
+   "source": "osm",
+   "points_raw": 361,
+   "points": 57,
+   "km": 9.13
+  },
+  {
+   "direction": "04I-plazahousing",
+   "source": "osm",
+   "points_raw": 387,
+   "points": 61,
+   "km": 8.77
   },
   {
    "direction": "04L-sm",
@@ -477,6 +536,48 @@
    "points_raw": 376,
    "points": 52,
    "km": 9.4
+  },
+  {
+   "direction": "52-fuente",
+   "source": "osm",
+   "points_raw": 1099,
+   "points": 326,
+   "km": 23.94
+  },
+  {
+   "direction": "52-guba",
+   "source": "osm",
+   "points_raw": 1101,
+   "points": 328,
+   "km": 24.39
+  },
+  {
+   "direction": "MI-04A-jmall",
+   "source": "osm",
+   "points_raw": 299,
+   "points": 49,
+   "km": 8.16
+  },
+  {
+   "direction": "MI-04A-tamiya",
+   "source": "osm",
+   "points_raw": 175,
+   "points": 30,
+   "km": 6.23
+  },
+  {
+   "direction": "MI-04B-mepz",
+   "source": "osm",
+   "points_raw": 201,
+   "points": 36,
+   "km": 5.91
+  },
+  {
+   "direction": "MI-04B-tamiya",
+   "source": "osm",
+   "points_raw": 174,
+   "points": 31,
+   "km": 5.88
   }
  ]
 }

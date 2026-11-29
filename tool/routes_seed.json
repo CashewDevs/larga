@@ -283,6 +283,29 @@
       "lng": 123.9128,
       "q": "Luyo, Mabolo, Cebu City",
       "note": "OSM 03L line end"
+    },
+    "Plaza Housing, Lahug": {
+      "lat": 10.3478,
+      "lng": 123.89169,
+      "q": "Plaza Housing, Lahug, Cebu City"
+    },
+    "Guba": {
+      "lat": 10.42671,
+      "lng": 123.89104,
+      "q": "Guba, Cebu City",
+      "note": "OSM 52 line end; Nominatim gives the barangay centroid ~300 m away"
+    },
+    "Tamiya, Lapu-Lapu": {
+      "lat": 10.30135,
+      "lng": 123.96327,
+      "q": "Tamiya, Lapu-Lapu City",
+      "note": "OSM MI-04A/MI-04B line end; not in Nominatim"
+    },
+    "MEPZ 1, Lapu-Lapu": {
+      "lat": 10.33155,
+      "lng": 123.98841,
+      "q": "Mactan Economic Zone 1, Lapu-Lapu City",
+      "note": "OSM MI-04B line end; not in Nominatim"
     }
   },
   "routes": [
@@ -350,6 +373,27 @@
           "osm_relation": 21251289,
           "from": "Parkmall",
           "to": "Urgello"
+        }
+      ]
+    },
+    {
+      "code": "01Kx",
+      "name": "SM Seaside – Urgello – Parkmall",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "01Kx-parkmall",
+          "headsign": "to Parkmall",
+          "osm_relation": 21452000,
+          "from": "SM Seaside City Cebu",
+          "to": "Parkmall"
+        },
+        {
+          "id": "01Kx-seaside",
+          "headsign": "to SM Seaside",
+          "osm_relation": 21452001,
+          "from": "Parkmall",
+          "to": "SM Seaside City Cebu"
         }
       ]
     },
@@ -497,6 +541,69 @@
           "osm_relation": 21251269,
           "from": "Carbon Market",
           "to": "Campo Lahug"
+        }
+      ]
+    },
+    {
+      "code": "04D",
+      "name": "Plaza Housing – Escario – Jones – Carbon",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "04D-carbon",
+          "headsign": "to Carbon",
+          "osm_relation": 21254496,
+          "from": "Plaza Housing, Lahug",
+          "to": "Carbon Market"
+        },
+        {
+          "id": "04D-plazahousing",
+          "headsign": "to Plaza Housing",
+          "osm_relation": 21254495,
+          "from": "Carbon Market",
+          "to": "Plaza Housing, Lahug"
+        }
+      ]
+    },
+    {
+      "code": "04H",
+      "name": "Plaza Housing – Lahug – Carbon – Magallanes",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "04H-carbon",
+          "headsign": "to Carbon",
+          "osm_relation": 21256982,
+          "from": "Plaza Housing, Lahug",
+          "to": "Carbon Market"
+        },
+        {
+          "id": "04H-plazahousing",
+          "headsign": "to Plaza Housing",
+          "osm_relation": 21256981,
+          "from": "Carbon Market",
+          "to": "Plaza Housing, Lahug"
+        }
+      ]
+    },
+    {
+      "code": "04I",
+      "name": "Plaza Housing – Lahug – Ramos – Carbon",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "04I-carbon",
+          "headsign": "to Carbon",
+          "osm_relation": 21256980,
+          "from": "Plaza Housing, Lahug",
+          "to": "Carbon Market"
+        },
+        {
+          "id": "04I-plazahousing",
+          "headsign": "to Plaza Housing",
+          "osm_relation": 21256979,
+          "from": "Carbon Market",
+          "to": "Plaza Housing, Lahug"
         }
       ]
     },
@@ -1019,6 +1126,69 @@
           "osm_relation": 3208008,
           "from": "Cebu Metropolitan Cathedral",
           "to": "Ouano, Mandaue"
+        }
+      ]
+    },
+    {
+      "code": "52",
+      "name": "Guba – Fuente",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "52-fuente",
+          "headsign": "to Fuente",
+          "osm_relation": 3171936,
+          "from": "Guba",
+          "to": "Fuente Osmeña Circle"
+        },
+        {
+          "id": "52-guba",
+          "headsign": "to Guba",
+          "osm_relation": 14140743,
+          "from": "Fuente Osmeña Circle",
+          "to": "Guba"
+        }
+      ]
+    },
+    {
+      "code": "MI-04A",
+      "name": "Tamiya (Lapu-Lapu) – SM City J Mall",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "MI-04A-jmall",
+          "headsign": "to SM City J Mall",
+          "osm_relation": 20605539,
+          "from": "Tamiya, Lapu-Lapu",
+          "to": "SM City J Mall"
+        },
+        {
+          "id": "MI-04A-tamiya",
+          "headsign": "to Tamiya",
+          "osm_relation": 20605538,
+          "from": "SM City J Mall",
+          "to": "Tamiya, Lapu-Lapu"
+        }
+      ]
+    },
+    {
+      "code": "MI-04B",
+      "name": "Tamiya – MEPZ 1 (Lapu-Lapu)",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "MI-04B-mepz",
+          "headsign": "to MEPZ 1",
+          "osm_relation": 20605537,
+          "from": "Tamiya, Lapu-Lapu",
+          "to": "MEPZ 1, Lapu-Lapu"
+        },
+        {
+          "id": "MI-04B-tamiya",
+          "headsign": "to Tamiya",
+          "osm_relation": 20605536,
+          "from": "MEPZ 1, Lapu-Lapu",
+          "to": "Tamiya, Lapu-Lapu"
         }
       ]
     }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/app_scope.dart';
 import '../../core/motion.dart';
@@ -276,6 +277,21 @@ class _Sheet extends StatelessWidget {
                   ).poppyIn(2),
                   const SizedBox(height: 4),
                   _EndToEndFare(route: route, direction: dir).poppyIn(2),
+                  if (dir.pathSource == 'osm' && dir.osmRelation != null)
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: PressScale(
+                        child: TextButton.icon(
+                          style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 4)),
+                          onPressed: () => launchUrl(
+                            Uri.parse('https://www.openstreetmap.org/relation/${dir.osmRelation}'),
+                            mode: LaunchMode.externalApplication,
+                          ),
+                          icon: const Icon(Icons.open_in_new_rounded, size: 16),
+                          label: const Text('Check this line on OpenStreetMap'),
+                        ),
+                      ),
+                    ).poppyIn(2),
                   if (!route.verified) ...[
                     const SizedBox(height: 12),
                     _UnverifiedNote().poppyIn(3),
