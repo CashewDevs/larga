@@ -193,7 +193,7 @@ void main() {
     await tester.runAsync(routes.load);
     final fareRepo = FareRepository(bundle: _FileBundle(), cache: cache);
     final fares = FaresViewModel(fareRepo, (await tester.runAsync(fareRepo.load))!);
-    final client = MockClient((_) async => http.Response(jsonEncode(_release('v1.1.0', data: false)), 200));
+    final client = MockClient((_) async => http.Response(jsonEncode(_release('v99.0.0', data: false)), 200));
     final updates = UpdateViewModel(service: UpdateService(client: client), routes: routes, fares: fares);
 
     final location = LocationViewModel(LocationService());
@@ -217,7 +217,7 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
-    expect(find.text('Download Lugar Lang 1.1.0'), findsOneWidget);
+    expect(find.text('Download Lugar Lang 99.0.0'), findsOneWidget);
     expect(find.textContaining('is available (you have $appVersion)'), findsOneWidget);
     await tester.binding.setSurfaceSize(null);
   });

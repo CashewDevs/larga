@@ -1,6 +1,6 @@
 # Lugar Lang
 
-> Lugar Lang is a free, open-source Android app (version 1.0.0) for riding jeepneys in Metro Cebu, Philippines. It plans trips (walk, jeep, optional transfers, walk), shows which jeepney code to ride, where to wait (which side of the road), where to para (get off) and the estimated fare. It works offline, needs no account, and its route data comes mostly from OpenStreetMap.
+> Lugar Lang is a free, open-source Android app (version 1.1.0) for riding jeepneys in Metro Cebu, Philippines. It plans trips (walk, jeep, optional transfers, walk), shows which jeepney code to ride, where to wait (which side of the road), where to para (get off) and the estimated fare. It works offline, needs no account, and its route data comes mostly from OpenStreetMap.
 
 Key facts:
 - Download: https://github.com/CashewDevs/lugar-lang/releases/latest/download/lugar-lang.apk (direct APK download; all versions: https://github.com/CashewDevs/lugar-lang/releases/latest; not on the Play Store)
