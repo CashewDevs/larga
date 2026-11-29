@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 import 'package:latlong2/latlong.dart';
 
@@ -212,7 +214,95 @@ class PlanViewModel extends ChangeNotifier {
   void select(TripOption? trip) {
     _selected = trip;
     notifyListeners();
-    if (trip != null) _routeWalks(trip);
+    if (trip != null) _refineAndRoute(trip);
+  }
+
+  /// Total time with walks measured along the streets (once known).
+  double tripSecondsFor(TripOption trip) =>
+      trip.totalSeconds - trip.walks.fold<double>(0, (s, w) => s + w.seconds - walkSecondsFor(w));
+
+  /// The street path is much longer than the straight line: the mapped streets go around
+  /// (a wall, a river, or a shortcut missing from OpenStreetMap).
+  bool walkGoesAround(WalkLeg walk) {
+    final path = _walkPaths[walk];
+    return path != null && path.meters > math.max(walk.meters * 1.8, walk.meters + 300);
+  }
+
+  /// Opening a trip: move the first / last stop to where the street walk is shortest, then
+  /// fetch the street paths for its walks.
+  Future<void> _refineAndRoute(TripOption trip) async {
+    var current = trip;
+    final refined = await _refineStops(trip);
+    if (refined != null && identical(_selected, trip)) {
+      final i = _trips.indexOf(trip);
+      if (i >= 0) _trips = List.of(_trips)..[i] = refined;
+      _selected = current = refined;
+      notifyListeners();
+    }
+    if (identical(_selected, current)) await _routeWalks(current);
+  }
+
+  /// The planner picks stops by straight-line distance. With street distances to every
+  /// nearby point on the route (one OSRM table request each end), choose the stop with the
+  /// least walk + ride time. Null when nothing better (or offline).
+  Future<TripOption?> _refineStops(TripOption trip) async {
+    final service = _walkRoutes;
+    final planner = _planner;
+    final from = fromPoint, to = toPoint;
+    if (service == null || planner == null || from == null || to == null) return null;
+    final c = planner.config;
+    var result = trip;
+    var changed = false;
+
+    try {
+      final candidates = planner.boardCandidates(result, from);
+      if (candidates.length > 1) {
+        final meters = (await service.distances([from], [for (final k in candidates) k.curb])).first;
+        // The ride's end is fixed, so ride time only depends on where you board.
+        double? cost(int i) => meters[i] == null ? null : meters[i]! / c.walkSpeed - c.rideSeconds(candidates[i].along);
+        final best = _cheapest(candidates, cost, result.rides.first.boardIndex);
+        if (best != null) {
+          result = planner.reboard(result, from: from, to: to, firstBoard: best, discounted: _discounted);
+          changed = true;
+        }
+      }
+    } catch (_) {
+      // offline: keep the planner's stop
+    }
+    try {
+      final candidates = planner.alightCandidates(result, to);
+      if (candidates.length > 1) {
+        final meters = [for (final row in await service.distances([for (final k in candidates) k.curb], [to])) row.first];
+        double? cost(int i) => meters[i] == null ? null : meters[i]! / c.walkSpeed + c.rideSeconds(candidates[i].along);
+        final best = _cheapest(candidates, cost, result.rides.last.alightIndex);
+        if (best != null) {
+          result = planner.reboard(result, from: from, to: to, lastAlight: best, discounted: _discounted);
+          changed = true;
+        }
+      }
+    } catch (_) {
+      // offline
+    }
+    return changed ? result : null;
+  }
+
+  /// Index of the candidate with the lowest cost, if it beats [currentIndex] by more than 30 s.
+  static int? _cheapest(List<StopCandidate> candidates, double? Function(int i) cost, int currentIndex) {
+    double? currentCost;
+    int? bestIndex;
+    double? bestCost;
+    for (var i = 0; i < candidates.length; i++) {
+      final v = cost(i);
+      if (v == null) continue;
+      if (candidates[i].index == currentIndex) currentCost = v;
+      if (bestCost == null || v < bestCost) {
+        bestCost = v;
+        bestIndex = candidates[i].index;
+      }
+    }
+    if (bestIndex == null || bestIndex == currentIndex) return null;
+    if (currentCost != null && bestCost! > currentCost - 30) return null;
+    return bestIndex;
   }
 
   /// Street path of a walk, once fetched (otherwise the map draws a straight line).

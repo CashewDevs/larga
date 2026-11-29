@@ -14,6 +14,7 @@ import 'package:larga/services/location_service.dart';
 import 'package:larga/services/place_search_service.dart';
 import 'package:larga/services/route_repository.dart';
 import 'package:larga/services/settings_service.dart';
+import 'package:larga/services/trip_planner.dart';
 import 'package:larga/services/walk_route_service.dart';
 import 'package:larga/viewmodels/fares_view_model.dart';
 import 'package:larga/viewmodels/location_view_model.dart';
@@ -204,5 +205,49 @@ void main() {
       expect(p.walkIsStraight(walk), isTrue);
       expect(p.walkSecondsFor(walk), walk.seconds);
     });
+  });
+
+  test('stops move to where the street walk is shortest', () async {
+    // Street distances: every boarding candidate is 2 km away except the last one (100 m).
+    late List<int> boardCandidates;
+    final p = PlanViewModel(
+      routes: routes,
+      location: LocationViewModel(LocationService()),
+      settings: settings,
+      fares: FaresViewModel(
+        FareRepository(bundle: _FileBundle()),
+        FareTable.fromJson(jsonDecode(File('assets/data/fares.json').readAsStringSync()) as Map<String, dynamic>),
+      ),
+      walkRoutes: WalkRouteService(client: MockClient((request) async {
+        if (request.url.path.contains('/table/')) {
+          final q = request.url.queryParameters;
+          final sources = q['sources']!.split(';');
+          final dest = q['destinations']!.split(';');
+          if (sources.length == 1) {
+            // origin -> board candidates
+            boardCandidates = List.generate(dest.length, (i) => i);
+            return http.Response(jsonEncode({'code': 'Ok', 'distances': [[for (var i = 0; i < dest.length; i++) i == dest.length - 1 ? 100 : 2000]]}), 200);
+          }
+          // alight candidates -> destination: keep the current one cheapest by making all equal
+          return http.Response(jsonEncode({'code': 'Ok', 'distances': [for (final _ in sources) [200]]}), 200);
+        }
+        return http.Response('{"code":"NoRoute"}', 200);
+      })),
+    );
+    p.setFrom(landmark('JY Square Mall'));
+    p.setTo(landmark('Ayala Center Cebu'));
+    p.plan();
+    final before = p.trips.first;
+    final planner = TripPlanner(routes.data!.routes, FareTable.fromJson(jsonDecode(File('assets/data/fares.json').readAsStringSync()) as Map<String, dynamic>));
+    final candidates = planner.boardCandidates(before, landmark('JY Square Mall').point!);
+    expect(candidates.map((c) => c.index), contains(before.rides.first.boardIndex));
+    p.select(before);
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    expect(boardCandidates, isNotEmpty);
+    final after = p.selected!;
+    expect(after.key, before.key);
+    expect(after.rides.first.boardIndex, candidates.last.index);
+    expect(after.walks.first.to, candidates.last.curb);
+    expect(p.trips, contains(after), reason: 'the list shows the refined trip too');
   });
 }

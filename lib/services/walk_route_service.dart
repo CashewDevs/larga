@@ -39,6 +39,33 @@ class WalkRouteService {
     return result.then((path) => _cache[key] = path);
   }
 
+  /// Walking distances along the streets (metres; null where there is no path) from
+  /// [sources] to [destinations], in one request (OSRM table service).
+  Future<List<List<double?>>> distances(List<LatLng> sources, List<LatLng> destinations) {
+    final result = _queue.then((_) => _fetchTable(sources, destinations));
+    _queue = result.then((_) {}, onError: (_) {});
+    return result;
+  }
+
+  Future<List<List<double?>>> _fetchTable(List<LatLng> sources, List<LatLng> destinations) async {
+    final points = [...sources, ...destinations];
+    final coords = points.map((p) => '${p.longitude},${p.latitude}').join(';');
+    final src = List.generate(sources.length, (i) => i).join(';');
+    final dst = List.generate(destinations.length, (i) => sources.length + i).join(';');
+    final uri = Uri.parse('${_base.replaceFirst('/route/', '/table/')}/$coords'
+        '?sources=$src&destinations=$dst&annotations=distance');
+    final response = await _client
+        .get(uri, headers: {'User-Agent': 'Larga/$appVersion (+$repoUrl)'})
+        .timeout(const Duration(seconds: 12));
+    if (response.statusCode != 200) throw http.ClientException('HTTP ${response.statusCode}', uri);
+    final json = jsonDecode(response.body) as Map<String, dynamic>;
+    if (json['code'] != 'Ok') throw FormatException('OSRM: ${json['code']}');
+    return [
+      for (final row in json['distances'] as List)
+        [for (final d in row as List) (d as num?)?.toDouble()],
+    ];
+  }
+
   Future<WalkPath> _fetch(LatLng from, LatLng to) async {
     final uri = Uri.parse('$_base/${from.longitude},${from.latitude};${to.longitude},${to.latitude}'
         '?overview=full&geometries=geojson');

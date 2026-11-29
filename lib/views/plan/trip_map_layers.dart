@@ -70,9 +70,9 @@ List<Widget> planLayers(BuildContext context, PlanViewModel vm) {
           width: 44,
           height: 44,
           alignment: Alignment.topCenter,
-          child: Icon(Icons.location_on_rounded, size: 44, color: scheme.error, shadows: const [
-            Shadow(color: Colors.black38, blurRadius: 6, offset: Offset(0, 2)),
-          ]).animate().scaleXY(begin: 0, alignment: Alignment.bottomCenter, curve: Curves.easeOutBack),
+          child: _MapPin(color: scheme.error, size: 44)
+              .animate()
+              .scaleXY(begin: 0, alignment: Alignment.bottomCenter, curve: Curves.easeOutBack),
         ),
       if (pending != null)
         Marker(
@@ -81,7 +81,7 @@ List<Widget> planLayers(BuildContext context, PlanViewModel vm) {
           width: 40,
           height: 40,
           alignment: Alignment.topCenter,
-          child: Icon(Icons.location_on_rounded, size: 40, color: scheme.outline)
+          child: _MapPin(color: scheme.outline, size: 40)
               .animate()
               .scaleXY(begin: 0, alignment: Alignment.bottomCenter, curve: Curves.easeOutBack),
         ),
@@ -138,7 +138,42 @@ List<LatLng> tripPoints(TripOption trip) => [
         },
     ];
 
-/// Map pin (round head, pointed tip) whose tip marks the exact spot; [icon] sits in the head.
+/// Map pin (round head, pointed tip); the tip marks the exact spot, [icon] sits in the head.
+///
+/// The drop shadow is a plain offset copy of the glyph, not a blurred text shadow: blurred
+/// Icon shadows inside the moving map layer left a ghost pin behind on Android.
+class _MapPin extends StatelessWidget {
+  const _MapPin({required this.color, required this.size, this.icon});
+
+  final Color color;
+  final double size;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) {
+    // The location_on glyph's head is centred at x 50%, y ~37.5% of its box.
+    final head = size * 0.375;
+    final inner = size * 0.37;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Transform.translate(
+          offset: const Offset(0, 1.5),
+          child: Icon(Icons.location_on, size: size, color: Colors.black.withValues(alpha: 0.28)),
+        ),
+        Icon(Icons.location_on, size: size, color: color),
+        if (icon != null)
+          Positioned(
+            left: (size - inner) / 2,
+            top: head - inner / 2,
+            child: Icon(icon, size: inner, color: Colors.white),
+          ),
+      ],
+    );
+  }
+}
+
+/// Wait / para pin.
 class _TripPin extends StatelessWidget {
   const _TripPin({required this.color, required this.icon});
 
@@ -148,24 +183,7 @@ class _TripPin extends StatelessWidget {
   final IconData icon;
 
   @override
-  Widget build(BuildContext context) {
-    // The location_on glyph's head is centred at x 50%, y ~37.5% of its box.
-    const head = size * 0.375;
-    const inner = 17.0;
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Icon(Icons.location_on, size: size, color: color, shadows: const [
-          Shadow(color: Colors.black45, blurRadius: 6, offset: Offset(0, 2)),
-        ]),
-        Positioned(
-          left: (size - inner) / 2,
-          top: head - inner / 2,
-          child: Icon(icon, size: inner, color: Colors.white),
-        ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => _MapPin(color: color, size: size, icon: icon);
 }
 
 class _StopDot extends StatelessWidget {

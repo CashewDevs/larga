@@ -103,6 +103,8 @@ class RideLeg extends TripLeg {
     required this.fare,
     required super.meters,
     required super.seconds,
+    this.boardIndex = 0,
+    this.alightIndex = 0,
   });
 
   final JeepRoute route;
@@ -115,6 +117,11 @@ class RideLeg extends TripLeg {
 
   /// Estimated fare in pesos (already discounted when the discount setting is on).
   final double fare;
+
+  /// Positions of the stops among the planner's resampled route points (planner-internal,
+  /// used to move a stop when street walking distances are known).
+  final int boardIndex;
+  final int alightIndex;
 
   /// "SM City Cebu" from the headsign "to SM City Cebu".
   String get toward => direction.headsign.replaceFirst(RegExp(r'^to\s+', caseSensitive: false), '');

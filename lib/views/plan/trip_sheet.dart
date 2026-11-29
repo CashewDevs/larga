@@ -154,7 +154,8 @@ class TripSheet extends StatelessWidget {
               WalkKind.toDestination => 'Walk to $destination',
             },
             subtitle: '${formatDuration(vm.walkSecondsFor(w))} walk · ${formatDistance(vm.walkMetersFor(w))}'
-                '${vm.walkIsStraight(w) ? ' (straight line, street path needs internet)' : ''}',
+                '${vm.walkIsStraight(w) ? ' (straight line, street path needs internet)' : ''}'
+                '${vm.walkGoesAround(w) ? '\nThe mapped streets go around here. If you know a shorter path or gate, take it.' : ''}',
             point: w.to,
             walk: true,
           ));
@@ -200,7 +201,7 @@ class TripSheet extends StatelessWidget {
           const SizedBox(width: 4),
           Expanded(child: _LegStrip(trip: trip)),
           const SizedBox(width: 8),
-          _TimeAndFare(trip: trip),
+          _TimeAndFare(trip: trip, seconds: vm.tripSecondsFor(trip)),
         ],
       ).poppyIn(0),
       const SizedBox(height: 12),
@@ -431,9 +432,12 @@ class _LegStrip extends StatelessWidget {
 }
 
 class _TimeAndFare extends StatelessWidget {
-  const _TimeAndFare({required this.trip});
+  const _TimeAndFare({required this.trip, this.seconds});
 
   final TripOption trip;
+
+  /// Overrides the planner's estimate (e.g. with walks measured along the streets).
+  final double? seconds;
 
   @override
   Widget build(BuildContext context) {
@@ -442,7 +446,7 @@ class _TimeAndFare extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        Text(formatDuration(trip.totalSeconds).replaceFirst('≈ ', ''),
+        Text(formatDuration(seconds ?? trip.totalSeconds).replaceFirst('≈ ', ''),
             style: text.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
         Text(formatFareEstimate(trip.fare),
             style: text.labelLarge?.copyWith(color: scheme.primary, fontWeight: FontWeight.w700)),

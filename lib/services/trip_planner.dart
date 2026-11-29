@@ -81,7 +81,9 @@ class TripPlanner {
     for (final route in routes) {
       for (final direction in route.directions) {
         if (direction.path.length < 2) continue;
-        _lines.add(_Line(_lines.length, route, direction, _proj, config.sampleSpacing));
+        final line = _Line(_lines.length, route, direction, _proj, config.sampleSpacing);
+        _lines.add(line);
+        _byDirection[direction.id] = line;
       }
     }
     final seen = <String>{};
@@ -100,6 +102,7 @@ class TripPlanner {
 
   final _proj = LocalProjection();
   final _lines = <_Line>[];
+  final _byDirection = <String, _Line>{};
   final _landmarks = <(String, double, double)>[];
 
   /// Number of resampled points across all directions (for diagnostics).
@@ -206,6 +209,69 @@ class TripPlanner {
     ];
   }
 
+  /// Other places to board the first jeep of [trip]: points on its route within walking
+  /// distance of [from] and at least a minimum ride before getting off. At most [max],
+  /// spread along the route, always including the current stop.
+  List<StopCandidate> boardCandidates(TripOption trip, LatLng from, {int max = 12}) {
+    final ride = trip.rides.first;
+    final line = _byDirection[ride.direction.id];
+    if (line == null) return const [];
+    final x = _proj.x(from), y = _proj.y(from);
+    final limit = line.cum[ride.alightIndex] - config.minRide;
+    final found = [
+      for (var k = 0; k < line.length && line.cum[k] <= limit; k++)
+        if (hypot(line.x[k] - x, line.y[k] - y) <= config.maxWalk) k,
+    ];
+    return _spread(line, found, ride.boardIndex, max);
+  }
+
+  /// Other places to get off the last jeep of [trip], near [to].
+  List<StopCandidate> alightCandidates(TripOption trip, LatLng to, {int max = 12}) {
+    final ride = trip.rides.last;
+    final line = _byDirection[ride.direction.id];
+    if (line == null) return const [];
+    final x = _proj.x(to), y = _proj.y(to);
+    final start = line.cum[ride.boardIndex] + config.minRide;
+    final found = [
+      for (var k = 0; k < line.length; k++)
+        if (line.cum[k] >= start && hypot(line.x[k] - x, line.y[k] - y) <= config.maxWalk) k,
+    ];
+    return _spread(line, found, ride.alightIndex, max);
+  }
+
+  List<StopCandidate> _spread(_Line line, List<int> found, int current, int max) {
+    final picked = <int>{current};
+    if (found.length <= max) {
+      picked.addAll(found);
+    } else {
+      for (var i = 0; i < max - 1; i++) {
+        picked.add(found[(i * (found.length - 1) / (max - 2)).round()]);
+      }
+    }
+    return [
+      for (final k in picked.toList()..sort())
+        StopCandidate(index: k, along: line.cum[k], curb: _curb(line, line.cum[k])),
+    ];
+  }
+
+  /// [trip] with the first jeep boarded at [firstBoard] and/or the last left at [lastAlight]
+  /// (indices from [boardCandidates] / [alightCandidates]).
+  TripOption reboard(
+    TripOption trip, {
+    required LatLng from,
+    required LatLng to,
+    int? firstBoard,
+    int? lastAlight,
+    bool discounted = false,
+  }) {
+    final rides = [
+      for (final r in trip.rides) (_byDirection[r.direction.id]!, r.boardIndex, r.alightIndex),
+    ];
+    if (firstBoard != null) rides[0] = (rides[0].$1, firstBoard, rides[0].$3);
+    if (lastAlight != null) rides[rides.length - 1] = (rides.last.$1, rides.last.$2, lastAlight);
+    return _trip(rides, from, to, discounted);
+  }
+
   /// Builds walk → ride (→ walk → ride) → walk. Walks end and start at the curb pins,
   /// so the dashed line shows which side of the road to stand on.
   TripOption _trip(List<(_Line, int, int)> rides, LatLng from, LatLng to, bool discounted) {
@@ -240,6 +306,8 @@ class TripPlanner {
       fare: fares.fare(line.route.type, meters, discounted: discounted),
       meters: meters,
       seconds: config.rideSeconds(meters),
+      boardIndex: board,
+      alightIndex: alight,
     );
   }
 
@@ -296,6 +364,20 @@ class TripPlanner {
     }
     return found;
   }
+}
+
+/// A possible stop along a jeep route.
+class StopCandidate {
+  const StopCandidate({required this.index, required this.along, required this.curb});
+
+  /// Position among the resampled route points.
+  final int index;
+
+  /// Metres along the route.
+  final double along;
+
+  /// Where the rider would stand.
+  final LatLng curb;
 }
 
 /// One route direction: the original path in metres plus points resampled every
