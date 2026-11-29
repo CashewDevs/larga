@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../models/fare.dart';
 import '../viewmodels/location_view_model.dart';
 import '../viewmodels/routes_view_model.dart';
 import '../viewmodels/settings_view_model.dart';
@@ -12,12 +13,16 @@ class AppScope extends InheritedWidget {
     required this.settings,
     required this.location,
     required this.routes,
+    required this.fares,
     required super.child,
   });
 
   final SettingsViewModel settings;
   final LocationViewModel location;
   final RoutesViewModel routes;
+
+  /// Bundled fare matrix (immutable, loaded before the first frame).
+  final FareTable fares;
 
   static AppScope of(BuildContext context) {
     final scope = context.getInheritedWidgetOfExactType<AppScope>();

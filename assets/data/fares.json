@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "effective": "2026-09-28",
+  "source": "LTFRB / DOTr fare increase, in effect from Sept 28, 2026 after the suspension was lifted",
+  "note": "Estimate only. The fare guide posted inside the jeep takes precedence.",
+  "rounding": 0.25,
+  "discount": {
+    "label": "Student / senior / PWD",
+    "percent": 20
+  },
+  "types": {
+    "traditional": {
+      "base_fare": 14.0,
+      "base_km": 4,
+      "per_km": 2.0,
+      "discount_min": 11.25
+    },
+    "modern": {
+      "base_fare": 17.0,
+      "base_km": 4,
+      "per_km": 2.4,
+      "discount_min": 13.5
+    }
+  }
+}

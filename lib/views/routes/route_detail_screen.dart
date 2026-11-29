@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 
+import '../../core/app_scope.dart';
 import '../../core/motion.dart';
 import '../../core/theme.dart';
+import '../../models/fare.dart';
 import '../../models/jeep_route.dart';
 import '../../viewmodels/route_detail_view_model.dart';
 import '../widgets/app_map.dart';
@@ -165,18 +167,18 @@ class _LandmarkDot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final size = terminal ? 26.0 : 14.0;
+    final size = terminal ? 18.0 : 14.0;
     final dot = Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: terminal ? scheme.primary : scheme.surface,
-        border: Border.all(color: terminal ? Colors.white : scheme.primary, width: terminal ? 3 : 3),
-        boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 4, offset: Offset(0, 1))],
+        border: Border.all(color: terminal ? Colors.white : scheme.primary, width: terminal ? 2 : 3),
+        boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 3, offset: Offset(0, 1))],
       ),
       child: terminal
-          ? Icon(start ? Icons.circle : Icons.flag_rounded, size: start ? 8 : 14, color: scheme.onPrimary)
+          ? Icon(start ? Icons.circle : Icons.flag_rounded, size: start ? 5 : 10, color: scheme.onPrimary)
           : null,
     );
     return AnimatedScale(
@@ -272,6 +274,8 @@ class _Sheet extends StatelessWidget {
                     '${(dir.lengthMeters / 1000).toStringAsFixed(1)} km · ${dir.waypoints.length} landmarks · $source',
                     style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
                   ).poppyIn(2),
+                  const SizedBox(height: 4),
+                  _EndToEndFare(route: route, direction: dir).poppyIn(2),
                   if (!route.verified) ...[
                     const SizedBox(height: 12),
                     _UnverifiedNote().poppyIn(3),
@@ -306,6 +310,46 @@ class _Sheet extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+/// "End to end ≈ ₱32 (fare guide inside the jeep takes precedence)", following the discount setting.
+class _EndToEndFare extends StatelessWidget {
+  const _EndToEndFare({required this.route, required this.direction});
+
+  final JeepRoute route;
+  final RouteDirection direction;
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = AppScope.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    final text = Theme.of(context).textTheme;
+    return ListenableBuilder(
+      listenable: scope.settings,
+      builder: (context, _) {
+        final discounted = scope.settings.fareDiscount;
+        final pesos = scope.fares.fare(route.type, direction.lengthMeters, discounted: discounted);
+        return Text.rich(
+          TextSpan(children: [
+            TextSpan(text: 'End to end ', style: TextStyle(color: scheme.onSurfaceVariant)),
+            TextSpan(
+              text: formatFareEstimate(pesos),
+              style: TextStyle(color: scheme.primary, fontWeight: FontWeight.w700),
+            ),
+            TextSpan(
+              text: discounted ? ' with discount' : '',
+              style: TextStyle(color: scheme.onSurfaceVariant),
+            ),
+            TextSpan(
+              text: ' · the fare guide inside the jeep takes precedence',
+              style: TextStyle(color: scheme.onSurfaceVariant),
+            ),
+          ]),
+          style: text.bodySmall,
+        );
+      },
     );
   }
 }

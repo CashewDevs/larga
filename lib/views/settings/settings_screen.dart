@@ -3,8 +3,18 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/app_scope.dart';
 import '../../core/motion.dart';
+import '../../models/fare.dart';
+import '../../models/jeep_route.dart';
 
 const _repoUrl = 'https://github.com/CashewDevs/larga';
+
+const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'];
+
+/// "2026-09-28" -> "Sept 28, 2026".
+String _prettyDate(String iso) {
+  final d = DateTime.tryParse(iso);
+  return d == null ? iso : '${_months[d.month - 1]} ${d.day}, ${d.year}';
+}
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -40,6 +50,35 @@ class SettingsScreen extends StatelessWidget {
               ),
             ),
           ),
+        ),
+      ),
+      _Section(
+        title: 'Fares',
+        child: ListenableBuilder(
+          listenable: scope.settings,
+          builder: (context, _) {
+            final fares = scope.fares;
+            final trad = fares.rateFor(JeepType.traditional);
+            final modern = fares.rateFor(JeepType.modern);
+            String rule(FareRate r) =>
+                '${formatPeso(r.baseFare)} first ${r.baseKm.round()} km + ₱${r.perKm.toStringAsFixed(2)}/km';
+            return Column(children: [
+              SwitchListTile(
+                secondary: const Icon(Icons.school_outlined),
+                title: Text('${fares.discountLabel} discount'),
+                subtitle: Text('${fares.discountPercent.round()}% off estimated fares'),
+                value: scope.settings.fareDiscount,
+                onChanged: scope.settings.setFareDiscount,
+              ),
+              ListTile(
+                leading: const Icon(Icons.payments_outlined),
+                title: const Text('Current rates'),
+                subtitle: Text('Traditional: ${rule(trad)}\nModern: ${rule(modern)}\n'
+                    'Since ${_prettyDate(fares.effective)}. ${fares.note}'),
+                isThreeLine: true,
+              ),
+            ]);
+          },
         ),
       ),
       _Section(
