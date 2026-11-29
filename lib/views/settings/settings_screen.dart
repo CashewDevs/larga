@@ -45,10 +45,12 @@ class SettingsScreen extends StatelessWidget {
             builder: (context, _) => SizedBox(
               width: double.infinity,
               child: SegmentedButton<ThemeMode>(
+                // Each segment's own icon is enough; a check mark too crowds "System" on small phones.
+                showSelectedIcon: false,
                 segments: const [
-                  ButtonSegment(value: ThemeMode.system, label: Text('System'), icon: Icon(Icons.brightness_auto_rounded)),
-                  ButtonSegment(value: ThemeMode.light, label: Text('Light'), icon: Icon(Icons.light_mode_rounded)),
-                  ButtonSegment(value: ThemeMode.dark, label: Text('Dark'), icon: Icon(Icons.dark_mode_rounded)),
+                  ButtonSegment(value: ThemeMode.system, label: _OneLine('System'), icon: Icon(Icons.brightness_auto_rounded)),
+                  ButtonSegment(value: ThemeMode.light, label: _OneLine('Light'), icon: Icon(Icons.light_mode_rounded)),
+                  ButtonSegment(value: ThemeMode.dark, label: _OneLine('Dark'), icon: Icon(Icons.dark_mode_rounded)),
                 ],
                 selected: {scope.settings.themeMode},
                 onSelectionChanged: (s) => scope.settings.setThemeMode(s.first),
@@ -160,6 +162,17 @@ class SettingsScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A segment label that shrinks a little instead of wrapping on small phones / large text.
+class _OneLine extends StatelessWidget {
+  const _OneLine(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) =>
+      FittedBox(fit: BoxFit.scaleDown, child: Text(text, maxLines: 1, softWrap: false));
 }
 
 class _Section extends StatelessWidget {

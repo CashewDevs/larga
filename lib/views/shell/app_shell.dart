@@ -102,7 +102,9 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   }
 }
 
-/// Floating pill navigation: the selected tab is a blue pill with its icon and label.
+/// Floating pill navigation: the selected tab grows into a blue pill with its icon and
+/// label; the others show only their icon (name in a tooltip and for screen readers).
+/// Sized to its content, so the label never gets squeezed on small phones or large text.
 class _NavBar extends StatelessWidget {
   const _NavBar({required this.index, required this.onSelect});
 
@@ -124,25 +126,28 @@ class _NavBar extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
         child: Container(
           height: 64,
-          padding: const EdgeInsets.all(7),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
           decoration: ShapeDecoration(
             color: scheme.brightness == Brightness.light ? scheme.surfaceContainerLowest : scheme.surfaceContainerHigh,
             shape: const StadiumBorder(),
             shadows: softShadow(context, strength: 1.4),
           ),
-          child: Row(
-            children: [
-              for (final (i, (icon, selectedIcon, label)) in _items.indexed)
-                Expanded(
-                  child: _NavItem(
+          // A fixed-height bar: very large system text would not fit it.
+          child: MediaQuery.withClampedTextScaling(
+            maxScaleFactor: 1.2,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                for (final (i, (icon, selectedIcon, label)) in _items.indexed)
+                  _NavItem(
                     icon: icon,
                     selectedIcon: selectedIcon,
                     label: label,
                     selected: i == index,
                     onTap: () => onSelect(i),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -169,40 +174,49 @@ class _NavItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final color = selected ? scheme.onPrimary : scheme.onSurfaceVariant;
-    return Semantics(
-      button: true,
-      selected: selected,
-      child: PressScale(
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: onTap,
-          child: AnimatedContainer(
-            duration: Motion.medium,
-            curve: Curves.easeOutCubic,
-            decoration: ShapeDecoration(
-              color: selected ? scheme.primary : scheme.primary.withValues(alpha: 0),
-              shape: const StadiumBorder(),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                AnimatedSwitcher(
-                  duration: Motion.medium,
-                  transitionBuilder: (child, animation) => ScaleTransition(
-                    scale: Tween(begin: 0.6, end: 1.0).animate(CurvedAnimation(parent: animation, curve: Motion.pop)),
-                    child: child,
-                  ),
-                  child: Icon(selected ? selectedIcon : icon, key: ValueKey(selected), color: color, size: 22),
-                ),
-                const SizedBox(width: 6),
-                Flexible(
-                  child: AnimatedDefaultTextStyle(
+    return Tooltip(
+      message: label,
+      excludeFromSemantics: true,
+      child: Semantics(
+        button: true,
+        selected: selected,
+        label: label,
+        excludeSemantics: true,
+        child: PressScale(
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            child: AnimatedContainer(
+              duration: Motion.medium,
+              curve: Curves.easeOutCubic,
+              height: double.infinity,
+              padding: EdgeInsets.symmetric(horizontal: selected ? 18 : 16),
+              decoration: ShapeDecoration(
+                color: selected ? scheme.primary : scheme.primary.withValues(alpha: 0),
+                shape: const StadiumBorder(),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(selected ? selectedIcon : icon, color: color, size: 24),
+                  // The label slides out of the icon when the tab is selected.
+                  AnimatedSize(
                     duration: Motion.medium,
-                    style: Theme.of(context).textTheme.labelLarge!.copyWith(color: color),
-                    child: Text(label, maxLines: 1, overflow: TextOverflow.fade, softWrap: false),
+                    curve: Curves.easeOutCubic,
+                    child: selected
+                        ? Padding(
+                            padding: const EdgeInsets.only(left: 8),
+                            child: Text(
+                              label,
+                              maxLines: 1,
+                              softWrap: false,
+                              style: Theme.of(context).textTheme.labelLarge?.copyWith(color: color, fontSize: 15),
+                            ),
+                          )
+                        : const SizedBox.shrink(),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

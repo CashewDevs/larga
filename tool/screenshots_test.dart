@@ -79,6 +79,38 @@ Future<void> shot(WidgetTester tester, String name) async {
   });
 }
 
+Future<void> _pumpApp(WidgetTester tester, ThemeMode mode, Size size) async {
+  // Tests draw shadows as solid outlines unless told otherwise.
+  debugDisableShadows = false;
+  SharedPreferences.setMockInitialValues({});
+  final prefs = await SharedPreferences.getInstance();
+  final routes = RoutesViewModel(RouteRepository(bundle: _FileBundle()));
+  await tester.runAsync(routes.load);
+  final fares = FaresViewModel(
+    FareRepository(bundle: _FileBundle()),
+    FareTable.fromJson(jsonDecode(File('assets/data/fares.json').readAsStringSync()) as Map<String, dynamic>),
+  );
+  final location = LocationViewModel(LocationService());
+  final settings = SettingsViewModel(SettingsService(prefs));
+  settings.setThemeMode(mode);
+
+  await tester.binding.setSurfaceSize(size);
+  await tester.pumpWidget(RepaintBoundary(
+    key: _boundary,
+    child: AppScope(
+      settings: settings,
+      location: location,
+      guidance: TripGuidanceViewModel(location: location, alerts: TripAlertService()),
+      routes: routes,
+      fares: fares,
+      updates: UpdateViewModel(service: UpdateService(), routes: routes, fares: fares),
+      placeSearch: PlaceSearchService(),
+      places: PlaceRepository(bundle: _FileBundle()),
+      child: const LargaApp(),
+    ),
+  ));
+}
+
 void main() {
   setUpAll(() async {
     await _loadFonts();
@@ -99,35 +131,7 @@ void main() {
 
   for (final mode in [ThemeMode.light, ThemeMode.dark]) {
     testWidgets('screens (${mode.name})', (tester) async {
-      // Tests draw shadows as solid outlines unless told otherwise.
-      debugDisableShadows = false;
-      SharedPreferences.setMockInitialValues({});
-      final prefs = await SharedPreferences.getInstance();
-      final routes = RoutesViewModel(RouteRepository(bundle: _FileBundle()));
-      await tester.runAsync(routes.load);
-      final fares = FaresViewModel(
-        FareRepository(bundle: _FileBundle()),
-        FareTable.fromJson(jsonDecode(File('assets/data/fares.json').readAsStringSync()) as Map<String, dynamic>),
-      );
-      final location = LocationViewModel(LocationService());
-      final settings = SettingsViewModel(SettingsService(prefs));
-      settings.setThemeMode(mode);
-
-      await tester.binding.setSurfaceSize(_size);
-      await tester.pumpWidget(RepaintBoundary(
-        key: _boundary,
-        child: AppScope(
-          settings: settings,
-          location: location,
-          guidance: TripGuidanceViewModel(location: location, alerts: TripAlertService()),
-          routes: routes,
-          fares: fares,
-          updates: UpdateViewModel(service: UpdateService(), routes: routes, fares: fares),
-          placeSearch: PlaceSearchService(),
-          places: PlaceRepository(bundle: _FileBundle()),
-          child: const LargaApp(),
-        ),
-      ));
+      await _pumpApp(tester, mode, _size);
       final m = mode.name;
       await shot(tester, '1-plan-$m');
 
@@ -150,7 +154,7 @@ void main() {
       await tester.tap(find.textContaining('No transfer').first);
       await shot(tester, '5-trip-$m');
 
-      await tester.tap(find.text('Routes'));
+      await tester.tap(find.byTooltip('Routes'));
       await shot(tester, '6-routes-$m');
       final card04L = find.descendant(of: find.byType(RouteCard), matching: find.text('04L'));
       await tester.enterText(find.byType(TextField), '04L');
@@ -160,10 +164,23 @@ void main() {
       await tester.tap(find.byTooltip('Back'));
       await settle(tester);
 
-      await tester.tap(find.text('Settings'));
+      await tester.tap(find.byTooltip('Settings'));
       await shot(tester, '8-settings-$m');
       await tester.binding.setSurfaceSize(null);
       debugDisableShadows = true;
     });
   }
+
+  testWidgets('navigation bar on a small phone with large text', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+    await _pumpApp(tester, ThemeMode.light, const Size(360, 760));
+    await shot(tester, 'nav-small-plan');
+    await tester.tap(find.byTooltip('Routes'));
+    await shot(tester, 'nav-small-routes');
+    await tester.tap(find.byTooltip('Settings'));
+    await shot(tester, 'nav-small-settings');
+    await tester.binding.setSurfaceSize(null);
+    tester.platformDispatcher.clearTextScaleFactorTestValue();
+    debugDisableShadows = true;
+  });
 }

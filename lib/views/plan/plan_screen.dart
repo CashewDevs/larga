@@ -302,19 +302,26 @@ class _TripCard extends StatelessWidget {
                 ],
               ),
             ),
-            AnimatedScale(
-              scale: to == null ? 0 : 1,
+            // Takes no room until there is something to swap.
+            AnimatedSize(
               duration: Motion.medium,
-              curve: Motion.pop,
-              child: Padding(
-                padding: const EdgeInsets.only(right: 4),
-                child: PressScale(
-                  child: IconButton.filledTonal(
-                    tooltip: 'Swap start and destination',
-                    onPressed: to == null ? null : vm.swap,
-                    icon: const Icon(Icons.swap_vert_rounded),
-                  ),
-                ),
+              curve: Curves.easeOutCubic,
+              child: AnimatedScale(
+                scale: to == null ? 0 : 1,
+                duration: Motion.medium,
+                curve: Motion.pop,
+                child: to == null
+                    ? const SizedBox(height: 48)
+                    : Padding(
+                        padding: const EdgeInsets.only(right: 4),
+                        child: PressScale(
+                          child: IconButton.filledTonal(
+                            tooltip: 'Swap start and destination',
+                            onPressed: vm.swap,
+                            icon: const Icon(Icons.swap_vert_rounded),
+                          ),
+                        ),
+                      ),
               ),
             ),
           ],
