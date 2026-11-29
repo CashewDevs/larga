@@ -24,6 +24,7 @@ class FareRate {
 class FareTable {
   const FareTable({
     required this.version,
+    this.revision = 0,
     required this.effective,
     required this.note,
     required this.rounding,
@@ -37,6 +38,7 @@ class FareTable {
     final types = json['types'] as Map<String, dynamic>;
     return FareTable(
       version: json['version'] as int,
+      revision: json['revision'] as int? ?? 0,
       effective: json['effective'] as String,
       note: json['note'] as String? ?? '',
       rounding: (json['rounding'] as num?)?.toDouble() ?? 0.25,
@@ -48,7 +50,13 @@ class FareTable {
     );
   }
 
+  /// Highest data-format version this app can read.
+  static const supportedVersion = 1;
+
   final int version;
+
+  /// Bumped by hand whenever the rates change; newer downloaded fares replace older ones.
+  final int revision;
 
   /// Date the rates took effect (YYYY-MM-DD).
   final String effective;

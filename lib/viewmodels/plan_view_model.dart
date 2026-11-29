@@ -2,10 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../core/geo.dart';
-import '../models/fare.dart';
 import '../models/place.dart';
 import '../models/trip.dart';
 import '../services/trip_planner.dart';
+import 'fares_view_model.dart';
 import 'location_view_model.dart';
 import 'routes_view_model.dart';
 import 'settings_view_model.dart';
@@ -32,16 +32,17 @@ class PlanViewModel extends ChangeNotifier {
     required this._settings,
     required this._fares,
   }) {
-    _routes.addListener(_onRoutes);
+    _routes.addListener(_onData);
+    _fares.addListener(_onData);
     _settings.addListener(_onSettings);
     _discounted = _settings.fareDiscount;
-    _onRoutes();
+    _onData();
   }
 
   final RoutesViewModel _routes;
   final LocationViewModel _location;
   final SettingsViewModel _settings;
-  final FareTable _fares;
+  final FaresViewModel _fares;
   final _proj = LocalProjection();
 
   TripPlanner? _planner;
@@ -81,11 +82,20 @@ class PlanViewModel extends ChangeNotifier {
 
   LatLng? _resolve(Place p) => p.isMyLocation ? _location.position : p.point;
 
-  void _onRoutes() {
+  /// (Re)builds the planner when the routes or fares change (first load, or an update).
+  void _onData() {
     final data = _routes.data;
-    if (data == null || _planner != null) return;
-    _planner = TripPlanner(data.routes, _fares);
-    notifyListeners();
+    final fares = _fares.table;
+    final planner = _planner;
+    if (data == null || (planner != null && identical(planner.routes, data.routes) && identical(planner.fares, fares))) {
+      return;
+    }
+    _planner = TripPlanner(data.routes, fares);
+    if (_status == PlanStatus.results || _status == PlanStatus.noTrips) {
+      plan(keepSelection: true);
+    } else {
+      notifyListeners();
+    }
   }
 
   void _onSettings() {
@@ -225,7 +235,8 @@ class PlanViewModel extends ChangeNotifier {
 
   @override
   void dispose() {
-    _routes.removeListener(_onRoutes);
+    _routes.removeListener(_onData);
+    _fares.removeListener(_onData);
     _settings.removeListener(_onSettings);
     super.dispose();
   }

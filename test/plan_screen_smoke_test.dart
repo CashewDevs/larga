@@ -7,13 +7,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:larga/core/app_scope.dart';
 import 'package:larga/core/theme.dart';
 import 'package:larga/models/fare.dart';
+import 'package:larga/services/fare_repository.dart';
 import 'package:larga/services/location_service.dart';
 import 'package:larga/services/place_search_service.dart';
 import 'package:larga/services/route_repository.dart';
 import 'package:larga/services/settings_service.dart';
+import 'package:larga/services/update_service.dart';
+import 'package:larga/viewmodels/fares_view_model.dart';
 import 'package:larga/viewmodels/location_view_model.dart';
 import 'package:larga/viewmodels/routes_view_model.dart';
 import 'package:larga/viewmodels/settings_view_model.dart';
+import 'package:larga/viewmodels/update_view_model.dart';
 import 'package:larga/views/plan/plan_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -40,13 +44,16 @@ void main() {
         jsonDecode(File('assets/data/fares.json').readAsStringSync()) as Map<String, dynamic>,
       );
 
+      final faresVm = FaresViewModel(FareRepository(bundle: _FileBundle()), fares);
+
       await tester.binding.setSurfaceSize(size);
       await tester.pumpWidget(
         AppScope(
           settings: SettingsViewModel(SettingsService(prefs)),
           location: LocationViewModel(LocationService()),
           routes: routes,
-          fares: fares,
+          fares: faresVm,
+          updates: UpdateViewModel(service: UpdateService(), routes: routes, fares: faresVm),
           placeSearch: PlaceSearchService(),
           child: MaterialApp(
             theme: buildTheme(brightness),

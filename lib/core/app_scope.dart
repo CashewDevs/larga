@@ -1,10 +1,11 @@
 import 'package:flutter/widgets.dart';
 
-import '../models/fare.dart';
 import '../services/place_search_service.dart';
+import '../viewmodels/fares_view_model.dart';
 import '../viewmodels/location_view_model.dart';
 import '../viewmodels/routes_view_model.dart';
 import '../viewmodels/settings_view_model.dart';
+import '../viewmodels/update_view_model.dart';
 
 /// Hands the app-wide view-models to the widget tree. Views listen to the
 /// view-models they need with ListenableBuilder; the scope itself never changes.
@@ -15,6 +16,7 @@ class AppScope extends InheritedWidget {
     required this.location,
     required this.routes,
     required this.fares,
+    required this.updates,
     required this.placeSearch,
     required super.child,
   });
@@ -23,8 +25,11 @@ class AppScope extends InheritedWidget {
   final LocationViewModel location;
   final RoutesViewModel routes;
 
-  /// Bundled fare matrix (immutable, loaded before the first frame).
-  final FareTable fares;
+  /// Fare matrix in use (bundled, or newer from an update).
+  final FaresViewModel fares;
+
+  /// "Check for updates" (GitHub latest release).
+  final UpdateViewModel updates;
 
   /// Online place search (Nominatim); one instance so its rate limit and cache are shared.
   final PlaceSearchService placeSearch;

@@ -21,6 +21,25 @@ flutter run
 
 `tool/build_routes.py` (Python 3, standard library only) builds `assets/data/routes.json` from OpenStreetMap (Overpass), OSRM and Nominatim. See the script's `--help`.
 
+Every build stamps a higher `revision`; for `assets/data/fares.json`, raise `revision` by hand whenever the rates change.
+
+## Releasing (and in-app updates)
+
+Settings → **Check for updates** reads the latest GitHub release of this repository:
+
+- `routes.json` / `fares.json` attached to the release are downloaded and used immediately if their `revision` is higher than the app's (no reinstall needed).
+- If the release tag (`vX.Y.Z`) is newer than the app's version, the app offers to download the attached `.apk`.
+
+To publish a release:
+
+1. Set `version:` in `pubspec.yaml` and `appVersion` in `lib/core/app_info.dart` to the same `X.Y.Z` (a test checks they match).
+2. `flutter build apk --release`
+3. `cp build/app/outputs/flutter-apk/app-release.apk larga-X.Y.Z.apk`
+4. `gh release create vX.Y.Z larga-X.Y.Z.apk assets/data/routes.json assets/data/fares.json --title "Larga X.Y.Z" --notes "What changed"`
+
+Data-only update (new routes or fares, same app): rebuild the data, commit it, then replace the files on the latest release:
+`gh release upload vX.Y.Z assets/data/routes.json assets/data/fares.json --clobber`
+
 ## License
 
 Code: [MIT](LICENSE). Data and map tiles: see [NOTICE.md](NOTICE.md) (OpenStreetMap ODbL, CC BY-NC 3.0 sources).

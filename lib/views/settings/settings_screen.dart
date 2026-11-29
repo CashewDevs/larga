@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/app_info.dart';
 import '../../core/app_scope.dart';
 import '../../core/motion.dart';
 import '../../models/fare.dart';
 import '../../models/jeep_route.dart';
+import '../../viewmodels/update_view_model.dart';
+import '../widgets/press_scale.dart';
 
-const _repoUrl = 'https://github.com/CashewDevs/larga';
+const _repoUrl = repoUrl;
 
 const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'];
 
@@ -55,9 +58,9 @@ class SettingsScreen extends StatelessWidget {
       _Section(
         title: 'Fares',
         child: ListenableBuilder(
-          listenable: scope.settings,
+          listenable: Listenable.merge([scope.settings, scope.fares]),
           builder: (context, _) {
-            final fares = scope.fares;
+            final fares = scope.fares.table;
             final trad = fares.rateFor(JeepType.traditional);
             final modern = fares.rateFor(JeepType.modern);
             String rule(FareRate r) =>
@@ -82,22 +85,22 @@ class SettingsScreen extends StatelessWidget {
         ),
       ),
       _Section(
-        title: 'Route data',
+        title: 'Data & updates',
         child: ListenableBuilder(
           listenable: scope.routes,
           builder: (context, _) {
             final data = scope.routes.data;
+            final source = scope.routes.usingDownloaded ? 'downloaded update' : 'bundled with the app';
             return Column(children: [
-              ListTile(
-                leading: const Icon(Icons.dataset_outlined),
-                title: const Text('Data version'),
-                subtitle: Text(data == null ? 'Loading…' : 'v${data.version} · updated ${data.updated}'),
-              ),
               ListTile(
                 leading: const Icon(Icons.directions_bus_outlined),
                 title: Text(data == null ? 'Routes' : '${data.routes.length} jeepney routes'),
-                subtitle: const Text('Bundled with the app, works offline. Unverified until checked on the street.'),
+                subtitle: Text(data == null
+                    ? 'Loading…'
+                    : 'Data of ${_prettyDate(data.updated)} ($source). Works offline. '
+                        'Unverified until checked on the street.'),
               ),
+              const _UpdateTile(),
             ]);
           },
         ),
@@ -167,6 +170,88 @@ class _Section extends StatelessWidget {
         ),
         Card(child: child),
       ],
+    );
+  }
+}
+
+/// "Check for updates": latest GitHub release → newer routes/fares now, newer app as an APK link.
+class _UpdateTile extends StatelessWidget {
+  const _UpdateTile();
+
+  @override
+  Widget build(BuildContext context) {
+    final updates = AppScope.of(context).updates;
+    final scheme = Theme.of(context).colorScheme;
+    return ListenableBuilder(
+      listenable: updates,
+      builder: (context, _) {
+        final release = updates.release;
+        final (String subtitle, IconData icon) = switch (updates.status) {
+          UpdateStatus.idle => ('Larga v$appVersion. Tap to look for new routes, fares and app versions.', Icons.system_update_rounded),
+          UpdateStatus.checking => ('Checking GitHub…', Icons.system_update_rounded),
+          UpdateStatus.upToDate => ('You have the latest routes and fares.', Icons.check_circle_rounded),
+          UpdateStatus.updated => ('Updated: ${updates.changes.join(', ')}. Already in use.', Icons.check_circle_rounded),
+          UpdateStatus.noRelease => ('No release has been published yet.', Icons.info_outline_rounded),
+          UpdateStatus.error => (updates.error ?? 'Update check failed.', Icons.error_outline_rounded),
+        };
+        return Column(
+          children: [
+            ListTile(
+              leading: Icon(icon, color: updates.status == UpdateStatus.error ? scheme.error : null),
+              title: const Text('Check for updates'),
+              subtitle: AnimatedSwitcher(
+                duration: Motion.medium,
+                layoutBuilder: (current, previous) =>
+                    Stack(alignment: Alignment.topLeft, children: [...previous, ?current]),
+                child: Text(subtitle, key: ValueKey(subtitle)),
+              ),
+              trailing: AnimatedSwitcher(
+                duration: Motion.fast,
+                child: updates.checking
+                    ? const SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2.5))
+                    : const Icon(Icons.refresh_rounded, key: ValueKey('refresh')),
+              ),
+              onTap: updates.checking ? null : updates.check,
+            ),
+            AnimatedSize(
+              duration: Motion.medium,
+              curve: Motion.pop,
+              alignment: Alignment.topCenter,
+              child: release != null && (updates.appUpdateAvailable || updates.dataNeedsNewerApp)
+                  ? Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            updates.dataNeedsNewerApp
+                                ? 'New route data needs the new app version ${release.version}.'
+                                : 'Larga ${release.version} is available (you have $appVersion).',
+                            style: Theme.of(context).textTheme.bodyMedium,
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            'The download opens in your browser. Android will ask you to allow installing apps '
+                            'from it; your settings and saved data are kept.',
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                          ),
+                          const SizedBox(height: 12),
+                          PressScale(
+                            child: FilledButton.icon(
+                              onPressed: () => launchUrl(Uri.parse(updates.downloadUrl!),
+                                  mode: LaunchMode.externalApplication),
+                              icon: const Icon(Icons.download_rounded),
+                              label: Text('Download Larga ${release.version}'),
+                            ),
+                          ),
+                        ],
+                      ).poppyIn(0),
+                    )
+                  : const SizedBox(width: double.infinity),
+            ),
+          ],
+        );
+      },
     );
   }
 }

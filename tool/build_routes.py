@@ -416,7 +416,9 @@ def cmd_build(args):
         })
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    doc = {"version": 1, "updated": datetime.date.today().isoformat(), "routes": routes}
+    # revision only ever goes up; the app's update check adopts downloaded data only when it is newer.
+    revision = int(datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d%H%M"))
+    doc = {"version": 1, "revision": revision, "updated": datetime.date.today().isoformat(), "routes": routes}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
     with open(BUILD_REPORT, "w", encoding="utf-8") as f:

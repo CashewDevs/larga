@@ -77,7 +77,7 @@ class PlannerConfig {
 /// Built once when the route data loads; [plan] is then a pure function of the
 /// two points and the discount flag.
 class TripPlanner {
-  TripPlanner(List<JeepRoute> routes, this.fares, {this.config = const PlannerConfig()}) {
+  TripPlanner(this.routes, this.fares, {this.config = const PlannerConfig()}) {
     for (final route in routes) {
       for (final direction in route.directions) {
         if (direction.path.length < 2) continue;
@@ -94,6 +94,7 @@ class TripPlanner {
     }
   }
 
+  final List<JeepRoute> routes;
   final FareTable fares;
   final PlannerConfig config;
 

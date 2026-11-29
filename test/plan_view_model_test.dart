@@ -7,10 +7,12 @@ import 'package:latlong2/latlong.dart';
 import 'package:larga/models/fare.dart';
 import 'package:larga/models/place.dart';
 import 'package:larga/models/trip.dart';
+import 'package:larga/services/fare_repository.dart';
 import 'package:larga/services/location_service.dart';
 import 'package:larga/services/place_search_service.dart';
 import 'package:larga/services/route_repository.dart';
 import 'package:larga/services/settings_service.dart';
+import 'package:larga/viewmodels/fares_view_model.dart';
 import 'package:larga/viewmodels/location_view_model.dart';
 import 'package:larga/viewmodels/place_search_view_model.dart';
 import 'package:larga/viewmodels/plan_view_model.dart';
@@ -44,7 +46,7 @@ void main() {
       routes: routes,
       location: LocationViewModel(LocationService()), // never started: no GPS fix
       settings: settings,
-      fares: fares,
+      fares: FaresViewModel(FareRepository(bundle: _FileBundle()), fares),
     );
   });
 

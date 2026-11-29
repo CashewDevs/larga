@@ -327,10 +327,10 @@ class _EndToEndFare extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     return ListenableBuilder(
-      listenable: scope.settings,
+      listenable: Listenable.merge([scope.settings, scope.fares]),
       builder: (context, _) {
         final discounted = scope.settings.fareDiscount;
-        final pesos = scope.fares.fare(route.type, direction.lengthMeters, discounted: discounted);
+        final pesos = scope.fares.table.fare(route.type, direction.lengthMeters, discounted: discounted);
         return Text.rich(
           TextSpan(children: [
             TextSpan(text: 'End to end ', style: TextStyle(color: scheme.onSurfaceVariant)),

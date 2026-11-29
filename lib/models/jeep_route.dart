@@ -107,15 +107,23 @@ class JeepRoute {
 }
 
 class RouteData {
-  RouteData({required this.version, required this.updated, required this.routes});
+  RouteData({required this.version, this.revision = 0, required this.updated, required this.routes});
+
+  /// Highest data-format version this app can read.
+  static const supportedVersion = 1;
 
   factory RouteData.fromJson(Map<String, dynamic> json) => RouteData(
         version: json['version'] as int,
+        revision: json['revision'] as int? ?? 0,
         updated: json['updated'] as String,
         routes: [for (final r in json['routes'] as List) JeepRoute.fromJson(r as Map<String, dynamic>)],
       );
 
+  /// Data-format version (schema).
   final int version;
+
+  /// Increases with every data build; newer downloaded data replaces older data.
+  final int revision;
   final String updated;
   final List<JeepRoute> routes;
 

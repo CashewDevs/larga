@@ -38,6 +38,18 @@ class RoutesViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// True when the routes came from an update instead of the app bundle.
+  bool get usingDownloaded => _repository.usingDownloaded;
+
+  /// Switches to downloaded data (already parsed and checked by the caller).
+  Future<void> applyUpdate(String json, RouteData data) async {
+    await _repository.saveDownloaded(json, data);
+    _data = data;
+    _state = LoadState.ready;
+    _applyFilter();
+    notifyListeners();
+  }
+
   void setQuery(String value) {
     if (value == _query) return;
     _query = value;
