@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:larga/models/fare.dart';
 import 'package:larga/models/place.dart';
@@ -12,6 +14,7 @@ import 'package:larga/services/location_service.dart';
 import 'package:larga/services/place_search_service.dart';
 import 'package:larga/services/route_repository.dart';
 import 'package:larga/services/settings_service.dart';
+import 'package:larga/services/walk_route_service.dart';
 import 'package:larga/viewmodels/fares_view_model.dart';
 import 'package:larga/viewmodels/location_view_model.dart';
 import 'package:larga/viewmodels/place_search_view_model.dart';
@@ -139,5 +142,67 @@ void main() {
     expect(places.single.name, 'IT Park');
     expect(places.single.subtitle, 'Apas, Cebu City, Central Visayas');
     expect(places.single.point, const LatLng(10.3317, 123.9061));
+  });
+
+  group('street walking paths', () {
+    PlanViewModel withWalks(http.Client client) => PlanViewModel(
+          routes: routes,
+          location: LocationViewModel(LocationService()),
+          settings: settings,
+          fares: FaresViewModel(
+            FareRepository(bundle: _FileBundle()),
+            FareTable.fromJson(jsonDecode(File('assets/data/fares.json').readAsStringSync()) as Map<String, dynamic>),
+          ),
+          walkRoutes: WalkRouteService(client: client),
+        );
+
+    Future<void> planAndOpen(PlanViewModel p) async {
+      p.setFrom(landmark('JY Square Mall'));
+      p.setTo(landmark('Ayala Center Cebu'));
+      p.plan();
+      p.select(p.trips.first);
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+    }
+
+    test('walks follow the streets once fetched', () async {
+      var calls = 0;
+      final p = withWalks(MockClient((request) async {
+        calls++;
+        expect(request.url.host, 'routing.openstreetmap.de');
+        expect(request.url.path, contains('/routed-foot/'));
+        // A detour through one corner, so the street path is longer than the straight line.
+        final parts = request.url.pathSegments.last.split(';').map((c) => c.split(',').map(double.parse).toList());
+        final a = parts.first, b = parts.last;
+        final body = {
+          'code': 'Ok',
+          'routes': [
+            {
+              'distance': 0,
+              'geometry': {
+                'coordinates': [a, [a[0], b[1]], b],
+              },
+            },
+          ],
+        };
+        return http.Response(jsonEncode(body), 200);
+      }));
+      await planAndOpen(p);
+      final walk = p.selected!.walks.firstWhere((w) => w.meters >= 30);
+      expect(calls, greaterThan(0));
+      final path = p.walkPathFor(walk)!;
+      expect(path.points.first, walk.from);
+      expect(path.points.last, walk.to);
+      expect(p.walkMetersFor(walk), greaterThanOrEqualTo(walk.meters));
+      expect(p.walkIsStraight(walk), isFalse);
+    });
+
+    test('offline: straight line, flagged', () async {
+      final p = withWalks(MockClient((_) async => throw http.ClientException('offline')));
+      await planAndOpen(p);
+      final walk = p.selected!.walks.firstWhere((w) => w.meters >= 30);
+      expect(p.walkPathFor(walk), isNull);
+      expect(p.walkIsStraight(walk), isTrue);
+      expect(p.walkSecondsFor(walk), walk.seconds);
+    });
   });
 }

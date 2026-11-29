@@ -121,7 +121,8 @@ class SettingsScreen extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.map_outlined),
             title: const Text('© OpenStreetMap contributors'),
-            subtitle: const Text('Map tiles, map data and route geometry, ODbL'),
+            subtitle: const Text('Map tiles, map data, route geometry and walking paths, ODbL. '
+                'Walking routes by OSRM on routing.openstreetmap.de (FOSSGIS).'),
             onTap: () => _open('https://www.openstreetmap.org/copyright'),
           ),
           ListTile(

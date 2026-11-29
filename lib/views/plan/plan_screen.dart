@@ -8,6 +8,7 @@ import '../../core/theme.dart';
 import '../../models/place.dart';
 import '../../services/location_service.dart';
 import '../../viewmodels/location_view_model.dart';
+import '../../services/walk_route_service.dart';
 import '../../viewmodels/plan_view_model.dart';
 import '../widgets/app_map.dart';
 import '../widgets/map_animator.dart';
@@ -54,6 +55,7 @@ class _PlanScreenState extends State<PlanScreen> with TickerProviderStateMixin {
       location: scope.location,
       settings: scope.settings,
       fares: scope.fares,
+      walkRoutes: WalkRouteService(),
     )..addListener(_onPlan);
   }
 

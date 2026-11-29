@@ -5,6 +5,7 @@ import '../core/geo.dart';
 import '../models/place.dart';
 import '../models/trip.dart';
 import '../services/trip_planner.dart';
+import '../services/walk_route_service.dart';
 import 'fares_view_model.dart';
 import 'location_view_model.dart';
 import 'routes_view_model.dart';
@@ -31,6 +32,7 @@ class PlanViewModel extends ChangeNotifier {
     required this._location,
     required this._settings,
     required this._fares,
+    this._walkRoutes,
   }) {
     _routes.addListener(_onData);
     _fares.addListener(_onData);
@@ -43,6 +45,11 @@ class PlanViewModel extends ChangeNotifier {
   final LocationViewModel _location;
   final SettingsViewModel _settings;
   final FaresViewModel _fares;
+
+  /// Street-following walking paths (online); null in tests / offline-only use.
+  final WalkRouteService? _walkRoutes;
+  final _walkPaths = <WalkLeg, WalkPath>{};
+  final _walkFailed = <WalkLeg>{};
   final _proj = LocalProjection();
 
   TripPlanner? _planner;
@@ -205,6 +212,38 @@ class PlanViewModel extends ChangeNotifier {
   void select(TripOption? trip) {
     _selected = trip;
     notifyListeners();
+    if (trip != null) _routeWalks(trip);
+  }
+
+  /// Street path of a walk, once fetched (otherwise the map draws a straight line).
+  WalkPath? walkPathFor(WalkLeg walk) => _walkPaths[walk];
+
+  /// True when the street path could not be fetched (offline): the walk is a straight line.
+  bool walkIsStraight(WalkLeg walk) => _walkFailed.contains(walk);
+
+  /// Walking distance: along the streets when known, else straight-line.
+  double walkMetersFor(WalkLeg walk) => _walkPaths[walk]?.meters ?? walk.meters;
+
+  /// Walking time: real street distance at walking speed when known, else the planner's
+  /// estimate (straight line × detour factor).
+  double walkSecondsFor(WalkLeg walk) {
+    final path = _walkPaths[walk];
+    final config = _planner?.config ?? const PlannerConfig();
+    return path == null ? walk.seconds : path.meters / config.walkSpeed;
+  }
+
+  Future<void> _routeWalks(TripOption trip) async {
+    final service = _walkRoutes;
+    if (service == null) return;
+    for (final walk in trip.walks) {
+      if (walk.meters < 30 || _walkPaths.containsKey(walk) || _walkFailed.contains(walk)) continue;
+      try {
+        _walkPaths[walk] = await service.route(walk.from, walk.to);
+      } catch (_) {
+        _walkFailed.add(walk);
+      }
+      if (identical(_selected, trip)) notifyListeners();
+    }
   }
 
   /// Android back: trip → options → planning card. Returns false when there was nothing to close.
@@ -227,6 +266,8 @@ class PlanViewModel extends ChangeNotifier {
   }
 
   void _clearResults() {
+    _walkPaths.clear();
+    _walkFailed.clear();
     _status = PlanStatus.idle;
     _trips = const [];
     _selected = null;

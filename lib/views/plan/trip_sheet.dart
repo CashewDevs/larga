@@ -153,7 +153,8 @@ class TripSheet extends StatelessWidget {
               WalkKind.transfer => 'Walk to the next jeep',
               WalkKind.toDestination => 'Walk to $destination',
             },
-            subtitle: '${w.label} · ${formatDistance(w.meters)}',
+            subtitle: '${formatDuration(vm.walkSecondsFor(w))} walk · ${formatDistance(vm.walkMetersFor(w))}'
+                '${vm.walkIsStraight(w) ? ' (straight line, street path needs internet)' : ''}',
             point: w.to,
             walk: true,
           ));

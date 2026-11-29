@@ -19,7 +19,7 @@ List<Widget> planLayers(BuildContext context, PlanViewModel vm) {
   final pending = vm.pending;
 
   return [
-    if (trip != null) ..._tripLayers(scheme, trip),
+    if (trip != null) ..._tripLayers(scheme, trip, vm),
     MarkerLayer(markers: [
       if (trip != null)
         for (final (i, ride) in trip.rides.indexed) ...[
@@ -89,17 +89,26 @@ List<Widget> planLayers(BuildContext context, PlanViewModel vm) {
   ];
 }
 
-List<Widget> _tripLayers(ColorScheme scheme, TripOption trip) {
+List<Widget> _tripLayers(ColorScheme scheme, TripOption trip, PlanViewModel vm) {
   return [
-    // Walks: dashed straight lines (MVP).
+    // Walks: dotted along the streets once the path is fetched; dashed straight line until then
+    // (or offline).
     PolylineLayer(polylines: [
       for (final w in trip.walks)
-        Polyline(
-          points: [w.from, w.to],
-          strokeWidth: 4,
-          color: scheme.onSurfaceVariant,
-          pattern: StrokePattern.dashed(segments: const [10, 8]),
-        ),
+        if (vm.walkPathFor(w) case final path?)
+          Polyline(
+            points: path.points,
+            strokeWidth: 5,
+            color: scheme.onSurfaceVariant,
+            pattern: const StrokePattern.dotted(spacingFactor: 1.6),
+          )
+        else
+          Polyline(
+            points: [w.from, w.to],
+            strokeWidth: 4,
+            color: scheme.onSurfaceVariant.withValues(alpha: 0.7),
+            pattern: StrokePattern.dashed(segments: const [10, 8]),
+          ),
     ]),
     // Jeep legs fade in.
     TweenAnimationBuilder<double>(
