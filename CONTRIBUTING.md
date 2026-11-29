@@ -93,6 +93,17 @@ The app uses free servers with usage policies: OpenStreetMap tiles and Nominatim
 - **Keep:** an identifying User-Agent, at most 1 request per second, search only on submit (no autocomplete), no offline tile downloads, and visible attribution with a "fix the map" link.
 - **Before any commercial use (e.g. ads):** move the build's road snapping off the OSRM demo server (non-commercial only), and expect to need paid or self-hosted maps if usage grows.
 
+## Website
+
+The project website (GitHub Pages, served from `docs/`) is generated from the app's data:
+
+```bash
+python tool/build_site.py                 # docs/index.html, docs/routes/*.html, docs/sitemap.xml, docs/llms.txt
+flutter test tool/render_og_test.dart     # docs/assets/og.png, the link-preview image
+```
+
+Run `build_site.py` after every route data change, and commit `docs/` with the data. `docs/PRIVACY.md`, `TERMS.md` and `ROUTES.md` are rendered by GitHub Pages as they are. The site's look lives in `tool/site.css`.
+
 ## Logo and icons
 
 `AppLogoPainter` (`lib/views/widgets/app_logo.dart`) is the single source of the logo. To regenerate the icons:

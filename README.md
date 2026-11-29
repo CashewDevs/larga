@@ -10,6 +10,8 @@ Free, no account, and it works even without internet.
 
 *(Placeholder: the download goes live with the first release.)*
 
+**Website:** [cashewdevs.github.io/lugar-lang](https://cashewdevs.github.io/lugar-lang/): every Cebu jeepney route with its stops and fares.
+
 > **Developer?** See the [developer guide](CONTRIBUTING.md).
 
 ## What Lugar Lang does

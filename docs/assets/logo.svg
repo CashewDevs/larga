@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Same geometry as lib/views/widgets/app_logo.dart (units x 1024). -->
+  <rect width="1024" height="1024" rx="287" fill="#1E6BFF"/>
+  <g fill="none" stroke="#FFFFFF">
+    <path d="M363.52 353.28 V588.8 A133.12 133.12 0 0 0 496.64 721.92 H680.96" stroke-width="86.02"/>
+    <circle cx="363.52" cy="291.84" r="61.44" stroke-width="51.2"/>
+  </g>
+  <circle cx="680.96" cy="721.92" r="87.04" fill="#FFFFFF"/>
+</svg>
