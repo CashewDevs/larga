@@ -15,7 +15,7 @@ class Waypoint {
   const Waypoint({required this.name, required this.point, this.landmark = true});
 
   factory Waypoint.fromJson(Map<String, dynamic> json) => Waypoint(
-        name: json['name'] as String,
+        name: json['name'] as String? ?? 'Stop',
         point: LatLng((json['lat'] as num).toDouble(), (json['lng'] as num).toDouble()),
         landmark: json['landmark'] as bool? ?? true,
       );
@@ -30,6 +30,7 @@ class RouteDirection {
     required this.id,
     required this.headsign,
     required this.waypoints,
+    this.stops = const [],
     required List<LatLng> path,
     this.osmRelation,
     this.pathSource,
@@ -43,6 +44,10 @@ class RouteDirection {
         waypoints: [
           for (final w in (json['waypoints'] as List? ?? const [])) Waypoint.fromJson(w as Map<String, dynamic>),
         ],
+        stops: [
+          for (final s in (json['stops'] as List? ?? const []))
+            Waypoint.fromJson({...s as Map<String, dynamic>, 'landmark': false}),
+        ],
         path: [
           for (final p in (json['path'] as List? ?? const []))
             LatLng(((p as List)[0] as num).toDouble(), (p[1] as num).toDouble()),
@@ -54,6 +59,15 @@ class RouteDirection {
   final int? osmRelation;
   final String? pathSource;
   final List<Waypoint> waypoints;
+
+  /// Stops mapped on OpenStreetMap, in travel order (empty when none are mapped).
+  /// Jeeps still stop wherever a rider says "para" and it is safe.
+  final List<Waypoint> stops;
+
+  bool get hasStops => stops.length >= 2;
+
+  /// What the route screen lists: the mapped stops, or the landmarks when there are none.
+  List<Waypoint> get timeline => hasStops ? stops : waypoints;
 
   /// Road geometry; falls back to straight lines between waypoints when the data has no path.
   final List<LatLng> path;

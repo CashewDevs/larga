@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -13,7 +14,7 @@ import '../widgets/map_animator.dart';
 import '../widgets/press_scale.dart';
 import '../widgets/route_badges.dart';
 
-/// Map with the route line, a direction toggle and the landmark timeline.
+/// Map with the route line and its stops, a direction toggle and the stop timeline.
 class RouteDetailScreen extends StatefulWidget {
   const RouteDetailScreen({super.key, required this.route});
 
@@ -54,11 +55,11 @@ class _RouteDetailScreenState extends State<RouteDetailScreen> with TickerProvid
       _shownDirection = _vm.directionIndex;
       _animator.fitPoints(_vm.direction.path, padding: _fitPadding(context));
     }
-    final focus = _vm.focusedWaypoint;
+    final focus = _vm.focusedStop;
     if (focus != null && focus != _shownFocus) {
-      // Put the landmark in the middle of the map area that the sheet leaves visible.
+      // Put the stop in the middle of the map area that the sheet leaves visible.
       final sheet = MediaQuery.of(context).size.height * _sheetInitial;
-      _animator.moveTo(_vm.direction.waypoints[focus].point, 16.5, offset: Offset(0, -sheet / 2));
+      _animator.moveTo(_vm.direction.timeline[focus].point, 16.5, offset: Offset(0, -sheet / 2));
     }
     _shownFocus = focus;
   }
@@ -112,7 +113,7 @@ class _RouteDetailScreenState extends State<RouteDetailScreen> with TickerProvid
   List<Widget> _routeLayers(ColorScheme scheme) {
     final dir = _vm.direction;
     final other = _vm.otherDirection;
-    final focus = _vm.focusedWaypoint;
+    final focus = _vm.focusedStop;
     return [
       if (other != null)
         PolylineLayer(polylines: [
@@ -138,56 +139,161 @@ class _RouteDetailScreenState extends State<RouteDetailScreen> with TickerProvid
           ),
         ]),
       ),
+      // Stops appear once zoomed in far enough to tell them apart.
+      if (dir.hasStops)
+        _ZoomGate(
+          minZoom: 14,
+          child: MarkerLayer(markers: [
+            for (var i = 0; i < dir.stops.length; i++)
+              Marker(
+                key: ValueKey('${dir.id}-stop-$i'),
+                point: dir.stops[i].point,
+                width: 30,
+                height: 30,
+                child: _StopMarker(focused: i == focus, onTap: () => _vm.focusStop(i)),
+              ),
+          ]),
+        ),
       MarkerLayer(markers: [
-        for (var i = 0; i < dir.waypoints.length; i++)
-          Marker(
-            key: ValueKey('${dir.id}-$i'),
-            point: dir.waypoints[i].point,
-            width: 40,
-            height: 40,
-            child: _LandmarkDot(
-              terminal: i == 0 || i == dir.waypoints.length - 1,
-              focused: i == focus,
-              start: i == 0,
-              index: i,
+        Marker(
+          key: ValueKey('${dir.id}-start'),
+          point: dir.path.first,
+          width: 22,
+          height: 22,
+          child: const _EndDot(start: true),
+        ),
+        Marker(
+          key: ValueKey('${dir.id}-end'),
+          point: dir.path.last,
+          width: 22,
+          height: 22,
+          child: const _EndDot(start: false),
+        ),
+        if (focus != null && focus < dir.timeline.length) ...[
+          if (!dir.hasStops)
+            Marker(
+              key: ValueKey('${dir.id}-focus'),
+              point: dir.timeline[focus].point,
+              width: 30,
+              height: 30,
+              child: _StopMarker(focused: true, onTap: () {}),
             ),
+          Marker(
+            key: ValueKey('${dir.id}-label-$focus'),
+            point: dir.timeline[focus].point,
+            width: 220,
+            height: 52,
+            alignment: Alignment.topCenter,
+            child: _NameTag(dir.timeline[focus].name),
           ),
+        ],
       ]),
     ];
   }
 }
 
-class _LandmarkDot extends StatelessWidget {
-  const _LandmarkDot({required this.terminal, required this.focused, required this.start, required this.index});
+/// Shows [child] (a map layer) only at [minZoom] and closer.
+class _ZoomGate extends StatelessWidget {
+  const _ZoomGate({required this.minZoom, required this.child});
 
-  final bool terminal;
+  final double minZoom;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final visible = MapCamera.of(context).zoom >= minZoom;
+    return IgnorePointer(
+      ignoring: !visible,
+      child: AnimatedOpacity(opacity: visible ? 1 : 0, duration: Motion.medium, child: child),
+    );
+  }
+}
+
+/// A jeep stop mapped on OpenStreetMap: a small rounded square with a hailing rider.
+class _StopMarker extends StatelessWidget {
+  const _StopMarker({required this.focused, required this.onTap});
+
   final bool focused;
-  final bool start;
-  final int index;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final size = terminal ? 18.0 : 14.0;
-    final dot = Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: terminal ? scheme.primary : scheme.surface,
-        border: Border.all(color: terminal ? Colors.white : scheme.primary, width: terminal ? 2 : 3),
-        boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 3, offset: Offset(0, 1))],
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Center(
+        child: AnimatedScale(
+          scale: focused ? 1.35 : 1,
+          duration: Motion.slow,
+          curve: Motion.pop,
+          child: Container(
+            width: 18,
+            height: 18,
+            decoration: BoxDecoration(
+              color: focused ? scheme.primary : scheme.surface,
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: scheme.primary, width: 2),
+            ),
+            child: Icon(Icons.hail_rounded, size: 12, color: focused ? scheme.onPrimary : scheme.primary),
+          ),
+        ),
       ),
-      child: terminal
-          ? Icon(start ? Icons.circle : Icons.flag_rounded, size: start ? 5 : 10, color: scheme.onPrimary)
-          : null,
     );
-    return AnimatedScale(
-      scale: focused ? 1.5 : 1,
-      duration: Motion.slow,
-      curve: Motion.pop,
-      child: dot,
-    ).poppyIn(index, baseDelay: const Duration(milliseconds: 200));
+  }
+}
+
+/// Where the line starts (dot) and ends (flag).
+class _EndDot extends StatelessWidget {
+  const _EndDot({required this.start});
+
+  final bool start;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Center(
+      child: Container(
+        width: 18,
+        height: 18,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: scheme.primary,
+          border: Border.all(color: Colors.white, width: 2),
+          boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 3, offset: Offset(0, 1))],
+        ),
+        child: Icon(start ? Icons.circle : Icons.flag_rounded, size: start ? 5 : 10, color: scheme.onPrimary),
+      ),
+    );
+  }
+}
+
+/// The focused stop's name, floating above it.
+class _NameTag extends StatelessWidget {
+  const _NameTag(this.name);
+
+  final String name;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 20),
+      child: Center(
+        child: DecoratedBox(
+          decoration: ShapeDecoration(color: scheme.inverseSurface, shape: const StadiumBorder()),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            child: Text(
+              name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(color: scheme.onInverseSurface),
+            ),
+          ),
+        ),
+      ),
+    ).animate().fadeIn(duration: Motion.fast).scale(begin: const Offset(0.8, 0.8), curve: Motion.pop);
   }
 }
 
@@ -272,7 +378,8 @@ class _Sheet extends StatelessWidget {
                     ).poppyIn(1),
                   const SizedBox(height: 10),
                   Text(
-                    '${(dir.lengthMeters / 1000).toStringAsFixed(1)} km · ${dir.waypoints.length} landmarks · $source',
+                    '${(dir.lengthMeters / 1000).toStringAsFixed(1)} km · '
+                    '${dir.hasStops ? '${dir.stops.length} stops' : '${dir.waypoints.length} landmarks'} · $source',
                     style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
                   ).poppyIn(2),
                   const SizedBox(height: 4),
@@ -297,7 +404,11 @@ class _Sheet extends StatelessWidget {
                     _UnverifiedNote().poppyIn(3),
                   ],
                   const SizedBox(height: 16),
-                  Text('Landmarks', style: text.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+                  Text(dir.hasStops ? 'Stops' : 'Landmarks',
+                      style: text.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+                  if (dir.hasStops)
+                    Text('Mapped on OpenStreetMap. You can also para anywhere it is safe.',
+                        style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
                   const SizedBox(height: 4),
                 ]),
               ),
@@ -309,13 +420,13 @@ class _Sheet extends StatelessWidget {
                     child: Column(
                       key: ValueKey(dir.id),
                       children: [
-                        for (var i = 0; i < dir.waypoints.length; i++)
+                        for (var i = 0; i < dir.timeline.length; i++)
                           _TimelineTile(
-                            waypoint: dir.waypoints[i],
+                            waypoint: dir.timeline[i],
                             first: i == 0,
-                            last: i == dir.waypoints.length - 1,
-                            focused: vm.focusedWaypoint == i,
-                            onTap: () => vm.focusWaypoint(i),
+                            last: i == dir.timeline.length - 1,
+                            focused: vm.focusedStop == i,
+                            onTap: () => vm.focusStop(i),
                           ).poppyIn(i, baseDelay: const Duration(milliseconds: 120)),
                       ],
                     ),

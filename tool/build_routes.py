@@ -233,6 +233,57 @@ def relation_ways(rel_id):
     return rels[0].get("tags", {}), ways
 
 
+STOP_ROLES = ("platform", "platform_entry_only", "platform_exit_only", "stop", "stop_entry_only", "stop_exit_only")
+STOP_MAX_M = 40.0  # a stop farther than this from the direction's line belongs to another branch
+STOP_MERGE_M = 35.0  # stop + platform pairs and both-side platforms collapse into one stop
+
+
+def relation_stop_nodes(rel_id):
+    """Stop/platform nodes of a relation in member order: [(node id, (lat, lng))]."""
+    data = overpass(_relation_query(rel_id))
+    rels = [el for el in data.get("elements", []) if el["type"] == "relation"]
+    out = []
+    for m in rels[0].get("members", []) if rels else []:
+        if m["type"] == "node" and m.get("role", "") in STOP_ROLES and "lat" in m:
+            out.append((m["ref"], (m["lat"], m["lon"])))
+    return out
+
+
+_stop_names = {}
+
+
+def prefetch_stop_names(rel_ids):
+    """Names of every stop node of these relations, in one Overpass request (cached)."""
+    ids = sorted({nid for r in dict.fromkeys(rel_ids) for nid, _ in relation_stop_nodes(r)})
+    if not ids:
+        return
+    data = overpass(f"[out:json][timeout:180];node(id:{','.join(map(str, ids))});out tags;")
+    for el in data.get("elements", []):
+        tags = el.get("tags", {})
+        _stop_names[el["id"]] = tags.get("name") or tags.get("name:en") or tags.get("official_name")
+
+
+def direction_stops(path, rel_id):
+    """The relation's stops that lie on this direction's line, in travel order, merged when close."""
+    placed = []
+    for nid, p in relation_stop_nodes(rel_id):
+        along, off = project_on_path(path, p)
+        if off <= STOP_MAX_M:
+            placed.append((along, nid, p))
+    placed.sort()
+    stops = []
+    for along, nid, p in placed:
+        name = _stop_names.get(nid)
+        if stops and along - stops[-1]["_along"] < STOP_MERGE_M:
+            if name and not stops[-1]["name"]:
+                stops[-1]["name"] = name
+            continue
+        stops.append({"_along": along, "name": name, "lat": round(p[0], 5), "lng": round(p[1], 5)})
+    for s in stops:
+        del s["_along"]
+    return stops
+
+
 def stitch(ways):
     """Join ways in member order into one line, flipping each way so it continues from the last end."""
     if not ways:
@@ -375,15 +426,19 @@ def build_direction(seed, route, d, report):
     placed.sort()
     waypoints = [{"name": n, "lat": round(p[0], 5), "lng": round(p[1], 5), "landmark": True} for _, n, p in placed]
 
+    stops = direction_stops(path, d["osm_relation"]) if source == "osm" else []
+
     simple = simplify(path)
     report["stats"].append({"direction": d["id"], "source": source, "points_raw": len(path),
-                            "points": len(simple), "km": round(line_length(path) / 1000, 2)})
+                            "points": len(simple), "stops": len(stops), "km": round(line_length(path) / 1000, 2)})
     return {
         "id": d["id"],
         "headsign": d["headsign"],
         "osm_relation": d.get("osm_relation"),
         "path_source": source,
         "waypoints": waypoints,
+        # Stops mapped on OpenStreetMap (riders can still para anywhere it is safe).
+        "stops": stops,
         "path": [[round(lat, 5), round(lng, 5)] for lat, lng in simple],
     }, source
 
@@ -392,8 +447,10 @@ def cmd_build(args):
     seed = load_seed()
     only = set(args.only.split(",")) if args.only else None
     report = {"warnings": [], "off_path": [], "stats": []}
-    prefetch_relations([d["osm_relation"] for r in seed["routes"] if not only or r["code"] in only
-                        for d in r["directions"] if d.get("osm_relation")])
+    rel_ids = [d["osm_relation"] for r in seed["routes"] if not only or r["code"] in only
+               for d in r["directions"] if d.get("osm_relation")]
+    prefetch_relations(rel_ids)
+    prefetch_stop_names(rel_ids)
     routes = []
     for route in seed["routes"]:
         if only and route["code"] not in only:
@@ -428,7 +485,8 @@ def cmd_build(args):
         write_route_index(doc, report)
 
     for s in report["stats"]:
-        print(f"  {s['direction']:16} {s['source']:5} {s['km']:6.2f} km  {s['points_raw']:5} -> {s['points']:4} pts")
+        print(f"  {s['direction']:16} {s['source']:5} {s['km']:6.2f} km  {s['points_raw']:5} -> {s['points']:4} pts"
+              f"  {s['stops']:3} stops")
     for w in report["warnings"]:
         print("WARN", w)
     for o in report["off_path"]:

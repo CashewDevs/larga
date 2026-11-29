@@ -10,6 +10,7 @@
    "source": "osm",
    "points_raw": 165,
    "points": 29,
+   "stops": 15,
    "km": 4.14
   },
   {
@@ -17,6 +18,7 @@
    "source": "osm",
    "points_raw": 161,
    "points": 30,
+   "stops": 17,
    "km": 4.23
   },
   {
@@ -24,6 +26,7 @@
    "source": "osm",
    "points_raw": 135,
    "points": 26,
+   "stops": 2,
    "km": 3.52
   },
   {
@@ -31,6 +34,7 @@
    "source": "osm",
    "points_raw": 149,
    "points": 26,
+   "stops": 14,
    "km": 3.91
   },
   {
@@ -38,6 +42,7 @@
    "source": "osm",
    "points_raw": 296,
    "points": 47,
+   "stops": 25,
    "km": 8.91
   },
   {
@@ -45,6 +50,7 @@
    "source": "osm",
    "points_raw": 253,
    "points": 41,
+   "stops": 24,
    "km": 7.9
   },
   {
@@ -52,6 +58,7 @@
    "source": "osm",
    "points_raw": 481,
    "points": 83,
+   "stops": 30,
    "km": 13.0
   },
   {
@@ -59,6 +66,7 @@
    "source": "osm",
    "points_raw": 444,
    "points": 75,
+   "stops": 31,
    "km": 12.16
   },
   {
@@ -66,6 +74,7 @@
    "source": "osm",
    "points_raw": 154,
    "points": 23,
+   "stops": 14,
    "km": 4.05
   },
   {
@@ -73,6 +82,7 @@
    "source": "osm",
    "points_raw": 126,
    "points": 22,
+   "stops": 16,
    "km": 3.69
   },
   {
@@ -80,6 +90,7 @@
    "source": "osm",
    "points_raw": 229,
    "points": 31,
+   "stops": 22,
    "km": 6.08
   },
   {
@@ -87,6 +98,7 @@
    "source": "osm",
    "points_raw": 233,
    "points": 29,
+   "stops": 20,
    "km": 5.75
   },
   {
@@ -94,6 +106,7 @@
    "source": "osm",
    "points_raw": 256,
    "points": 37,
+   "stops": 22,
    "km": 6.0
   },
   {
@@ -101,6 +114,7 @@
    "source": "osm",
    "points_raw": 160,
    "points": 26,
+   "stops": 16,
    "km": 4.38
   },
   {
@@ -108,6 +122,7 @@
    "source": "osm",
    "points_raw": 181,
    "points": 29,
+   "stops": 22,
    "km": 5.63
   },
   {
@@ -115,6 +130,7 @@
    "source": "osm",
    "points_raw": 128,
    "points": 22,
+   "stops": 13,
    "km": 3.31
   },
   {
@@ -122,6 +138,7 @@
    "source": "osm",
    "points_raw": 165,
    "points": 30,
+   "stops": 10,
    "km": 4.02
   },
   {
@@ -129,6 +146,7 @@
    "source": "osm",
    "points_raw": 160,
    "points": 27,
+   "stops": 10,
    "km": 3.52
   },
   {
@@ -136,6 +154,7 @@
    "source": "osm",
    "points_raw": 245,
    "points": 32,
+   "stops": 24,
    "km": 6.07
   },
   {
@@ -143,6 +162,7 @@
    "source": "osm",
    "points_raw": 278,
    "points": 30,
+   "stops": 25,
    "km": 6.6
   },
   {
@@ -150,6 +170,7 @@
    "source": "osm",
    "points_raw": 273,
    "points": 31,
+   "stops": 28,
    "km": 7.37
   },
   {
@@ -157,6 +178,7 @@
    "source": "osm",
    "points_raw": 303,
    "points": 36,
+   "stops": 27,
    "km": 6.96
   },
   {
@@ -164,6 +186,7 @@
    "source": "osm",
    "points_raw": 399,
    "points": 62,
+   "stops": 35,
    "km": 9.48
   },
   {
@@ -171,6 +194,7 @@
    "source": "osm",
    "points_raw": 344,
    "points": 55,
+   "stops": 31,
    "km": 8.19
   },
   {
@@ -178,6 +202,7 @@
    "source": "osm",
    "points_raw": 346,
    "points": 56,
+   "stops": 31,
    "km": 8.62
   },
   {
@@ -185,6 +210,7 @@
    "source": "osm",
    "points_raw": 363,
    "points": 57,
+   "stops": 32,
    "km": 8.58
   },
   {
@@ -192,6 +218,7 @@
    "source": "osm",
    "points_raw": 361,
    "points": 57,
+   "stops": 34,
    "km": 9.13
   },
   {
@@ -199,6 +226,7 @@
    "source": "osm",
    "points_raw": 387,
    "points": 61,
+   "stops": 34,
    "km": 8.77
   },
   {
@@ -206,6 +234,7 @@
    "source": "osm",
    "points_raw": 174,
    "points": 21,
+   "stops": 16,
    "km": 4.77
   },
   {
@@ -213,6 +242,7 @@
    "source": "osm",
    "points_raw": 166,
    "points": 12,
+   "stops": 11,
    "km": 3.79
   },
   {
@@ -220,6 +250,7 @@
    "source": "osm",
    "points_raw": 131,
    "points": 15,
+   "stops": 5,
    "km": 2.21
   },
   {
@@ -227,6 +258,7 @@
    "source": "osm",
    "points_raw": 102,
    "points": 19,
+   "stops": 7,
    "km": 2.36
   },
   {
@@ -234,6 +266,7 @@
    "source": "osm",
    "points_raw": 231,
    "points": 28,
+   "stops": 22,
    "km": 5.56
   },
   {
@@ -241,6 +274,7 @@
    "source": "osm",
    "points_raw": 266,
    "points": 30,
+   "stops": 22,
    "km": 6.23
   },
   {
@@ -248,6 +282,7 @@
    "source": "osm",
    "points_raw": 233,
    "points": 21,
+   "stops": 21,
    "km": 5.63
   },
   {
@@ -255,6 +290,7 @@
    "source": "osm",
    "points_raw": 312,
    "points": 31,
+   "stops": 22,
    "km": 6.6
   },
   {
@@ -262,6 +298,7 @@
    "source": "osm",
    "points_raw": 247,
    "points": 27,
+   "stops": 23,
    "km": 5.98
   },
   {
@@ -269,6 +306,7 @@
    "source": "osm",
    "points_raw": 260,
    "points": 26,
+   "stops": 22,
    "km": 5.87
   },
   {
@@ -276,6 +314,7 @@
    "source": "osm",
    "points_raw": 208,
    "points": 20,
+   "stops": 19,
    "km": 5.29
   },
   {
@@ -283,6 +322,7 @@
    "source": "osm",
    "points_raw": 254,
    "points": 26,
+   "stops": 16,
    "km": 6.08
   },
   {
@@ -290,6 +330,7 @@
    "source": "osm",
    "points_raw": 371,
    "points": 47,
+   "stops": 26,
    "km": 8.53
   },
   {
@@ -297,6 +338,7 @@
    "source": "osm",
    "points_raw": 402,
    "points": 52,
+   "stops": 26,
    "km": 8.19
   },
   {
@@ -304,6 +346,7 @@
    "source": "osm",
    "points_raw": 242,
    "points": 35,
+   "stops": 22,
    "km": 5.66
   },
   {
@@ -311,6 +354,7 @@
    "source": "osm",
    "points_raw": 277,
    "points": 31,
+   "stops": 23,
    "km": 6.15
   },
   {
@@ -318,6 +362,7 @@
    "source": "osm",
    "points_raw": 167,
    "points": 22,
+   "stops": 17,
    "km": 4.96
   },
   {
@@ -325,6 +370,7 @@
    "source": "osm",
    "points_raw": 188,
    "points": 26,
+   "stops": 17,
    "km": 4.91
   },
   {
@@ -332,6 +378,7 @@
    "source": "osm",
    "points_raw": 312,
    "points": 44,
+   "stops": 24,
    "km": 7.72
   },
   {
@@ -339,6 +386,7 @@
    "source": "osm",
    "points_raw": 181,
    "points": 20,
+   "stops": 15,
    "km": 4.82
   },
   {
@@ -346,6 +394,7 @@
    "source": "osm",
    "points_raw": 294,
    "points": 38,
+   "stops": 24,
    "km": 7.62
   },
   {
@@ -353,6 +402,7 @@
    "source": "osm",
    "points_raw": 190,
    "points": 21,
+   "stops": 16,
    "km": 5.26
   },
   {
@@ -360,6 +410,7 @@
    "source": "osm",
    "points_raw": 276,
    "points": 44,
+   "stops": 27,
    "km": 7.2
   },
   {
@@ -367,6 +418,7 @@
    "source": "osm",
    "points_raw": 164,
    "points": 20,
+   "stops": 16,
    "km": 4.79
   },
   {
@@ -374,6 +426,7 @@
    "source": "osm",
    "points_raw": 270,
    "points": 20,
+   "stops": 19,
    "km": 7.16
   },
   {
@@ -381,6 +434,7 @@
    "source": "osm",
    "points_raw": 248,
    "points": 26,
+   "stops": 21,
    "km": 6.84
   },
   {
@@ -388,6 +442,7 @@
    "source": "osm",
    "points_raw": 250,
    "points": 33,
+   "stops": 21,
    "km": 6.85
   },
   {
@@ -395,6 +450,7 @@
    "source": "osm",
    "points_raw": 214,
    "points": 25,
+   "stops": 19,
    "km": 6.22
   },
   {
@@ -402,6 +458,7 @@
    "source": "osm",
    "points_raw": 390,
    "points": 39,
+   "stops": 30,
    "km": 10.71
   },
   {
@@ -409,6 +466,7 @@
    "source": "osm",
    "points_raw": 393,
    "points": 40,
+   "stops": 33,
    "km": 10.89
   },
   {
@@ -416,6 +474,7 @@
    "source": "osm",
    "points_raw": 352,
    "points": 42,
+   "stops": 31,
    "km": 10.19
   },
   {
@@ -423,6 +482,7 @@
    "source": "osm",
    "points_raw": 378,
    "points": 38,
+   "stops": 33,
    "km": 10.63
   },
   {
@@ -430,6 +490,7 @@
    "source": "osm",
    "points_raw": 304,
    "points": 34,
+   "stops": 29,
    "km": 8.4
   },
   {
@@ -437,6 +498,7 @@
    "source": "osm",
    "points_raw": 279,
    "points": 27,
+   "stops": 26,
    "km": 7.82
   },
   {
@@ -444,6 +506,7 @@
    "source": "osrm",
    "points_raw": 279,
    "points": 40,
+   "stops": 0,
    "km": 5.95
   },
   {
@@ -451,6 +514,7 @@
    "source": "osrm",
    "points_raw": 267,
    "points": 35,
+   "stops": 0,
    "km": 5.54
   },
   {
@@ -458,6 +522,7 @@
    "source": "osm",
    "points_raw": 593,
    "points": 80,
+   "stops": 34,
    "km": 13.06
   },
   {
@@ -465,6 +530,7 @@
    "source": "osm",
    "points_raw": 575,
    "points": 73,
+   "stops": 34,
    "km": 11.79
   },
   {
@@ -472,6 +538,7 @@
    "source": "osm",
    "points_raw": 567,
    "points": 75,
+   "stops": 30,
    "km": 11.62
   },
   {
@@ -479,6 +546,7 @@
    "source": "osm",
    "points_raw": 498,
    "points": 65,
+   "stops": 26,
    "km": 10.58
   },
   {
@@ -486,6 +554,7 @@
    "source": "osm",
    "points_raw": 311,
    "points": 38,
+   "stops": 19,
    "km": 7.63
   },
   {
@@ -493,6 +562,7 @@
    "source": "osm",
    "points_raw": 499,
    "points": 59,
+   "stops": 30,
    "km": 11.7
   },
   {
@@ -500,6 +570,7 @@
    "source": "osm",
    "points_raw": 333,
    "points": 36,
+   "stops": 27,
    "km": 8.6
   },
   {
@@ -507,6 +578,7 @@
    "source": "osm",
    "points_raw": 486,
    "points": 60,
+   "stops": 33,
    "km": 12.36
   },
   {
@@ -514,6 +586,7 @@
    "source": "osm",
    "points_raw": 331,
    "points": 48,
+   "stops": 25,
    "km": 8.99
   },
   {
@@ -521,6 +594,7 @@
    "source": "osm",
    "points_raw": 358,
    "points": 43,
+   "stops": 26,
    "km": 8.68
   },
   {
@@ -528,6 +602,7 @@
    "source": "osm",
    "points_raw": 323,
    "points": 39,
+   "stops": 25,
    "km": 8.29
   },
   {
@@ -535,6 +610,7 @@
    "source": "osm",
    "points_raw": 376,
    "points": 52,
+   "stops": 29,
    "km": 9.4
   },
   {
@@ -542,6 +618,7 @@
    "source": "osm",
    "points_raw": 1099,
    "points": 326,
+   "stops": 0,
    "km": 23.94
   },
   {
@@ -549,6 +626,7 @@
    "source": "osm",
    "points_raw": 1101,
    "points": 328,
+   "stops": 0,
    "km": 24.39
   },
   {
@@ -556,6 +634,7 @@
    "source": "osm",
    "points_raw": 299,
    "points": 49,
+   "stops": 16,
    "km": 8.16
   },
   {
@@ -563,6 +642,7 @@
    "source": "osm",
    "points_raw": 175,
    "points": 30,
+   "stops": 7,
    "km": 6.23
   },
   {
@@ -570,6 +650,7 @@
    "source": "osm",
    "points_raw": 201,
    "points": 36,
+   "stops": 12,
    "km": 5.91
   },
   {
@@ -577,6 +658,7 @@
    "source": "osm",
    "points_raw": 174,
    "points": 31,
+   "stops": 10,
    "km": 5.88
   }
  ]
