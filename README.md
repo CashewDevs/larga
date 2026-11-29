@@ -1,53 +1,54 @@
 <img src="assets/brand/logo.svg" alt="Larga logo" width="96">
 
-# Larga — Cebu Jeepney Route & Trip Planner
+# Larga
 
-An open-source, offline-first Flutter app for riding jeepneys in Metro Cebu:
+**Find the right jeepney in Metro Cebu.** Tell Larga where you're going and it tells you which jeep to ride, where to wait, where to *para*, and about how much it costs.
 
-- Browse jeepney routes by code (e.g. `04L`, `13C`): the route line on a map, both directions, and landmarks along the way.
-- See your current location.
-- Plan a trip: walk → jeep → (optional transfer) → walk, including which side of the road to wait on, which code to ride, where to *para* (get off), and the estimated fare.
+Free, no account, and it works even without internet.
 
-No accounts. Route data is bundled with the app.
+> **Developer?** See the [developer guide](CONTRIBUTING.md).
 
-> ⚠️ Route data is community-derived and **unverified** until checked on the street. Fares are estimates; the fare guide inside the jeep takes precedence.
+## What Larga does
 
-## Build
+- **Plans your trip.** Pick where you're going: search a place, or press and hold on the map. Larga shows the ways to get there: the walk to the jeep, which jeep code to ride, any transfer, and the walk at the end.
+- **Shows exactly where to wait.** A pin marks the side of the road to stand on, and the app tells you whether you need to cross first.
+- **Tells you when to get off.** Tap **Start trip**. Your phone vibrates and pops up a reminder when your stop is near, even with the screen off.
+- **Estimates the fare.** Turn on the student / senior / PWD discount in Settings and the estimates include it.
+- **Lets you browse every route.** See where each jeep code goes, in both directions, with its stops.
+- **Points out easy seats.** "Easy seat" means you board where the jeep's route starts, so it leaves nearly empty.
 
-```bash
-flutter pub get
-flutter run
-```
+## Get the app (Android)
 
-Design review without a phone: `flutter test tool/screenshots_test.dart` renders the main screens (light and dark) to `build/screenshots/`.
+Larga is for Android 7.0 or newer. It is not on the Play Store yet.
 
-## Route data pipeline
+1. On your phone, open the [latest release](https://github.com/CashewDevs/larga/releases/latest).
+2. Under **Assets**, tap the file that ends in **.apk**, e.g. `larga-1.0.0.apk`.
+3. Open the downloaded file. If Android asks, allow your browser to install apps.
+4. Tap **Install**, then open **Larga**.
 
-`tool/build_routes.py` (Python 3, standard library only) builds `assets/data/routes.json` from OpenStreetMap (Overpass), OSRM and Nominatim. See the script's `--help`.
+When a new version or new routes come out, go to **Settings → Check for updates** in the app.
 
-`tool/build_places.py` builds `assets/data/places.json`, the offline place search (about 24k Metro Cebu places from [Overture Maps Places](https://docs.overturemaps.org/guides/places/), free and open, no API key). Run `python tool/build_places.py --help` for the download step.
+## Good to know
 
-[docs/ROUTES.md](docs/ROUTES.md) lists every route direction with its length, landmarks and a link to the OpenStreetMap relation it comes from, for checking routes one by one.
+- **Routes are not yet checked on the street.** Route lines and stops come from [OpenStreetMap](https://www.openstreetmap.org), made by volunteers. Each route shows an **Unverified** label until someone confirms it. When in doubt, ask the driver.
+- **Fares are estimates.** The fare guide posted inside the jeep is what counts.
+- **Works offline.** Routes, fares and place search are inside the app. Internet is only used for:
+  - the map pictures
+  - walking directions along the streets
+  - the "more places online" search
+  - checking for updates
+- **Your privacy:** there is no account and no tracking. Your location stays on your phone. The only exception is that a walking direction sends its start and end points to the routing service that draws the path.
 
-Every build stamps a higher `revision`; for `assets/data/fares.json`, raise `revision` by hand whenever the rates change.
+## Found a wrong route?
 
-## Releasing (and in-app updates)
+[Report it here](https://github.com/CashewDevs/larga/issues/new?title=Wrong%20route%3A%20) (you need a free GitHub account), or use **Settings → Report a wrong route** in the app. Tell us:
 
-Settings → **Check for updates** reads the latest GitHub release of this repository:
+- the jeep code (e.g. 04L)
+- where it actually goes (street names or landmarks)
+- when you rode it
 
-- `routes.json` / `fares.json` attached to the release are downloaded and used immediately if their `revision` is higher than the app's (no reinstall needed).
-- If the release tag (`vX.Y.Z`) is newer than the app's version, the app offers to download the attached `.apk`.
+## Credits
 
-To publish a release:
+Map and route data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Place search from [Overture Maps](https://overturemaps.org). Route reference from [Cebu Jeepneys](https://cebujeepneys.weebly.com) by John Mercado Lee. Full details in [NOTICE.md](NOTICE.md).
 
-1. Set `version:` in `pubspec.yaml` and `appVersion` in `lib/core/app_info.dart` to the same `X.Y.Z` (a test checks they match).
-2. `flutter build apk --release`
-3. `cp build/app/outputs/flutter-apk/app-release.apk larga-X.Y.Z.apk`
-4. `gh release create vX.Y.Z larga-X.Y.Z.apk assets/data/routes.json assets/data/fares.json --title "Larga X.Y.Z" --notes "What changed"`
-
-Data-only update (new routes or fares, same app): rebuild the data, commit it, then replace the files on the latest release:
-`gh release upload vX.Y.Z assets/data/routes.json assets/data/fares.json --clobber`
-
-## License
-
-Code: [MIT](LICENSE). Data and map tiles: see [NOTICE.md](NOTICE.md) (OpenStreetMap ODbL, CC BY-NC 3.0 sources).
+Larga is open source under the [MIT license](LICENSE).
