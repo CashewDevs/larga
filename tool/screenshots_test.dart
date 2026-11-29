@@ -166,6 +166,12 @@ void main() {
 
       await tester.tap(find.text('Settings'));
       await shot(tester, '8-settings-$m');
+      await tester.tap(find.text('Current rates'));
+      await shot(tester, '9-rates-sheet-$m');
+      await tester.tapAt(const Offset(20, 20));
+      await settle(tester);
+      await tester.scrollUntilVisible(find.text('OpenStreetMap'), 200, scrollable: find.byType(Scrollable).last);
+      await shot(tester, '10-attributions-$m');
       await tester.binding.setSurfaceSize(null);
       debugDisableShadows = true;
     });

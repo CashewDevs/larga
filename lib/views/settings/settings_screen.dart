@@ -8,6 +8,7 @@ import '../../models/fare.dart';
 import '../../models/jeep_route.dart';
 import '../../viewmodels/update_view_model.dart';
 import '../widgets/icon_tile.dart';
+import '../widgets/info_sheet.dart';
 import '../widgets/larga_logo.dart';
 import '../widgets/press_scale.dart';
 
@@ -67,8 +68,11 @@ class SettingsScreen extends StatelessWidget {
             final fares = scope.fares.table;
             final trad = fares.rateFor(JeepType.traditional);
             final modern = fares.rateFor(JeepType.modern);
-            String rule(FareRate r) =>
-                '${formatPeso(r.baseFare)} first ${r.baseKm.round()} km + ₱${r.perKm.toStringAsFixed(2)}/km';
+            List<String> lines(FareRate r) => [
+                  '${formatPeso(r.baseFare)} for the first ${r.baseKm.round()} km',
+                  '+ ₱${r.perKm.toStringAsFixed(2)} for every km after that',
+                  '${fares.discountPercent.round()}% off with discount (at least ${formatPeso(r.discountMin)})',
+                ];
             return Column(children: [
               SwitchListTile(
                 secondary: const IconTile(Icons.school_rounded),
@@ -77,12 +81,21 @@ class SettingsScreen extends StatelessWidget {
                 value: scope.settings.fareDiscount,
                 onChanged: scope.settings.setFareDiscount,
               ),
-              ListTile(
-                leading: const IconTile(Icons.payments_rounded),
-                title: const Text('Current rates'),
-                subtitle: Text('Traditional: ${rule(trad)}\nModern: ${rule(modern)}\n'
-                    'Since ${_prettyDate(fares.effective)}. ${fares.note}'),
-                isThreeLine: true,
+              _DetailTile(
+                icon: Icons.payments_rounded,
+                title: 'Current rates',
+                summary: 'Traditional ${formatPeso(trad.baseFare)} · Modern ${formatPeso(modern.baseFare)}',
+                onTap: () => showInfoSheet(
+                  context,
+                  icon: const IconTile(Icons.payments_rounded),
+                  title: 'Current rates',
+                  children: [
+                    InfoCard(title: 'Traditional jeep', lines: lines(trad)),
+                    InfoCard(title: 'Modern jeep', lines: lines(modern)),
+                    InfoText('In effect since ${_prettyDate(fares.effective)}.'),
+                    InfoNote(fares.note),
+                  ],
+                ),
               ),
             ]);
           },
@@ -94,15 +107,32 @@ class SettingsScreen extends StatelessWidget {
           listenable: scope.routes,
           builder: (context, _) {
             final data = scope.routes.data;
-            final source = scope.routes.usingDownloaded ? 'downloaded update' : 'bundled with the app';
+            final source = scope.routes.usingDownloaded ? 'Downloaded update' : 'Bundled with the app';
             return Column(children: [
-              ListTile(
-                leading: const IconTile(Icons.directions_bus_rounded),
-                title: Text(data == null ? 'Routes' : '${data.routes.length} jeepney routes'),
-                subtitle: Text(data == null
-                    ? 'Loading…'
-                    : 'Data of ${_prettyDate(data.updated)} ($source). Works offline. '
-                        'Unverified until checked on the street.'),
+              _DetailTile(
+                icon: Icons.directions_bus_rounded,
+                title: data == null ? 'Routes' : '${data.routes.length} jeepney routes',
+                summary: data == null ? 'Loading…' : 'Works offline · ${_prettyDate(data.updated)}',
+                onTap: data == null
+                    ? null
+                    : () => showInfoSheet(
+                          context,
+                          icon: const IconTile(Icons.directions_bus_rounded),
+                          title: '${data.routes.length} jeepney routes',
+                          children: [
+                            InfoCard(title: 'Route data', lines: [
+                              'Updated ${_prettyDate(data.updated)}',
+                              source,
+                              'Works without internet',
+                            ]),
+                            const InfoText('Route lines and stops come from OpenStreetMap, mapped by volunteers. '
+                                'The list of routes and their sources is on GitHub.'),
+                            const InfoNote('Every route is unverified until checked on the street. '
+                                'If a jeep goes another way, use "Report a wrong route".'),
+                          ],
+                          linkLabel: 'See every route and its source',
+                          linkUrl: '$_repoUrl/blob/main/docs/ROUTES.md',
+                        ),
               ),
               const _UpdateTile(),
             ]);
@@ -122,30 +152,75 @@ class SettingsScreen extends StatelessWidget {
       _Section(
         title: 'Attributions',
         child: Column(children: [
-          ListTile(
-            leading: const IconTile(Icons.map_rounded),
-            title: const Text('© OpenStreetMap contributors'),
-            subtitle: const Text('Map tiles, map data, route geometry and walking paths, ODbL. '
-                'Walking routes by OSRM on routing.openstreetmap.de (FOSSGIS).'),
-            onTap: () => _open('https://www.openstreetmap.org/copyright'),
+          _DetailTile(
+            icon: Icons.map_rounded,
+            title: 'OpenStreetMap',
+            summary: 'Map, routes and walking paths',
+            onTap: () => showInfoSheet(
+              context,
+              icon: const IconTile(Icons.map_rounded),
+              title: '© OpenStreetMap contributors',
+              children: const [
+                InfoText('The map, the jeepney route lines and stops, and the walking paths come from '
+                    'OpenStreetMap, made by volunteers. Its data is available under the Open Database '
+                    'License (ODbL).'),
+                InfoText('Walking directions are calculated by OSRM on routing.openstreetmap.de, '
+                    'run by FOSSGIS e.V.'),
+              ],
+              linkLabel: 'openstreetmap.org/copyright',
+              linkUrl: 'https://www.openstreetmap.org/copyright',
+            ),
           ),
-          ListTile(
-            leading: const IconTile(Icons.storefront_rounded),
-            title: const Text('Overture Maps Foundation'),
-            subtitle: const Text('Offline place search (Overture Maps Places: Meta, Microsoft, Foursquare, '
-                'AllThePlaces), CDLA Permissive 2.0'),
-            onTap: () => _open('https://docs.overturemaps.org/attribution/'),
+          _DetailTile(
+            icon: Icons.storefront_rounded,
+            title: 'Overture Maps Foundation',
+            summary: 'Offline place search',
+            onTap: () => showInfoSheet(
+              context,
+              icon: const IconTile(Icons.storefront_rounded),
+              title: 'Overture Maps Foundation',
+              children: const [
+                InfoText('The shops, schools and offices you can search without internet come from '
+                    'Overture Maps Places, with data from Meta, Microsoft, Foursquare and AllThePlaces.'),
+                InfoText('License: CDLA Permissive 2.0 (Foursquare records: Apache 2.0; '
+                    'AllThePlaces: CC0).'),
+              ],
+              linkLabel: 'Overture attribution',
+              linkUrl: 'https://docs.overturemaps.org/attribution/',
+            ),
           ),
-          ListTile(
-            leading: const IconTile(Icons.menu_book_rounded),
-            title: const Text('Cebu Jeepneys by John Mercado Lee'),
-            subtitle: const Text('Route reference, CC BY-NC 3.0'),
-            onTap: () => _open('https://cebujeepneys.weebly.com'),
+          _DetailTile(
+            icon: Icons.menu_book_rounded,
+            title: 'Cebu Jeepneys',
+            summary: 'Route reference',
+            onTap: () => showInfoSheet(
+              context,
+              icon: const IconTile(Icons.menu_book_rounded),
+              title: 'Cebu Jeepneys by John Mercado Lee',
+              children: const [
+                InfoText('Some route descriptions were checked against Cebu Jeepneys by John Mercado Lee, '
+                    'licensed CC BY-NC 3.0 (non-commercial use with credit).'),
+              ],
+              linkLabel: 'cebujeepneys.weebly.com',
+              linkUrl: 'https://cebujeepneys.weebly.com',
+            ),
+          ),
+          _DetailTile(
+            icon: Icons.font_download_rounded,
+            title: 'Open-source licenses',
+            summary: 'Font, packages and data',
+            onTap: () => showLicensePage(
+              context: context,
+              applicationName: 'Larga',
+              applicationVersion: appVersion,
+              applicationIcon: const Padding(padding: EdgeInsets.all(12), child: LargaLogo(size: 56)),
+            ),
           ),
           ListTile(
             leading: const LargaLogo(size: 40),
-            title: const Text('Larga $appVersion is open source'),
-            subtitle: const Text('MIT license · github.com/CashewDevs/larga'),
+            title: const Text('Larga is open source'),
+            subtitle: const Text('Version $appVersion · MIT license', maxLines: 1, overflow: TextOverflow.ellipsis),
+            trailing: const Icon(Icons.open_in_new_rounded),
             onTap: () => _open(_repoUrl),
           ),
         ]),
@@ -173,6 +248,25 @@ class _OneLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       FittedBox(fit: BoxFit.scaleDown, child: Text(text, maxLines: 1, softWrap: false));
+}
+
+/// A one-line summary with an arrow; tapping shows the details in a popup.
+class _DetailTile extends StatelessWidget {
+  const _DetailTile({required this.icon, required this.title, required this.summary, this.onTap});
+
+  final IconData icon;
+  final String title;
+  final String summary;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) => ListTile(
+        leading: IconTile(icon),
+        title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
+        subtitle: Text(summary, maxLines: 1, overflow: TextOverflow.ellipsis),
+        trailing: onTap == null ? null : Icon(Icons.chevron_right_rounded, color: Theme.of(context).colorScheme.outline),
+        onTap: onTap,
+      );
 }
 
 class _Section extends StatelessWidget {
@@ -210,7 +304,7 @@ class _UpdateTile extends StatelessWidget {
       builder: (context, _) {
         final release = updates.release;
         final (String subtitle, IconData icon) = switch (updates.status) {
-          UpdateStatus.idle => ('Larga v$appVersion. Tap to look for new routes, fares and app versions.', Icons.system_update_rounded),
+          UpdateStatus.idle => ('Larga v$appVersion · tap to check', Icons.system_update_rounded),
           UpdateStatus.checking => ('Checking GitHub…', Icons.system_update_rounded),
           UpdateStatus.upToDate => ('You have the latest routes and fares.', Icons.check_circle_rounded),
           UpdateStatus.updated => ('Updated: ${updates.changes.join(', ')}. Already in use.', Icons.check_circle_rounded),
