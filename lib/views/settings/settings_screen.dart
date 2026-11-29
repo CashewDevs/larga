@@ -7,6 +7,7 @@ import '../../core/motion.dart';
 import '../../models/fare.dart';
 import '../../models/jeep_route.dart';
 import '../../viewmodels/update_view_model.dart';
+import '../widgets/icon_tile.dart';
 import '../widgets/larga_logo.dart';
 import '../widgets/press_scale.dart';
 
@@ -33,7 +34,7 @@ class SettingsScreen extends StatelessWidget {
     final sections = <Widget>[
       Padding(
         padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
-        child: Text('Settings', style: text.headlineMedium?.copyWith(fontWeight: FontWeight.w700)),
+        child: Text('Settings', style: text.headlineMedium),
       ),
       _Section(
         title: 'Appearance',
@@ -68,14 +69,14 @@ class SettingsScreen extends StatelessWidget {
                 '${formatPeso(r.baseFare)} first ${r.baseKm.round()} km + ₱${r.perKm.toStringAsFixed(2)}/km';
             return Column(children: [
               SwitchListTile(
-                secondary: const Icon(Icons.school_outlined),
+                secondary: const IconTile(Icons.school_rounded),
                 title: Text('${fares.discountLabel} discount'),
                 subtitle: Text('${fares.discountPercent.round()}% off estimated fares'),
                 value: scope.settings.fareDiscount,
                 onChanged: scope.settings.setFareDiscount,
               ),
               ListTile(
-                leading: const Icon(Icons.payments_outlined),
+                leading: const IconTile(Icons.payments_rounded),
                 title: const Text('Current rates'),
                 subtitle: Text('Traditional: ${rule(trad)}\nModern: ${rule(modern)}\n'
                     'Since ${_prettyDate(fares.effective)}. ${fares.note}'),
@@ -94,7 +95,7 @@ class SettingsScreen extends StatelessWidget {
             final source = scope.routes.usingDownloaded ? 'downloaded update' : 'bundled with the app';
             return Column(children: [
               ListTile(
-                leading: const Icon(Icons.directions_bus_outlined),
+                leading: const IconTile(Icons.directions_bus_rounded),
                 title: Text(data == null ? 'Routes' : '${data.routes.length} jeepney routes'),
                 subtitle: Text(data == null
                     ? 'Loading…'
@@ -109,7 +110,7 @@ class SettingsScreen extends StatelessWidget {
       _Section(
         title: 'Help',
         child: ListTile(
-          leading: const Icon(Icons.flag_outlined),
+          leading: const IconTile(Icons.flag_rounded),
           title: const Text('Report a wrong route'),
           subtitle: const Text('Opens a GitHub issue'),
           trailing: const Icon(Icons.open_in_new_rounded),
@@ -120,21 +121,21 @@ class SettingsScreen extends StatelessWidget {
         title: 'Attributions',
         child: Column(children: [
           ListTile(
-            leading: const Icon(Icons.map_outlined),
+            leading: const IconTile(Icons.map_rounded),
             title: const Text('© OpenStreetMap contributors'),
             subtitle: const Text('Map tiles, map data, route geometry and walking paths, ODbL. '
                 'Walking routes by OSRM on routing.openstreetmap.de (FOSSGIS).'),
             onTap: () => _open('https://www.openstreetmap.org/copyright'),
           ),
           ListTile(
-            leading: const Icon(Icons.storefront_outlined),
+            leading: const IconTile(Icons.storefront_rounded),
             title: const Text('Overture Maps Foundation'),
             subtitle: const Text('Offline place search (Overture Maps Places: Meta, Microsoft, Foursquare, '
                 'AllThePlaces), CDLA Permissive 2.0'),
             onTap: () => _open('https://docs.overturemaps.org/attribution/'),
           ),
           ListTile(
-            leading: const Icon(Icons.menu_book_outlined),
+            leading: const IconTile(Icons.menu_book_rounded),
             title: const Text('Cebu Jeepneys by John Mercado Lee'),
             subtitle: const Text('Route reference, CC BY-NC 3.0'),
             onTap: () => _open('https://cebujeepneys.weebly.com'),
@@ -152,7 +153,7 @@ class SettingsScreen extends StatelessWidget {
     return SafeArea(
       bottom: false,
       child: ListView.separated(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+        padding: EdgeInsets.fromLTRB(16, 20, 16, 24 + MediaQuery.paddingOf(context).bottom),
         itemCount: sections.length,
         separatorBuilder: (_, _) => const SizedBox(height: 16),
         itemBuilder: (context, i) => sections[i].poppyIn(i),
@@ -206,7 +207,7 @@ class _UpdateTile extends StatelessWidget {
         return Column(
           children: [
             ListTile(
-              leading: Icon(icon, color: updates.status == UpdateStatus.error ? scheme.error : null),
+              leading: IconTile(icon, error: updates.status == UpdateStatus.error),
               title: const Text('Check for updates'),
               subtitle: AnimatedSwitcher(
                 duration: Motion.medium,

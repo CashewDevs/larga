@@ -69,7 +69,8 @@ class TripSheet extends StatelessWidget {
                   ),
                   child: Padding(
                     key: ValueKey('${vm.status}-${selected?.key}-${vm.sort}'),
-                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+                    // Clear of the floating navigation bar.
+                    padding: EdgeInsets.fromLTRB(16, 0, 16, 32 + MediaQuery.paddingOf(context).bottom),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: body),
                   ),
                 ),
@@ -372,7 +373,6 @@ class _TripOptionCard extends StatelessWidget {
     };
     return PressScale(
       child: Card(
-        color: scheme.surfaceContainerLow,
         child: InkWell(
           onTap: onTap,
           child: Padding(

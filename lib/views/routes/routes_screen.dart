@@ -36,11 +36,21 @@ class _RoutesScreenState extends State<RoutesScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
-              child: Text('Routes', style: text.headlineMedium?.copyWith(fontWeight: FontWeight.w700)),
+              padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Routes', style: text.headlineMedium),
+                  const SizedBox(height: 2),
+                  Text(
+                    vm.data == null ? 'Jeepney routes in Metro Cebu' : '${vm.data!.routes.length} jeepney routes in Metro Cebu',
+                    style: text.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                  ),
+                ],
+              ),
             ).poppyIn(0),
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
               child: SearchBar(
                 controller: _search,
                 hintText: 'Code or landmark, e.g. 04L or Ayala',
@@ -104,7 +114,8 @@ class _RouteList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.separated(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      // Clear of the floating navigation bar.
+      padding: EdgeInsets.fromLTRB(16, 8, 16, 24 + MediaQuery.paddingOf(context).bottom),
       itemCount: routes.length,
       separatorBuilder: (_, _) => const SizedBox(height: 10),
       itemBuilder: (context, i) => RouteCard(route: routes[i]).poppyIn(i),
@@ -133,13 +144,13 @@ class RouteCard extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             child: Row(
               children: [
-                RouteCodeBadge(code: route.code),
+                RouteCodeBadge(code: route.code, minWidth: 76),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(route.name, style: text.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+                      Text(route.name, style: text.titleMedium),
                       const SizedBox(height: 2),
                       Text(
                         '$ends · $km km',

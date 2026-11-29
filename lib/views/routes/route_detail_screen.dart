@@ -89,10 +89,14 @@ class _RouteDetailScreenState extends State<RouteDetailScreen> with TickerProvid
             child: Padding(
               padding: const EdgeInsets.all(12),
               child: PressScale(
-                child: IconButton.filledTonal(
-                  tooltip: 'Back',
-                  onPressed: () => Navigator.of(context).maybePop(),
-                  icon: const Icon(Icons.arrow_back_rounded),
+                child: DecoratedBox(
+                  decoration: ShapeDecoration(shape: const CircleBorder(), shadows: softShadow(context)),
+                  child: IconButton.filled(
+                    style: IconButton.styleFrom(backgroundColor: cardColor(scheme), foregroundColor: scheme.onSurface),
+                    tooltip: 'Back',
+                    onPressed: () => Navigator.of(context).maybePop(),
+                    icon: const Icon(Icons.arrow_back_rounded),
+                  ),
                 ),
               ),
             ),
@@ -142,7 +146,7 @@ class _RouteDetailScreenState extends State<RouteDetailScreen> with TickerProvid
       // Stops appear once zoomed in far enough to tell them apart.
       if (dir.hasStops)
         _ZoomGate(
-          minZoom: 14,
+          minZoom: 15,
           child: MarkerLayer(markers: [
             for (var i = 0; i < dir.stops.length; i++)
               Marker(

@@ -1,0 +1,169 @@
+// Renders the main screens to PNGs in build/screenshots/, with the real fonts, for
+// reviewing the design without a phone (map tiles stay blank: no network in tests):
+//
+//   flutter test tool/screenshots_test.dart
+//
+// Lives in tool/, not test/, so it doesn't run with the normal test suite.
+// ignore_for_file: invalid_use_of_visible_for_testing_member
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:larga/app.dart';
+import 'package:larga/core/app_scope.dart';
+import 'package:larga/models/fare.dart';
+import 'package:larga/services/fare_repository.dart';
+import 'package:larga/services/location_service.dart';
+import 'package:larga/services/place_repository.dart';
+import 'package:larga/services/place_search_service.dart';
+import 'package:larga/services/route_repository.dart';
+import 'package:larga/services/settings_service.dart';
+import 'package:larga/services/trip_alert_service.dart';
+import 'package:larga/services/update_service.dart';
+import 'package:larga/viewmodels/fares_view_model.dart';
+import 'package:larga/viewmodels/location_view_model.dart';
+import 'package:larga/viewmodels/routes_view_model.dart';
+import 'package:larga/viewmodels/settings_view_model.dart';
+import 'package:larga/viewmodels/trip_guidance_view_model.dart';
+import 'package:larga/viewmodels/update_view_model.dart';
+import 'package:larga/views/routes/routes_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class _FileBundle extends CachingAssetBundle {
+  @override
+  Future<ByteData> load(String key) async => ByteData.sublistView(File(key).readAsBytesSync());
+}
+
+const _size = Size(400, 860);
+final _boundary = GlobalKey();
+
+Future<void> _loadFonts() async {
+  // flutter_tester lives in <sdk>/bin/cache/artifacts/engine/<platform>/.
+  final material = '${File(Platform.resolvedExecutable).parent.parent.parent.path}/material_fonts';
+  Future<void> family(String name, List<String> files) async {
+    final loader = FontLoader(name);
+    for (final f in files) {
+      loader.addFont(Future.value(ByteData.sublistView(File(f).readAsBytesSync())));
+    }
+    await loader.load();
+  }
+
+  await family('MaterialIcons', ['$material/materialicons-regular.otf']);
+  await family('Roboto', [
+    for (final w in ['regular', 'medium', 'bold']) '$material/roboto-$w.ttf',
+  ]);
+  await family('PlusJakartaSans', [
+    for (final w in ['Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold']) 'assets/fonts/PlusJakartaSans-$w.ttf',
+  ]);
+}
+
+Future<void> settle(WidgetTester tester) async {
+  for (var i = 0; i < 25; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
+Future<void> shot(WidgetTester tester, String name) async {
+  await settle(tester);
+  await tester.runAsync(() async {
+    final boundary = _boundary.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final image = await boundary.toImage(pixelRatio: 1.25);
+    final png = await image.toByteData(format: ui.ImageByteFormat.png);
+    File('build/screenshots/$name.png')
+      ..createSync(recursive: true)
+      ..writeAsBytesSync(png!.buffer.asUint8List());
+  });
+}
+
+void main() {
+  setUpAll(() async {
+    await _loadFonts();
+    // No device plugins in tests: no GPS, and the tile cache goes to a temp folder.
+    final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(const MethodChannel('flutter.baseflow.com/geolocator'), (call) async {
+      return switch (call.method) {
+        'isLocationServiceEnabled' => false,
+        'checkPermission' => 0,
+        _ => null,
+      };
+    });
+    messenger.setMockMethodCallHandler(
+      const MethodChannel('plugins.flutter.io/path_provider'),
+      (call) async => Directory.systemTemp.createTempSync('larga').path,
+    );
+  });
+
+  for (final mode in [ThemeMode.light, ThemeMode.dark]) {
+    testWidgets('screens (${mode.name})', (tester) async {
+      // Tests draw shadows as solid outlines unless told otherwise.
+      debugDisableShadows = false;
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final routes = RoutesViewModel(RouteRepository(bundle: _FileBundle()));
+      await tester.runAsync(routes.load);
+      final fares = FaresViewModel(
+        FareRepository(bundle: _FileBundle()),
+        FareTable.fromJson(jsonDecode(File('assets/data/fares.json').readAsStringSync()) as Map<String, dynamic>),
+      );
+      final location = LocationViewModel(LocationService());
+      final settings = SettingsViewModel(SettingsService(prefs));
+      settings.setThemeMode(mode);
+
+      await tester.binding.setSurfaceSize(_size);
+      await tester.pumpWidget(RepaintBoundary(
+        key: _boundary,
+        child: AppScope(
+          settings: settings,
+          location: location,
+          guidance: TripGuidanceViewModel(location: location, alerts: TripAlertService()),
+          routes: routes,
+          fares: fares,
+          updates: UpdateViewModel(service: UpdateService(), routes: routes, fares: fares),
+          placeSearch: PlaceSearchService(),
+          places: PlaceRepository(bundle: _FileBundle()),
+          child: const LargaApp(),
+        ),
+      ));
+      final m = mode.name;
+      await shot(tester, '1-plan-$m');
+
+      await tester.tap(find.text('Where are you going?'));
+      await settle(tester);
+      await tester.enterText(find.byType(TextField), 'ayala');
+      await shot(tester, '2-search-$m');
+      await tester.tap(find.text('Ayala Center Cebu'));
+      await settle(tester);
+      await tester.tap(find.text('My location'));
+      await settle(tester);
+      await tester.enterText(find.byType(TextField), 'jy square');
+      await settle(tester);
+      await tester.tap(find.text('JY Square Mall'));
+      await settle(tester);
+      await shot(tester, '3-plan-set-$m');
+
+      await tester.tap(find.text('Plan trip'));
+      await shot(tester, '4-options-$m');
+      await tester.tap(find.textContaining('No transfer').first);
+      await shot(tester, '5-trip-$m');
+
+      await tester.tap(find.text('Routes'));
+      await shot(tester, '6-routes-$m');
+      final card04L = find.descendant(of: find.byType(RouteCard), matching: find.text('04L'));
+      await tester.enterText(find.byType(TextField), '04L');
+      await settle(tester);
+      await tester.tap(card04L);
+      await shot(tester, '7-route-detail-$m');
+      await tester.tap(find.byTooltip('Back'));
+      await settle(tester);
+
+      await tester.tap(find.text('Settings'));
+      await shot(tester, '8-settings-$m');
+      await tester.binding.setSurfaceSize(null);
+      debugDisableShadows = true;
+    });
+  }
+}

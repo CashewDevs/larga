@@ -19,6 +19,8 @@ flutter pub get
 flutter run
 ```
 
+Design review without a phone: `flutter test tool/screenshots_test.dart` renders the main screens (light and dark) to `build/screenshots/`.
+
 ## Route data pipeline
 
 `tool/build_routes.py` (Python 3, standard library only) builds `assets/data/routes.json` from OpenStreetMap (Overpass), OSRM and Nominatim. See the script's `--help`.

@@ -11,6 +11,7 @@ class RouteCodeBadge extends StatelessWidget {
     this.small = false,
     this.hero = true,
     this.color,
+    this.minWidth = 0,
   });
 
   final String code;
@@ -23,6 +24,9 @@ class RouteCodeBadge extends StatelessWidget {
   /// Background; defaults to the primary colour.
   final Color? color;
 
+  /// Lists use a shared minimum so the names next to the badges line up.
+  final double minWidth;
+
   static String heroTag(String code) => 'route-code-$code';
 
   @override
@@ -32,17 +36,21 @@ class RouteCodeBadge extends StatelessWidget {
     final badge = Material(
       color: color ?? scheme.primary,
       shape: const StadiumBorder(),
-      child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: large ? 18 : (small ? 9 : 14),
-          vertical: large ? 10 : (small ? 3 : 8),
-        ),
-        child: Text(
-          code,
-          style: (large ? text.titleLarge : (small ? text.labelLarge : text.titleMedium))?.copyWith(
-            color: color == null ? scheme.onPrimary : _onColor(color!),
-            fontWeight: FontWeight.w800,
-            letterSpacing: 0.5,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minWidth: minWidth),
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: large ? 18 : (small ? 9 : 14),
+            vertical: large ? 10 : (small ? 3 : 8),
+          ),
+          child: Text(
+            code,
+            textAlign: TextAlign.center,
+            style: (large ? text.titleLarge : (small ? text.labelLarge : text.titleMedium))?.copyWith(
+              color: color == null ? scheme.onPrimary : _onColor(color!),
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.5,
+            ),
           ),
         ),
       ),

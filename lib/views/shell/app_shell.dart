@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 
 import '../../core/app_scope.dart';
 import '../../core/motion.dart';
+import '../../core/theme.dart';
 import '../../viewmodels/trip_guidance_view_model.dart';
 import '../plan/plan_screen.dart';
 import '../plan/trip_alert_popup.dart';
 import '../routes/routes_screen.dart';
 import '../settings/settings_screen.dart';
+import '../widgets/press_scale.dart';
 
 /// Bottom navigation (Plan / Routes / Settings). Only the selected tab is on screen;
 /// the others are kept offstage so they keep their state (scroll, map camera).
@@ -93,16 +95,117 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
             if (_visited.contains(i)) _TabPage(active: i == _index, entrance: _entrance, child: _pages[i]),
         ],
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: _select,
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.map_outlined), selectedIcon: Icon(Icons.map_rounded), label: 'Plan'),
-          NavigationDestination(
-              icon: Icon(Icons.directions_bus_outlined), selectedIcon: Icon(Icons.directions_bus_rounded), label: 'Routes'),
-          NavigationDestination(
-              icon: Icon(Icons.settings_outlined), selectedIcon: Icon(Icons.settings_rounded), label: 'Settings'),
-        ],
+      // Floats over the content; pages get its height as bottom padding (MediaQuery).
+      extendBody: true,
+      bottomNavigationBar: _NavBar(index: _index, onSelect: _select),
+    );
+  }
+}
+
+/// Floating pill navigation: the selected tab is a blue pill with its icon and label.
+class _NavBar extends StatelessWidget {
+  const _NavBar({required this.index, required this.onSelect});
+
+  final int index;
+  final ValueChanged<int> onSelect;
+
+  static const _items = [
+    (Icons.map_outlined, Icons.map_rounded, 'Plan'),
+    (Icons.directions_bus_outlined, Icons.directions_bus_rounded, 'Routes'),
+    (Icons.settings_outlined, Icons.settings_rounded, 'Settings'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+        child: Container(
+          height: 64,
+          padding: const EdgeInsets.all(7),
+          decoration: ShapeDecoration(
+            color: scheme.brightness == Brightness.light ? scheme.surfaceContainerLowest : scheme.surfaceContainerHigh,
+            shape: const StadiumBorder(),
+            shadows: softShadow(context, strength: 1.4),
+          ),
+          child: Row(
+            children: [
+              for (final (i, (icon, selectedIcon, label)) in _items.indexed)
+                Expanded(
+                  child: _NavItem(
+                    icon: icon,
+                    selectedIcon: selectedIcon,
+                    label: label,
+                    selected: i == index,
+                    onTap: () => onSelect(i),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NavItem extends StatelessWidget {
+  const _NavItem({
+    required this.icon,
+    required this.selectedIcon,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final IconData selectedIcon;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final color = selected ? scheme.onPrimary : scheme.onSurfaceVariant;
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: PressScale(
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: AnimatedContainer(
+            duration: Motion.medium,
+            curve: Curves.easeOutCubic,
+            decoration: ShapeDecoration(
+              color: selected ? scheme.primary : scheme.primary.withValues(alpha: 0),
+              shape: const StadiumBorder(),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                AnimatedSwitcher(
+                  duration: Motion.medium,
+                  transitionBuilder: (child, animation) => ScaleTransition(
+                    scale: Tween(begin: 0.6, end: 1.0).animate(CurvedAnimation(parent: animation, curve: Motion.pop)),
+                    child: child,
+                  ),
+                  child: Icon(selected ? selectedIcon : icon, key: ValueKey(selected), color: color, size: 22),
+                ),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: AnimatedDefaultTextStyle(
+                    duration: Motion.medium,
+                    style: Theme.of(context).textTheme.labelLarge!.copyWith(color: color),
+                    child: Text(label, maxLines: 1, overflow: TextOverflow.fade, softWrap: false),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

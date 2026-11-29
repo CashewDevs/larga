@@ -97,7 +97,7 @@ class _PlanScreenState extends State<PlanScreen> with TickerProviderStateMixin {
 
   EdgeInsets _fitPadding({bool sheet = true}) {
     final media = MediaQuery.of(context);
-    final bottom = sheet ? media.size.height * _sheetInitial : 120.0;
+    final bottom = sheet ? media.size.height * _sheetInitial : media.padding.bottom + 96;
     return EdgeInsets.fromLTRB(48, media.padding.top + _cardHeight + 24, 48, bottom + 24);
   }
 
@@ -178,7 +178,9 @@ class _PlanScreenState extends State<PlanScreen> with TickerProviderStateMixin {
                 },
                 onLongPress: _onLongPress,
                 attributionPadding: EdgeInsets.only(
-                  bottom: vm.showingSheet ? MediaQuery.of(context).size.height * _sheetInitial : 0,
+                  bottom: vm.showingSheet
+                      ? MediaQuery.of(context).size.height * _sheetInitial
+                      : MediaQuery.paddingOf(context).bottom,
                 ),
                 layers: planLayers(context, vm),
               ),
@@ -199,7 +201,8 @@ class _PlanScreenState extends State<PlanScreen> with TickerProviderStateMixin {
             ),
             Positioned(
               right: 16,
-              bottom: 44,
+              // Above the floating navigation bar and the map attribution.
+              bottom: MediaQuery.paddingOf(context).bottom + 36,
               child: AnimatedScale(
                 scale: vm.showingSheet ? 0 : 1,
                 duration: Motion.medium,
@@ -255,37 +258,46 @@ class _TripCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final to = vm.to;
-    return Material(
-      color: scheme.surfaceContainer,
-      elevation: 3,
-      shadowColor: Colors.black26,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.lg)),
-      clipBehavior: Clip.antiAlias,
+    return DecoratedBox(
+      decoration: ShapeDecoration(
+        color: cardColor(scheme),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.lg)),
+        shadows: softShadow(context),
+      ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(4, 4, 4, 4),
+        padding: const EdgeInsets.all(6),
         child: Row(
           children: [
             Expanded(
-              child: Column(
+              // Start ring, dotted line, destination pin: the trip drawn like the logo.
+              child: Stack(
                 children: [
-                  _TripRow(
-                    icon: vm.from.isMyLocation ? Icons.my_location_rounded : Icons.trip_origin_rounded,
-                    color: scheme.primary,
-                    label: 'From',
-                    value: vm.from.name,
-                    onTap: onFrom,
+                  Positioned(
+                    left: 23,
+                    top: 40,
+                    bottom: 40,
+                    child: CustomPaint(painter: _DottedLine(scheme.outline), size: const Size(2, double.infinity)),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 48, right: 8),
-                    child: Divider(height: 1, color: scheme.outlineVariant),
-                  ),
-                  _TripRow(
-                    icon: Icons.location_on_rounded,
-                    color: scheme.error,
-                    label: 'To',
-                    value: to?.name ?? 'Where are you going?',
-                    muted: to == null,
-                    onTap: onTo,
+                  Column(
+                    children: [
+                      _TripRow(
+                        leading: _Ring(color: scheme.primary),
+                        label: 'From',
+                        value: vm.from.name,
+                        onTap: onFrom,
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 48, right: 8),
+                        child: Divider(height: 1, color: scheme.outlineVariant),
+                      ),
+                      _TripRow(
+                        leading: Icon(Icons.location_on_rounded, color: scheme.error, size: 24),
+                        label: 'To',
+                        value: to?.name ?? 'Where are you going?',
+                        muted: to == null,
+                        onTap: onTo,
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -294,11 +306,14 @@ class _TripCard extends StatelessWidget {
               scale: to == null ? 0 : 1,
               duration: Motion.medium,
               curve: Motion.pop,
-              child: PressScale(
-                child: IconButton(
-                  tooltip: 'Swap start and destination',
-                  onPressed: to == null ? null : vm.swap,
-                  icon: const Icon(Icons.swap_vert_rounded),
+              child: Padding(
+                padding: const EdgeInsets.only(right: 4),
+                child: PressScale(
+                  child: IconButton.filledTonal(
+                    tooltip: 'Swap start and destination',
+                    onPressed: to == null ? null : vm.swap,
+                    icon: const Icon(Icons.swap_vert_rounded),
+                  ),
                 ),
               ),
             ),
@@ -309,18 +324,46 @@ class _TripCard extends StatelessWidget {
   }
 }
 
+class _Ring extends StatelessWidget {
+  const _Ring({required this.color});
+
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: 18,
+        height: 18,
+        decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: color, width: 4)),
+      );
+}
+
+class _DottedLine extends CustomPainter {
+  const _DottedLine(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..color = color;
+    for (var y = 0.0; y < size.height; y += 6) {
+      canvas.drawCircle(Offset(size.width / 2, y + 1), 1.2, paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DottedLine old) => old.color != color;
+}
+
 class _TripRow extends StatelessWidget {
   const _TripRow({
-    required this.icon,
-    required this.color,
+    required this.leading,
     required this.label,
     required this.value,
     required this.onTap,
     this.muted = false,
   });
 
-  final IconData icon;
-  final Color color;
+  final Widget leading;
   final String label;
   final String value;
   final VoidCallback onTap;
@@ -335,16 +378,17 @@ class _TripRow extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(Radii.md),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           child: Row(
             children: [
-              Icon(icon, color: color, size: 22),
-              const SizedBox(width: 14),
+              SizedBox(width: 24, child: Center(child: leading)),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(label, style: text.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
+                    const SizedBox(height: 1),
                     AnimatedSwitcher(
                       duration: Motion.medium,
                       layoutBuilder: (current, previous) => Stack(
@@ -354,7 +398,10 @@ class _TripRow extends StatelessWidget {
                       child: Text(
                         value,
                         key: ValueKey(value),
-                        style: text.titleMedium?.copyWith(color: muted ? scheme.onSurfaceVariant : scheme.onSurface),
+                        style: text.titleMedium?.copyWith(
+                          color: muted ? scheme.onSurfaceVariant : scheme.onSurface,
+                          fontWeight: muted ? FontWeight.w500 : FontWeight.w700,
+                        ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -400,9 +447,9 @@ class _PlanButton extends StatelessWidget {
                     icon: const Icon(Icons.route_rounded),
                     label: Text(vm.ready ? 'Plan trip' : 'Loading routes…'),
                     style: FilledButton.styleFrom(
-                      elevation: 3,
-                      shadowColor: Colors.black38,
-                      textStyle: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                      elevation: 4,
+                      shadowColor: Theme.of(context).colorScheme.primary.withValues(alpha: 0.5),
+                      textStyle: Theme.of(context).textTheme.titleMedium,
                     ),
                   ),
                 ),
@@ -473,7 +520,7 @@ class _GuidancePill extends StatelessWidget {
       color: scheme.primaryContainer,
       shape: const StadiumBorder(),
       elevation: 3,
-      shadowColor: Colors.black26,
+      shadowColor: const Color(0x401B2A4A),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 6, 6, 6),
         child: Row(
@@ -597,18 +644,18 @@ class _BannerPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Material(
-      color: scheme.secondaryContainer,
+      color: cardColor(scheme),
       shape: const StadiumBorder(),
-      elevation: 2,
-      shadowColor: Colors.black26,
+      elevation: 3,
+      shadowColor: const Color(0x401B2A4A),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 4, 4, 4),
         child: Row(
           children: [
-            Icon(Icons.location_off_rounded, size: 18, color: scheme.onSecondaryContainer),
+            Icon(Icons.location_off_rounded, size: 18, color: scheme.error),
             const SizedBox(width: 10),
             Expanded(
-              child: Text(message, style: TextStyle(color: scheme.onSecondaryContainer), maxLines: 2),
+              child: Text(message, style: TextStyle(color: scheme.onSurface), maxLines: 2),
             ),
             PressScale(child: FilledButton(onPressed: onAction, child: Text(action))),
           ],
