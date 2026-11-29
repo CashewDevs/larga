@@ -355,9 +355,83 @@ def project_on_path(path, p):
     return best[1], best[0]
 
 
-def osrm_path(points):
+MAJOR_ROADS = "^(trunk|primary|secondary|tertiary)$"
+ROAD_WEIGHT = {"trunk": 1.0, "primary": 1.0, "secondary": 1.5, "tertiary": 5.0}
+ROAD_SNAP_M = 400  # a waypoint is moved onto the nearest main road within this distance
+SPUR_TOL_M = 15.0  # a line coming back within this distance of where it was ...
+SPUR_MAX_M = 1500.0  # ... after at most this much driving made a spur or a loop
+
+
+def road_point(p):
+    """The nearest point on a main road to [p] (landmarks often sit beside the road: a town
+    hall, a market). Routing through the landmark itself makes OSRM drive in and back out."""
+    q = (f'[out:json][timeout:60];way["highway"~"{MAJOR_ROADS}"]'
+         f'(around:{ROAD_SNAP_M},{p[0]:.6f},{p[1]:.6f});out geom tags;')
+    best, best_d = p, float("inf")
+    for el in overpass(q).get("elements", []):
+        # Jeeps keep to the bigger roads: a side street must be much closer to win.
+        weight = ROAD_WEIGHT.get(el.get("tags", {}).get("highway"), 3.0)
+        g = [(n["lat"], n["lon"]) for n in el.get("geometry", [])]
+        for a, b in zip(g, g[1:]):
+            lat0 = p[0]
+            (px, py), (ax, ay), (bx, by) = _xy(p, lat0), _xy(a, lat0), _xy(b, lat0)
+            dx, dy = bx - ax, by - ay
+            seg = dx * dx + dy * dy
+            t = 0.0 if seg == 0 else max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / seg))
+            cx, cy = ax + t * dx, ay + t * dy
+            d = math.hypot(px - cx, py - cy) * weight
+            if d < best_d:
+                best_d, best = d, (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]))
+    return best
+
+
+def despur(path):
+    """Removes out-and-back spurs and small loops: wherever the line returns within
+    SPUR_TOL_M of a point it passed at most SPUR_MAX_M of driving earlier."""
+    out, cum = [], []
+    for p in path:
+        if out:
+            k = len(out) - 1
+            cut = None
+            while k >= 0 and cum[-1] - cum[k] <= SPUR_MAX_M:
+                if cum[-1] - cum[k] > 3 * SPUR_TOL_M and haversine(out[k], p) <= SPUR_TOL_M:
+                    cut = k
+                k -= 1
+            if cut is not None:
+                del out[cut + 1:]
+                del cum[cut + 1:]
+                continue
+        cum.append(cum[-1] + haversine(out[-1], p) if out else 0.0)
+        out.append(p)
+    return out
+
+
+def via_point(seed, v):
+    """An osrm_via entry: a landmark name (moved onto the nearest main road) or an exact
+    road point {"lat": .., "lng": ..}."""
+    if isinstance(v, dict):
+        return (v["lat"], v["lng"])
+    return road_point(landmark_point(seed, v))
+
+
+def heading(a, b):
+    """Compass bearing (degrees) from a to b."""
+    (ax, ay), (bx, by) = _xy(a, a[0]), _xy(b, a[0])
+    return round(math.degrees(math.atan2(bx - ax, by - ay))) % 360
+
+
+def osrm_path(points, headed=False):
+    """Road-snapped line through [points]. [headed]: snap each point to a road going the
+    way the trip heads there, so on a divided road it takes the right carriageway instead
+    of looping around a block to reach the other one."""
     coords = ";".join(f"{p[1]:.6f},{p[0]:.6f}" for p in points)
     url = f"{OSRM}/route/v1/driving/{coords}?overview=full&geometries=geojson&continue_straight=true"
+    if headed and len(points) > 2:
+        bearings = []
+        for i, p in enumerate(points):
+            prev, nxt = points[max(i - 1, 0)], points[min(i + 1, len(points) - 1)]
+            bearings.append(f"{heading(prev, nxt)},60")
+        url += "&bearings=" + ";".join(bearings)
     data = fetch("osrm", url)
     if data.get("code") != "Ok":
         raise ValueError(f"OSRM: {data.get('code')} {data.get('message', '')}")
@@ -499,8 +573,8 @@ def build_direction(seed, route, d, report):
             path = None
 
     if not path or len(path) < 2:
-        via = [landmark_point(seed, n) for n in d.get("osrm_via", [d["from"]] + route.get("landmarks", []) + [d["to"]])]
-        path = osrm_path(via)
+        via = [via_point(seed, v) for v in d.get("osrm_via", [d["from"]] + route.get("landmarks", []) + [d["to"]])]
+        path = despur(osrm_path(via, headed=True))
         source = "osrm"
 
     # Orient the line so it runs origin -> terminus (PTv2 from/to tags in Cebu are sometimes wrong).

@@ -29,6 +29,26 @@
    "direction": "42E-talisay",
    "landmark": "Pardo",
    "distance_m": 345
+  },
+  {
+   "direction": "MING-IT-itpark",
+   "landmark": "Elizabeth Mall (E-Mall)",
+   "distance_m": 307
+  },
+  {
+   "direction": "MING-IT-minglanilla",
+   "landmark": "Elizabeth Mall (E-Mall)",
+   "distance_m": 325
+  },
+  {
+   "direction": "NAGA-IT-itpark",
+   "landmark": "Elizabeth Mall (E-Mall)",
+   "distance_m": 307
+  },
+  {
+   "direction": "NAGA-IT-naga",
+   "landmark": "Elizabeth Mall (E-Mall)",
+   "distance_m": 325
   }
  ],
  "stats": [
@@ -579,18 +599,18 @@
   {
    "direction": "12L-ayala",
    "source": "osrm",
-   "points_raw": 279,
-   "points": 40,
+   "points_raw": 270,
+   "points": 31,
    "stops": 0,
-   "km": 5.95
+   "km": 5.81
   },
   {
    "direction": "12L-labangon",
    "source": "osrm",
    "points_raw": 267,
-   "points": 35,
+   "points": 34,
    "stops": 0,
-   "km": 5.54
+   "km": 5.48
   },
   {
    "direction": "13B-carbon",
@@ -787,18 +807,18 @@
   {
    "direction": "42E-itpark",
    "source": "osrm",
-   "points_raw": 714,
-   "points": 70,
+   "points_raw": 703,
+   "points": 57,
    "stops": 0,
-   "km": 17.12
+   "km": 16.59
   },
   {
    "direction": "42E-talisay",
    "source": "osrm",
-   "points_raw": 788,
-   "points": 91,
+   "points_raw": 706,
+   "points": 68,
    "stops": 0,
-   "km": 18.3
+   "km": 16.51
   },
   {
    "direction": "52-fuente",
@@ -851,34 +871,34 @@
   {
    "direction": "MING-IT-itpark",
    "source": "osrm",
-   "points_raw": 795,
-   "points": 81,
+   "points_raw": 735,
+   "points": 65,
    "stops": 0,
-   "km": 20.06
+   "km": 18.01
   },
   {
    "direction": "MING-IT-minglanilla",
    "source": "osrm",
-   "points_raw": 893,
-   "points": 88,
+   "points_raw": 778,
+   "points": 85,
    "stops": 0,
-   "km": 20.72
+   "km": 17.84
   },
   {
    "direction": "NAGA-IT-itpark",
    "source": "osrm",
-   "points_raw": 1023,
-   "points": 109,
+   "points_raw": 931,
+   "points": 79,
    "stops": 0,
-   "km": 26.83
+   "km": 24.22
   },
   {
    "direction": "NAGA-IT-naga",
    "source": "osrm",
-   "points_raw": 1114,
-   "points": 111,
+   "points_raw": 975,
+   "points": 100,
    "stops": 0,
-   "km": 27.4
+   "km": 24.06
   }
  ]
 }
