@@ -6,7 +6,7 @@
 
 Free, no account, and it works even without internet.
 
-<a href="https://github.com/CashewDevs/lugar-lang/releases/latest"><img src="https://img.shields.io/badge/Download-Android%20APK-1E6BFF?style=for-the-badge&logo=android&logoColor=white" alt="Download the Android APK" height="40"></a>
+<a href="https://github.com/CashewDevs/lugar-lang/releases/latest/download/lugar-lang.apk"><img src="https://img.shields.io/badge/Download-Android%20APK-1E6BFF?style=for-the-badge&logo=android&logoColor=white" alt="Download the Android APK" height="40"></a>
 
 **Website:** [cashewdevs.github.io/lugar-lang](https://cashewdevs.github.io/lugar-lang/): every Cebu jeepney route with its stops and fares.
 
@@ -25,10 +25,12 @@ Free, no account, and it works even without internet.
 
 Lugar Lang is for Android 7.0 or newer. It is not on the Play Store yet.
 
-1. On your phone, open the [latest release](https://github.com/CashewDevs/lugar-lang/releases/latest).
-2. Under **Assets**, tap the file that ends in **.apk**, e.g. `lugar-lang-1.0.0.apk`.
-3. Open the downloaded file. If Android asks, allow your browser to install apps.
+1. On your phone, tap **[Download lugar-lang.apk](https://github.com/CashewDevs/lugar-lang/releases/latest/download/lugar-lang.apk)**. It starts downloading right away.
+2. When it finishes, tap the download notification (or open it from your browser's downloads).
+3. If Android asks, allow your browser to install unknown apps, then go back.
 4. Tap **Install**, then open **Lugar Lang**.
+
+All versions are on the [releases page](https://github.com/CashewDevs/lugar-lang/releases).
 
 When a new version or new routes come out, go to **Settings → Check for updates** in the app.
 

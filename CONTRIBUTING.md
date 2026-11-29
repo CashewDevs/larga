@@ -127,8 +127,10 @@ Settings → **Check for updates** reads the latest GitHub release:
 
 1. Set `version:` in `pubspec.yaml` and `appVersion` in `lib/core/app_info.dart` to the same `X.Y.Z`. A test checks that they match.
 2. `flutter build apk --release`
-3. `cp build/app/outputs/flutter-apk/app-release.apk lugar-lang-X.Y.Z.apk`
-4. `gh release create vX.Y.Z lugar-lang-X.Y.Z.apk assets/data/routes.json assets/data/fares.json --title "Lugar Lang X.Y.Z" --notes "What changed"`
+3. `cp build/app/outputs/flutter-apk/app-release.apk lugar-lang.apk`
+4. `gh release create vX.Y.Z lugar-lang.apk assets/data/routes.json assets/data/fares.json --title "Lugar Lang X.Y.Z" --notes-file notes.md`
+
+   Keep the APK name exactly `lugar-lang.apk`: the website and README download from `releases/latest/download/lugar-lang.apk`, which always serves the newest release's copy. The notes are shown in the app's update popup, so write them for riders (Markdown headings, `-` lists and `**bold**` are rendered).
 
 **Data-only update** (new routes or fares, same app): rebuild the data, commit it, then replace the files on the latest release:
 

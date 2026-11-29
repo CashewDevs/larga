@@ -26,6 +26,8 @@ DOCS = os.path.join(ROOT, "docs")
 SITE = "https://cashewdevs.github.io/lugar-lang/"
 REPO = "https://github.com/CashewDevs/lugar-lang"
 RELEASES = REPO + "/releases/latest"
+# Always the newest APK, downloaded straight away (every release attaches it under this name).
+DOWNLOAD = REPO + "/releases/latest/download/lugar-lang.apk"
 NAME = "Lugar Lang"
 # Google Search Console ownership check (URL-prefix property for SITE). Must stay on the home page.
 GOOGLE_VERIFICATION = "zv6xYDwEDwpi_XYIf7QhFeXEc46QscZW4TrBhew_gkY"
@@ -105,7 +107,7 @@ def svg_line(route, width=640, height=360, pad=24):
 
 
 def page(title, description, path, body, *, json_ld=None, image="assets/og.png", head=""):
-    url = SITE + path
+    url = SITE + ("" if path == "index.html" else path)
     depth = path.count("/")
     base = "../" * depth
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in json_ld or [])
@@ -124,7 +126,16 @@ def page(title, description, path, body, *, json_ld=None, image="assets/og.png",
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}{image}">
+<meta property="og:image:secure_url" content="{SITE}{image}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{NAME}: find the right jeepney in Metro Cebu">
+<meta property="og:locale" content="en_PH">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(description)}">
+<meta name="twitter:image" content="{SITE}{image}">
 <link rel="icon" href="{base}assets/logo.svg" type="image/svg+xml">
 <link rel="alternate" type="text/plain" href="{SITE}llms.txt" title="Summary for AI assistants">
 <link rel="stylesheet" href="{base}assets/site.css">
@@ -194,7 +205,7 @@ def route_page(route, fares, reviews_url):
 <section class="card soft">
 <h2>Is this route right?</h2>
 <p>Routes come from OpenStreetMap volunteers and riders, and are not yet checked on the street. If you ride {e(code)}, <a href="{e(reviews_url)}">vote or say what is different</a>.</p>
-<p><a class="button" href="{RELEASES}">Get {NAME} for Android</a> to plan trips with {e(code)}: where to wait, where to para and the fare.</p>
+<p><a class="button" href="{DOWNLOAD}">Download {NAME} for Android</a> to plan trips with {e(code)}: where to wait, where to para and the fare.</p>
 </section>
 </article>"""
     return page(f"{code} jeepney route Cebu: {name} | {NAME}", desc, f"routes/{slug(code)}.html", body,
@@ -221,6 +232,8 @@ FAQ = [
 
 
 def home(data, fares, version):
+    apk = os.path.join(ROOT, "lugar-lang.apk")
+    size = f" (about {round(os.path.getsize(apk) / 1e6)} MB)" if os.path.exists(apk) else ""
     routes = data["routes"]
     count = len(routes)
     chips = "".join(f'<a class="chip" href="routes/{slug(r["code"])}.html">{e(r["code"])}</a>' for r in routes)
@@ -230,7 +243,7 @@ def home(data, fares, version):
         "name": NAME, "operatingSystem": "Android 7.0 or newer", "applicationCategory": "TravelApplication",
         "description": "Free, open-source jeepney trip planner for Metro Cebu, Philippines: which jeep to ride, "
                        "where to wait, where to para, and the fare. Works offline.",
-        "url": SITE, "downloadUrl": RELEASES, "softwareVersion": version, "isAccessibleForFree": True,
+        "url": SITE, "downloadUrl": DOWNLOAD, "installUrl": DOWNLOAD, "softwareVersion": version, "isAccessibleForFree": True,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"},
         "image": SITE + "assets/og.png", "license": "https://opensource.org/licenses/MIT",
         "inLanguage": "en", "areaServed": "Metro Cebu, Philippines",
@@ -244,8 +257,8 @@ def home(data, fares, version):
 <img src="assets/logo.svg" alt="{NAME} logo" width="88" height="88">
 <h1>Find the right jeepney in Metro Cebu</h1>
 <p class="lead">{NAME} tells you which jeep to ride, where to wait, where to <em>para</em>, and about how much it costs. Free, no account, and it works even without internet.</p>
-<p class="actions"><a class="button" href="{RELEASES}">Download for Android</a><a class="button ghost" href="routes/index.html">Browse {count} routes</a></p>
-<p class="small">Free · Android 7.0 or newer · Open source</p>
+<p class="actions"><a class="button" href="{DOWNLOAD}">Download for Android</a><a class="button ghost" href="routes/index.html">Browse {count} routes</a></p>
+<p class="small">Free · Android 7.0 or newer · Open source · <a href="#install">How to install</a></p>
 </section>
 <section class="grid">
 <div class="card"><h2>Plans your trip</h2><p>Search a place or press on the map. See the walk to the jeep, which jeep code to ride, any transfer, and the walk at the end.</p></div>
@@ -258,6 +271,16 @@ def home(data, fares, version):
 <section>
 <h2>Jeepney routes</h2>
 <p class="chips">{chips}</p>
+</section>
+<section id="install" class="card">
+<h2>How to install</h2>
+<ol class="steps">
+<li>On your Android phone, tap <a href="{DOWNLOAD}"><strong>Download for Android</strong></a>. The file <strong>lugar-lang.apk</strong>{size} starts downloading right away.</li>
+<li>When it finishes, tap the download notification, or open it from your browser's downloads or the <em>Files</em> app.</li>
+<li>If Android asks, allow your browser to <strong>install unknown apps</strong>, then go back.</li>
+<li>Tap <strong>Install</strong>, then <strong>Open</strong>. Updates show up inside the app.</li>
+</ol>
+<p class="small">Not on the Play Store. Every version is also listed on <a href="{RELEASES}">GitHub</a>.</p>
 </section>
 <section class="faq">
 <h2>Questions</h2>
@@ -293,7 +316,7 @@ def llms_txt(data, descs, version):
         "needs no account, and its route data comes mostly from OpenStreetMap.",
         "",
         "Key facts:",
-        f"- Download: {RELEASES} (APK from GitHub releases; not on the Play Store)",
+        f"- Download: {DOWNLOAD} (direct APK download; all versions: {RELEASES}; not on the Play Store)",
         f"- Website: {SITE}",
         f"- Source code: {REPO} (MIT license)",
         f"- {len(data['routes'])} jeepney routes, traditional and modern, data updated {data['updated']}",

@@ -100,3 +100,7 @@ h1 .code { font-size: .8em; padding: 4px 16px; vertical-align: 4px; }
 .faq p { color: var(--muted); margin: 8px 0 0; }
 
 footer { color: var(--muted); font-size: 13px; padding-top: 16px; padding-bottom: 40px; border-top: 1px solid var(--line); margin-top: 40px; }
+
+.steps { margin: 8px 0 12px; padding-left: 22px; color: var(--ink); }
+.steps li { padding: 4px 0; }
+.card .steps + p { margin-top: 4px; }
