@@ -210,9 +210,103 @@
       "lat": 10.2818,
       "lng": 123.8807,
       "q": "SM Seaside City Cebu"
+    },
+    "Pier 1 & 2": {
+      "lat": 10.29825,
+      "lng": 123.90912,
+      "q": "Pier 1, Cebu City",
+      "note": "OSM 01B line end; Nominatim only finds the city centroid"
+    },
+    "Magallanes Street": {
+      "lat": 10.29415,
+      "lng": 123.90017,
+      "q": "Magallanes Street, Cebu City"
+    },
+    "Alumnos": {
+      "lat": 10.28403,
+      "lng": 123.87275,
+      "q": "Alumnos, Cebu City"
+    },
+    "Pacific Mall Mandaue": {
+      "lat": 10.34089,
+      "lng": 123.94885,
+      "q": "Pacific Mall, Mandaue"
+    },
+    "Ouano, Mandaue": {
+      "lat": 10.32431,
+      "lng": 123.95022,
+      "q": "Ouano, Mandaue",
+      "note": "OSM 22A/22D terminal; Nominatim's Ouano Avenue is ~3 km away (expected flag)"
+    },
+    "Ibabao-Estancia, Mandaue": {
+      "lat": 10.33505,
+      "lng": 123.94477,
+      "q": "Ibabao-Estancia, Mandaue"
+    },
+    "Mandaue City Hall": {
+      "lat": 10.32742,
+      "lng": 123.94332,
+      "q": "Mandaue City Hall"
+    },
+    "SM City J Mall": {
+      "lat": 10.3357,
+      "lng": 123.9345,
+      "q": "SM City JMall, Mandaue"
+    },
+    "Fort San Pedro": {
+      "lat": 10.29273,
+      "lng": 123.90589,
+      "q": "Fort San Pedro, Cebu City"
+    },
+    "Cebu International Port": {
+      "lat": 10.30544,
+      "lng": 123.91746,
+      "q": "Cebu International Port"
+    },
+    "Gaisano Main": {
+      "lat": 10.29771,
+      "lng": 123.90156,
+      "q": "Gaisano Main, Colon, Cebu City"
+    },
+    "Chong Hua Hospital": {
+      "lat": 10.31005,
+      "lng": 123.89111,
+      "q": "Chong Hua Hospital, Cebu City"
+    },
+    "Punta Princesa": {
+      "lat": 10.29493,
+      "lng": 123.87017,
+      "q": "Punta Princesa, Cebu City"
+    },
+    "Luyo, Mabolo": {
+      "lat": 10.3136,
+      "lng": 123.9128,
+      "q": "Luyo, Mabolo, Cebu City",
+      "note": "OSM 03L line end"
     }
   },
   "routes": [
+    {
+      "code": "01B",
+      "name": "Sambag – Pier 1 & 2",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "01B-pier",
+          "headsign": "to Pier 1 & 2",
+          "osm_relation": 20587183,
+          "from": "Sambag",
+          "to": "Pier 1 & 2"
+        },
+        {
+          "id": "01B-sambag",
+          "headsign": "to Sambag",
+          "osm_relation": 20587182,
+          "from": "Pier 1 & 2",
+          "to": "Sambag"
+        }
+      ]
+    },
     {
       "code": "01C",
       "name": "Robinsons – Colon – Sambag",
@@ -323,6 +417,27 @@
       ]
     },
     {
+      "code": "03L",
+      "name": "Luyo (Mabolo) – Carbon",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "03L-carbon",
+          "headsign": "to Carbon",
+          "osm_relation": 21251274,
+          "from": "Luyo, Mabolo",
+          "to": "Carbon Market"
+        },
+        {
+          "id": "03L-mabolo",
+          "headsign": "to Luyo, Mabolo",
+          "osm_relation": 21251273,
+          "from": "Carbon Market",
+          "to": "Luyo, Mabolo"
+        }
+      ]
+    },
+    {
       "code": "03Q",
       "name": "Ayala – SM City",
       "type": "traditional",
@@ -359,6 +474,27 @@
           "id": "04B-lahug",
           "headsign": "to Lahug",
           "osm_relation": 21251271,
+          "from": "Carbon Market",
+          "to": "Campo Lahug"
+        }
+      ]
+    },
+    {
+      "code": "04C",
+      "name": "Campo Lahug – Ramos – Carbon",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "04C-carbon",
+          "headsign": "to Carbon",
+          "osm_relation": 21251270,
+          "from": "Campo Lahug",
+          "to": "Carbon Market"
+        },
+        {
+          "id": "04C-lahug",
+          "headsign": "to Lahug",
+          "osm_relation": 21251269,
           "from": "Carbon Market",
           "to": "Campo Lahug"
         }
@@ -428,6 +564,69 @@
       ]
     },
     {
+      "code": "06C",
+      "name": "Guadalupe – B. Rodriguez – Carbon",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "06C-carbon",
+          "headsign": "to Carbon",
+          "osm_relation": 21265627,
+          "from": "Guadalupe",
+          "to": "Carbon Market"
+        },
+        {
+          "id": "06C-guadalupe",
+          "headsign": "to Guadalupe",
+          "osm_relation": 21265626,
+          "from": "Carbon Market",
+          "to": "Guadalupe"
+        }
+      ]
+    },
+    {
+      "code": "06F",
+      "name": "Guadalupe – Magallanes",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "06F-magallanes",
+          "headsign": "to Magallanes",
+          "osm_relation": 21267112,
+          "from": "Guadalupe",
+          "to": "Magallanes Street"
+        },
+        {
+          "id": "06F-guadalupe",
+          "headsign": "to Guadalupe",
+          "osm_relation": 21267111,
+          "from": "Magallanes Street",
+          "to": "Guadalupe"
+        }
+      ]
+    },
+    {
+      "code": "06G",
+      "name": "Guadalupe – San Nicolas",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "06G-sannicolas",
+          "headsign": "to San Nicolas",
+          "osm_relation": 21142708,
+          "from": "Guadalupe",
+          "to": "San Nicolas"
+        },
+        {
+          "id": "06G-guadalupe",
+          "headsign": "to Guadalupe",
+          "osm_relation": 21142707,
+          "from": "San Nicolas",
+          "to": "Guadalupe"
+        }
+      ]
+    },
+    {
       "code": "06H",
       "name": "Guadalupe – SM City",
       "type": "traditional",
@@ -473,6 +672,69 @@
       ]
     },
     {
+      "code": "08G",
+      "name": "Alumnos – Colon",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "08G-colon",
+          "headsign": "to Colon",
+          "osm_relation": 21241371,
+          "from": "Alumnos",
+          "to": "Colon Street"
+        },
+        {
+          "id": "08G-alumnos",
+          "headsign": "to Alumnos",
+          "osm_relation": 21241370,
+          "from": "Colon Street",
+          "to": "Alumnos"
+        }
+      ]
+    },
+    {
+      "code": "09C",
+      "name": "Pardo – Carbon",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "09C-carbon",
+          "headsign": "to Carbon",
+          "osm_relation": 21267104,
+          "from": "Pardo",
+          "to": "Carbon Market"
+        },
+        {
+          "id": "09C-pardo",
+          "headsign": "to Pardo",
+          "osm_relation": 21267103,
+          "from": "Carbon Market",
+          "to": "Pardo"
+        }
+      ]
+    },
+    {
+      "code": "09F",
+      "name": "Pardo – Colon",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "09F-colon",
+          "headsign": "to Colon",
+          "osm_relation": 21267102,
+          "from": "Pardo",
+          "to": "Colon Street"
+        },
+        {
+          "id": "09F-pardo",
+          "headsign": "to Pardo",
+          "osm_relation": 21267101,
+          "from": "Colon Street",
+          "to": "Pardo"
+        }
+      ]
+    },
+    {
       "code": "09G",
       "name": "Basak – Colon",
       "type": "traditional",
@@ -510,6 +772,48 @@
           "headsign": "to Bulacao",
           "osm_relation": 21267099,
           "from": "Colon Street",
+          "to": "Bulacao"
+        }
+      ]
+    },
+    {
+      "code": "10G",
+      "name": "Pardo – Magallanes",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "10G-magallanes",
+          "headsign": "to Magallanes",
+          "osm_relation": 21251286,
+          "from": "Pardo",
+          "to": "Magallanes Street"
+        },
+        {
+          "id": "10G-pardo",
+          "headsign": "to Pardo",
+          "osm_relation": 21251285,
+          "from": "Magallanes Street",
+          "to": "Pardo"
+        }
+      ]
+    },
+    {
+      "code": "10H",
+      "name": "Bulacao – Pardo – North Reclamation",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "10H-reclamation",
+          "headsign": "to North Reclamation (SM)",
+          "osm_relation": 21267098,
+          "from": "Bulacao",
+          "to": "SM City Cebu"
+        },
+        {
+          "id": "10H-bulacao",
+          "headsign": "to Bulacao",
+          "osm_relation": 21267097,
+          "from": "SM City Cebu",
           "to": "Bulacao"
         }
       ]
@@ -631,6 +935,90 @@
           "osm_relation": 21251275,
           "from": "Colon Street",
           "to": "Talamban"
+        }
+      ]
+    },
+    {
+      "code": "20A",
+      "name": "Ayala – Pacific Mall (Mandaue)",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "20A-pacific",
+          "headsign": "to Pacific Mall",
+          "osm_relation": 3207109,
+          "from": "Ayala Center Cebu",
+          "to": "Pacific Mall Mandaue"
+        },
+        {
+          "id": "20A-ayala",
+          "headsign": "to Ayala",
+          "osm_relation": 3207166,
+          "from": "Pacific Mall Mandaue",
+          "to": "Ayala Center Cebu"
+        }
+      ]
+    },
+    {
+      "code": "21A",
+      "name": "Cathedral – Pacific Mall (Mandaue)",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "21A-pacific",
+          "headsign": "to Pacific Mall",
+          "osm_relation": 21241575,
+          "from": "Cebu Metropolitan Cathedral",
+          "to": "Pacific Mall Mandaue"
+        },
+        {
+          "id": "21A-cathedral",
+          "headsign": "to Cathedral",
+          "osm_relation": 21241576,
+          "from": "Pacific Mall Mandaue",
+          "to": "Cebu Metropolitan Cathedral"
+        }
+      ]
+    },
+    {
+      "code": "22A",
+      "name": "Ouano (Mandaue) – Cebu City",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "22A-cebu",
+          "headsign": "to Cebu City (Cathedral)",
+          "osm_relation": 21241366,
+          "from": "Ouano, Mandaue",
+          "to": "Cebu Metropolitan Cathedral"
+        },
+        {
+          "id": "22A-mandaue",
+          "headsign": "to Mandaue (Ouano)",
+          "osm_relation": 21241367,
+          "from": "Cebu Metropolitan Cathedral",
+          "to": "Ouano, Mandaue"
+        }
+      ]
+    },
+    {
+      "code": "22D",
+      "name": "Ibabao (Mandaue) – Manalili – Cebu City",
+      "type": "traditional",
+      "directions": [
+        {
+          "id": "22D-cebu",
+          "headsign": "to Cebu City (Cathedral)",
+          "osm_relation": 3208066,
+          "from": "Ouano, Mandaue",
+          "to": "Cebu Metropolitan Cathedral"
+        },
+        {
+          "id": "22D-mandaue",
+          "headsign": "to Mandaue",
+          "osm_relation": 3208008,
+          "from": "Cebu Metropolitan Cathedral",
+          "to": "Ouano, Mandaue"
         }
       ]
     }

@@ -3,6 +3,20 @@
  "off_path": [],
  "stats": [
   {
+   "direction": "01B-pier",
+   "source": "osm",
+   "points_raw": 165,
+   "points": 29,
+   "km": 4.14
+  },
+  {
+   "direction": "01B-sambag",
+   "source": "osm",
+   "points_raw": 161,
+   "points": 30,
+   "km": 4.23
+  },
+  {
    "direction": "01C-sambag",
    "source": "osm",
    "points_raw": 135,
@@ -73,6 +87,20 @@
    "km": 4.38
   },
   {
+   "direction": "03L-carbon",
+   "source": "osm",
+   "points_raw": 181,
+   "points": 29,
+   "km": 5.63
+  },
+  {
+   "direction": "03L-mabolo",
+   "source": "osm",
+   "points_raw": 128,
+   "points": 22,
+   "km": 3.31
+  },
+  {
    "direction": "03Q-sm",
    "source": "osm",
    "points_raw": 165,
@@ -99,6 +127,20 @@
    "points_raw": 278,
    "points": 30,
    "km": 6.6
+  },
+  {
+   "direction": "04C-carbon",
+   "source": "osm",
+   "points_raw": 273,
+   "points": 31,
+   "km": 7.37
+  },
+  {
+   "direction": "04C-lahug",
+   "source": "osm",
+   "points_raw": 303,
+   "points": 36,
+   "km": 6.96
   },
   {
    "direction": "04L-sm",
@@ -143,6 +185,48 @@
    "km": 6.23
   },
   {
+   "direction": "06C-carbon",
+   "source": "osm",
+   "points_raw": 233,
+   "points": 21,
+   "km": 5.63
+  },
+  {
+   "direction": "06C-guadalupe",
+   "source": "osm",
+   "points_raw": 312,
+   "points": 31,
+   "km": 6.6
+  },
+  {
+   "direction": "06F-magallanes",
+   "source": "osm",
+   "points_raw": 247,
+   "points": 27,
+   "km": 5.98
+  },
+  {
+   "direction": "06F-guadalupe",
+   "source": "osm",
+   "points_raw": 260,
+   "points": 26,
+   "km": 5.87
+  },
+  {
+   "direction": "06G-sannicolas",
+   "source": "osm",
+   "points_raw": 208,
+   "points": 20,
+   "km": 5.29
+  },
+  {
+   "direction": "06G-guadalupe",
+   "source": "osm",
+   "points_raw": 254,
+   "points": 26,
+   "km": 6.08
+  },
+  {
    "direction": "06H-sm",
    "source": "osm",
    "points_raw": 371,
@@ -171,6 +255,48 @@
    "km": 6.15
   },
   {
+   "direction": "08G-colon",
+   "source": "osm",
+   "points_raw": 167,
+   "points": 22,
+   "km": 4.96
+  },
+  {
+   "direction": "08G-alumnos",
+   "source": "osm",
+   "points_raw": 188,
+   "points": 26,
+   "km": 4.91
+  },
+  {
+   "direction": "09C-carbon",
+   "source": "osm",
+   "points_raw": 312,
+   "points": 44,
+   "km": 7.72
+  },
+  {
+   "direction": "09C-pardo",
+   "source": "osm",
+   "points_raw": 181,
+   "points": 20,
+   "km": 4.82
+  },
+  {
+   "direction": "09F-colon",
+   "source": "osm",
+   "points_raw": 294,
+   "points": 38,
+   "km": 7.62
+  },
+  {
+   "direction": "09F-pardo",
+   "source": "osm",
+   "points_raw": 190,
+   "points": 21,
+   "km": 5.26
+  },
+  {
    "direction": "09G-colon",
    "source": "osm",
    "points_raw": 276,
@@ -197,6 +323,34 @@
    "points_raw": 248,
    "points": 26,
    "km": 6.84
+  },
+  {
+   "direction": "10G-magallanes",
+   "source": "osm",
+   "points_raw": 250,
+   "points": 33,
+   "km": 6.85
+  },
+  {
+   "direction": "10G-pardo",
+   "source": "osm",
+   "points_raw": 214,
+   "points": 25,
+   "km": 6.22
+  },
+  {
+   "direction": "10H-reclamation",
+   "source": "osm",
+   "points_raw": 390,
+   "points": 39,
+   "km": 10.71
+  },
+  {
+   "direction": "10H-bulacao",
+   "source": "osm",
+   "points_raw": 393,
+   "points": 40,
+   "km": 10.89
   },
   {
    "direction": "10M-sm",
@@ -267,6 +421,62 @@
    "points_raw": 498,
    "points": 65,
    "km": 10.58
+  },
+  {
+   "direction": "20A-pacific",
+   "source": "osm",
+   "points_raw": 311,
+   "points": 38,
+   "km": 7.63
+  },
+  {
+   "direction": "20A-ayala",
+   "source": "osm",
+   "points_raw": 499,
+   "points": 59,
+   "km": 11.7
+  },
+  {
+   "direction": "21A-pacific",
+   "source": "osm",
+   "points_raw": 333,
+   "points": 36,
+   "km": 8.6
+  },
+  {
+   "direction": "21A-cathedral",
+   "source": "osm",
+   "points_raw": 486,
+   "points": 60,
+   "km": 12.36
+  },
+  {
+   "direction": "22A-cebu",
+   "source": "osm",
+   "points_raw": 331,
+   "points": 48,
+   "km": 8.99
+  },
+  {
+   "direction": "22A-mandaue",
+   "source": "osm",
+   "points_raw": 358,
+   "points": 43,
+   "km": 8.68
+  },
+  {
+   "direction": "22D-cebu",
+   "source": "osm",
+   "points_raw": 323,
+   "points": 39,
+   "km": 8.29
+  },
+  {
+   "direction": "22D-mandaue",
+   "source": "osm",
+   "points_raw": 376,
+   "points": 52,
+   "km": 9.4
   }
  ]
 }
