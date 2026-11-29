@@ -167,7 +167,7 @@ class TripSheet extends StatelessWidget {
               icon: Icons.front_hand_rounded,
               color: color,
               title: r.waitTitle,
-              subtitle: [?r.board.landmarkCue, r.lookText].join('\n'),
+              subtitle: [?r.board.landmarkCue, r.lookText, if (r.boardsAtStart) RideLeg.startText].join('\n'),
               point: r.board.curb,
             ))
             ..add(_StepData(
@@ -386,7 +386,11 @@ class _TripOptionCard extends StatelessWidget {
                       _LegStrip(trip: trip),
                       const SizedBox(height: 8),
                       Text(
-                        'Walk ${formatDistance(trip.walkMeters)} · $transfers',
+                        [
+                          'Walk ${formatDistance(trip.walkMeters)}',
+                          transfers,
+                          if (trip.rides.any((r) => r.boardsAtStart)) 'Easy seat',
+                        ].join(' · '),
                         style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
                       ),
                     ],

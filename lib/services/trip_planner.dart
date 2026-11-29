@@ -25,6 +25,7 @@ class PlannerConfig {
     this.curbOffset = 9,
     this.sideTolerance = 5,
     this.landmarkSideMin = 15,
+    this.terminalRadius = 300,
   });
 
   /// Paths are resampled to points this far apart (metres).
@@ -67,6 +68,10 @@ class PlannerConfig {
 
   /// A landmark closer than this to the route line gets "near", not "same side / across".
   final double landmarkSideMin;
+
+  /// Boarding within this many metres of a route's start counts as boarding at its
+  /// terminal (where jeeps leave nearly empty).
+  final double terminalRadius;
 
   double walkSeconds(double meters) => meters * walkDetour / walkSpeed;
   double rideSeconds(double meters) => meters / jeepSpeed;
@@ -457,6 +462,7 @@ class TripPlanner {
       seconds: config.rideSeconds(meters),
       boardIndex: board,
       alightIndex: alight,
+      boardsAtStart: start <= config.terminalRadius,
     );
   }
 

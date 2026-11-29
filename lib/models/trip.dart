@@ -105,6 +105,7 @@ class RideLeg extends TripLeg {
     required super.seconds,
     this.boardIndex = 0,
     this.alightIndex = 0,
+    this.boardsAtStart = false,
   });
 
   final JeepRoute route;
@@ -122,6 +123,13 @@ class RideLeg extends TripLeg {
   /// used to move a stop when street walking distances are known).
   final int boardIndex;
   final int alightIndex;
+
+  /// Boarding where the route starts (its terminal): jeeps leave there nearly empty, so
+  /// it's the easiest place to get a seat. Riders transfer at E-Mall or Parkmall for this.
+  final bool boardsAtStart;
+
+  /// Shown at the wait step when [boardsAtStart].
+  static const startText = 'The route starts here, so jeeps leave nearly empty: easy to get a seat';
 
   /// "SM City Cebu" from the headsign "to SM City Cebu".
   String get toward => direction.headsign.replaceFirst(RegExp(r'^to\s+', caseSensitive: false), '');

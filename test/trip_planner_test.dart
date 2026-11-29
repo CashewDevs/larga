@@ -199,6 +199,16 @@ void main() {
       final legSum = t.legs.fold<double>(0, (s, l) => s + l.seconds);
       expect(t.totalSeconds, closeTo(legSum + 300, 1e-6));
       expect(t.fare, t.rides[0].fare + t.rides[1].fare);
+      // E1 starts at the corner: its jeeps leave from there nearly empty.
+      expect(t.rides[1].boardsAtStart, isTrue);
+    });
+
+    test('boarding at the start of a route vs halfway along it', () {
+      final planner = TripPlanner([line('N1', south, corner, both: false)], fares);
+      final atStart = planner.plan(const LatLng(10.301, 123.9005), const LatLng(10.335, 123.9005)).single;
+      expect(atStart.rides.single.boardsAtStart, isTrue);
+      final halfway = planner.plan(const LatLng(10.32, 123.9005), const LatLng(10.338, 123.9005)).single;
+      expect(halfway.rides.single.boardsAtStart, isFalse);
     });
 
     test('a transfer is dropped when one of its jeeps goes all the way', () {
