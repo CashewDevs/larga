@@ -111,3 +111,87 @@ class AppLogoPainter extends CustomPainter {
   bool shouldRepaint(AppLogoPainter old) =>
       old.background != background || old.foreground != foreground || old.scale != scale;
 }
+
+/// The logo mark drawn in stages, for the intro: the start ring pops in, a dot travels down
+/// the route and draws it, and the destination dot pops in when it arrives. Each value runs
+/// 0 → 1 (scales may overshoot slightly for a springy pop).
+class AppMarkIntroPainter extends CustomPainter {
+  const AppMarkIntroPainter({
+    required this.ring,
+    required this.line,
+    required this.dot,
+    this.color = Colors.white,
+    this.scale = 1,
+  });
+
+  final double ring;
+  final double line;
+  final double dot;
+  final Color color;
+  final double scale;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final s = size.shortestSide;
+    canvas
+      ..save()
+      ..translate(size.width / 2, size.height / 2)
+      ..scale(scale)
+      ..translate(-s / 2, -s / 2);
+
+    final ringCenter = Offset(AppLogoPainter._x * s, AppLogoPainter._ringY * s);
+    final dotCenter = Offset(AppLogoPainter._dotX * s, AppLogoPainter._cornerY * s);
+    final fill = Paint()..color = color;
+
+    // The route, drawn up to [line].
+    if (line > 0) {
+      final route = Path()
+        ..moveTo(AppLogoPainter._x * s, (AppLogoPainter._ringY + AppLogoPainter._ringR) * s)
+        ..lineTo(AppLogoPainter._x * s, (AppLogoPainter._cornerY - AppLogoPainter._cornerR) * s)
+        ..arcTo(
+          Rect.fromCircle(
+            center: Offset((AppLogoPainter._x + AppLogoPainter._cornerR) * s,
+                (AppLogoPainter._cornerY - AppLogoPainter._cornerR) * s),
+            radius: AppLogoPainter._cornerR * s,
+          ),
+          math.pi,
+          -math.pi / 2,
+          false,
+        )
+        ..lineTo(dotCenter.dx, dotCenter.dy);
+      final metric = route.computeMetrics().first;
+      final drawn = metric.length * line.clamp(0.0, 1.0);
+      canvas.drawPath(
+        metric.extractPath(0, drawn),
+        Paint()
+          ..color = color
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = AppLogoPainter._stroke * s
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round,
+      );
+      // The traveller: a dot riding the tip of the line until it reaches the destination.
+      if (line < 1) {
+        final tip = metric.getTangentForOffset(drawn)!.position;
+        canvas.drawCircle(tip, AppLogoPainter._stroke * 0.75 * s, fill);
+      }
+    }
+
+    if (ring > 0) {
+      canvas.drawCircle(
+        ringCenter,
+        AppLogoPainter._ringR * s * ring,
+        Paint()
+          ..color = color
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = AppLogoPainter._ringStroke * s * ring.clamp(0.0, 1.0),
+      );
+    }
+    if (dot > 0) canvas.drawCircle(dotCenter, AppLogoPainter._dotR * s * dot, fill);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(AppMarkIntroPainter old) =>
+      old.ring != ring || old.line != line || old.dot != dot || old.color != color || old.scale != scale;
+}

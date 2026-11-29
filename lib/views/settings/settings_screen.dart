@@ -9,6 +9,7 @@ import '../../models/jeep_route.dart';
 import '../../viewmodels/update_view_model.dart';
 import '../widgets/icon_tile.dart';
 import 'route_reviews_screen.dart';
+import 'update_dialog.dart';
 import '../widgets/info_sheet.dart';
 import '../widgets/app_logo.dart';
 import '../widgets/press_scale.dart';
@@ -401,6 +402,15 @@ class _UpdateTile extends StatelessWidget {
                                   mode: LaunchMode.externalApplication),
                               icon: const Icon(Icons.download_rounded),
                               label: Text('Download Lugar Lang ${release.version}'),
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          PressScale(
+                            child: OutlinedButton.icon(
+                              onPressed: () => showUpdateDialog(context, release,
+                                  needed: updates.dataNeedsNewerApp && !updates.appUpdateAvailable),
+                              icon: const Icon(Icons.article_rounded),
+                              label: const Text("What's new"),
                             ),
                           ),
                         ],

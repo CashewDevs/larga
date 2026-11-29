@@ -14,6 +14,10 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lugar_lang/app.dart';
+import 'package:lugar_lang/core/theme.dart';
+import 'package:lugar_lang/models/release.dart';
+import 'package:lugar_lang/views/settings/update_dialog.dart';
+import 'package:lugar_lang/views/shell/intro_screen.dart';
 import 'package:lugar_lang/core/app_scope.dart';
 import 'package:lugar_lang/models/fare.dart';
 import 'package:lugar_lang/services/fare_repository.dart';
@@ -43,6 +47,20 @@ class _FileBundle extends CachingAssetBundle {
 }
 
 const _size = Size(400, 860);
+
+const _sampleNotes = '''The first release of **Lugar Lang**: find the right jeepney in Metro Cebu.
+
+### What's inside
+- **Trip planner:** one ride, or up to two transfers when needed, with walking directions.
+- **Where to wait:** a pin marks the side of the road to stand on.
+- **When to para:** tap **Start trip** and your phone vibrates near your stop.
+- **Fares:** current LTFRB rates, with the student, senior and PWD discount.
+- **53 routes** with their stops.
+
+### Install (Android 7.0 or newer)
+1. Tap **Download**.
+2. Open the downloaded file and tap **Install**.
+''';
 final _boundary = GlobalKey();
 
 Future<void> _loadFonts() async {
@@ -129,6 +147,8 @@ Future<void> _pumpApp(WidgetTester tester, ThemeMode mode, Size size, {bool welc
       child: const LugarLangApp(),
     ),
   ));
+  // Let the launch intro finish.
+  await settle(tester);
 }
 
 void main() {
@@ -196,6 +216,59 @@ void main() {
       await settle(tester);
       await tester.scrollUntilVisible(find.text('OpenStreetMap'), 200, scrollable: find.byType(Scrollable).last);
       await shot(tester, '10-attributions-$m');
+      await tester.binding.setSurfaceSize(null);
+      debugDisableShadows = true;
+    });
+  }
+
+  testWidgets('intro animation frames', (tester) async {
+    debugDisableShadows = false;
+    await tester.binding.setSurfaceSize(_size);
+    await tester.pumpWidget(RepaintBoundary(
+      key: _boundary,
+      child: MaterialApp(theme: buildTheme(Brightness.light), home: IntroScreen(onDone: () {})),
+    ));
+    var elapsed = 0;
+    for (final ms in [150, 450, 800, 1050, 1250, 1600]) {
+      await tester.pump(Duration(milliseconds: ms - elapsed));
+      elapsed = ms;
+      await tester.runAsync(() async {
+        final boundary = _boundary.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+        final image = await boundary.toImage(pixelRatio: 0.6);
+        final png = await image.toByteData(format: ui.ImageByteFormat.png);
+        File('build/screenshots/intro-$ms.png')
+          ..createSync(recursive: true)
+          ..writeAsBytesSync(png!.buffer.asUint8List());
+      });
+    }
+    await tester.pump(const Duration(seconds: 1));
+    await tester.binding.setSurfaceSize(null);
+    debugDisableShadows = true;
+  });
+
+  for (final brightness in Brightness.values) {
+    testWidgets('update popup (${brightness.name})', (tester) async {
+      debugDisableShadows = false;
+      await tester.binding.setSurfaceSize(_size);
+      final release = ReleaseInfo.fromJson({
+        'tag_name': 'v1.1.0',
+        'html_url': 'https://example.org',
+        'body': _sampleNotes,
+        'assets': const [],
+      });
+      await tester.pumpWidget(RepaintBoundary(
+        key: _boundary,
+        child: MaterialApp(
+          theme: buildTheme(brightness),
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: Center(child: TextButton(onPressed: () => showUpdateDialog(context, release), child: const Text('open'))),
+            ),
+          ),
+        ),
+      ));
+      await tester.tap(find.text('open'));
+      await shot(tester, '12-update-${brightness.name}');
       await tester.binding.setSurfaceSize(null);
       debugDisableShadows = true;
     });

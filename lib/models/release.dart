@@ -11,6 +11,7 @@ class ReleaseInfo {
     this.apkUrl,
     this.routesUrl,
     this.faresUrl,
+    this.notes = '',
   });
 
   factory ReleaseInfo.fromJson(Map<String, dynamic> json) {
@@ -27,9 +28,11 @@ class ReleaseInfo {
       name: json['name'] as String? ?? '',
       htmlUrl: json['html_url'] as String? ?? '',
       publishedAt: DateTime.tryParse(json['published_at'] as String? ?? ''),
-      apkUrl: asset((n) => n.endsWith('.apk')),
+      // Prefer the stable name (the website links to it), else any APK.
+      apkUrl: asset((n) => n == 'lugar-lang.apk') ?? asset((n) => n.endsWith('.apk')),
       routesUrl: asset((n) => n == 'routes.json'),
       faresUrl: asset((n) => n == 'fares.json'),
+      notes: (json['body'] as String? ?? '').trim(),
     );
   }
 
@@ -40,6 +43,9 @@ class ReleaseInfo {
   final String? apkUrl;
   final String? routesUrl;
   final String? faresUrl;
+
+  /// The release notes (Markdown), shown in the update popup.
+  final String notes;
 
   /// "1.1.0" from the tag "v1.1.0".
   String get version => tag.replaceFirst(RegExp('^[vV]'), '');

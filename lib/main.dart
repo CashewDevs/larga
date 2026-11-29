@@ -64,7 +64,7 @@ Future<void> main() async {
     location: location,
     routes: routes,
     fares: fares,
-    updates: UpdateViewModel(service: UpdateService(), routes: routes, fares: fares),
+    updates: UpdateViewModel(service: UpdateService(), routes: routes, fares: fares, cache: cache),
     guidance: TripGuidanceViewModel(location: location, alerts: TripAlertService()),
     placeSearch: PlaceSearchService(),
     places: PlaceRepository(),

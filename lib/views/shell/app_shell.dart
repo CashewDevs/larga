@@ -7,7 +7,9 @@ import '../../viewmodels/trip_guidance_view_model.dart';
 import '../plan/plan_screen.dart';
 import '../plan/trip_alert_popup.dart';
 import '../routes/routes_screen.dart';
+import '../../viewmodels/update_view_model.dart';
 import '../settings/settings_screen.dart';
+import '../settings/update_dialog.dart';
 import 'welcome_screen.dart';
 import '../widgets/press_scale.dart';
 
@@ -74,6 +76,23 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
       await scope.settings.finishWelcome(allowLocation: allow);
     }
     if (scope.settings.locationConsent) await scope.location.start();
+    await _checkForUpdates();
+  }
+
+  /// Once a day: newer routes and fares apply at once (with a short note); a newer app
+  /// version shows its release notes and a Download button.
+  Future<void> _checkForUpdates() async {
+    final updates = AppScope.of(context).updates;
+    final popup = await updates.checkIfDue();
+    if (!mounted) return;
+    final release = updates.release;
+    if (popup && release != null) {
+      await showUpdateDialog(context, release, needed: updates.dataNeedsNewerApp && !updates.appUpdateAvailable);
+    } else if (updates.status == UpdateStatus.updated) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Updated: ${updates.changes.join(', ')}')),
+      );
+    }
   }
 
   @override

@@ -4,6 +4,7 @@ import '../core/app_info.dart';
 import '../models/fare.dart';
 import '../models/jeep_route.dart';
 import '../models/release.dart';
+import '../services/data_cache.dart';
 import '../services/fare_repository.dart';
 import '../services/route_repository.dart';
 import '../services/update_service.dart';
@@ -33,12 +34,18 @@ class UpdateViewModel extends ChangeNotifier {
     required this._routes,
     required this._fares,
     this.currentAppVersion = appVersion,
+    this._cache,
   });
+
+  /// The automatic check runs at most this often (on app start).
+  static const autoCheckEvery = Duration(days: 1);
+  static const _lastAutoCheckKey = 'update.last_auto_check';
 
   final UpdateService _service;
   final RoutesViewModel _routes;
   final FaresViewModel _fares;
   final String currentAppVersion;
+  final DataCache? _cache;
 
   UpdateStatus _status = UpdateStatus.idle;
   ReleaseInfo? _release;
@@ -62,6 +69,19 @@ class UpdateViewModel extends ChangeNotifier {
 
   /// Where "Download" goes: the APK itself, or the release page if it has none.
   String? get downloadUrl => _release?.apkUrl ?? _release?.htmlUrl;
+
+  /// Once a day, on app start: checks GitHub, applies newer routes and fares right away, and
+  /// returns true when a newer app version is out (the caller shows the update popup).
+  /// Offline or failed checks are retried on the next start.
+  Future<bool> checkIfDue({DateTime? now}) async {
+    final time = now ?? DateTime.now();
+    final last = DateTime.tryParse(_cache?.read(_lastAutoCheckKey) ?? '');
+    if (last != null && time.difference(last) < autoCheckEvery) return false;
+    await check();
+    if (_status == UpdateStatus.error) return false;
+    await _cache?.write(_lastAutoCheckKey, time.toIso8601String());
+    return appUpdateAvailable || dataNeedsNewerApp;
+  }
 
   Future<void> check() async {
     if (checking) return;
