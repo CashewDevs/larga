@@ -849,6 +849,22 @@
    "km": 5.88
   },
   {
+   "direction": "MING-IT-itpark",
+   "source": "osrm",
+   "points_raw": 795,
+   "points": 81,
+   "stops": 0,
+   "km": 20.06
+  },
+  {
+   "direction": "MING-IT-minglanilla",
+   "source": "osrm",
+   "points_raw": 893,
+   "points": 88,
+   "stops": 0,
+   "km": 20.72
+  },
+  {
    "direction": "NAGA-IT-itpark",
    "source": "osrm",
    "points_raw": 1023,

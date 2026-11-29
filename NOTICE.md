@@ -11,6 +11,7 @@ The **source code** of Larga is MIT-licensed (see `LICENSE`). The **data and map
 - Some route descriptions were cross-checked against [cebujeepneys.weebly.com](https://cebujeepneys.weebly.com) by John Mercado Lee, licensed [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/). Because of this, the bundled route data should be treated as **non-commercial**.
 - Route **42E** (Talisay – IT Park, modern jeep) is not on OpenStreetMap: its line is road-snapped with OSRM through the places listed in a news report (The Freeman, "Modern jeeps to play Talisay-IT Park route", 13 Dec 2021). Only the list of places was used.
 - Route **NAGA-IT** (Naga – IT Park, modern jeep): the route's existence is from news reports of its special permit (Philstar, 2 Feb 2023); its streets after Bulacao come from a rider. Its real code is unconfirmed ("NAGA-IT" is a stand-in), and its line is road-snapped with OSRM.
+- Route **MING-IT** (Minglanilla – IT Park, modern jeep): reported by a rider; its streets are assumed to match NAGA-IT from Minglanilla on, and its real code is unconfirmed.
 - Other public Cebu jeepney guides were used only as a reference for stop order; no content was copied from them.
 
 Every route is marked **unverified** until it has been checked on the street. Fares are estimates; the fare guide posted inside the jeepney takes precedence.

@@ -1529,6 +1529,61 @@
       ]
     },
     {
+      "code": "MING-IT",
+      "name": "Minglanilla – IT Park",
+      "type": "modern",
+      "note": "The code on the windshield is not confirmed yet; \"MING-IT\" stands in for it. Its streets are assumed to be the same as Naga – IT Park from Minglanilla on.",
+      "references": [
+        "rider-report"
+      ],
+      "landmarks": [
+        "Tabunok, Talisay",
+        "Bulacao",
+        "Cebu Institute of Technology – University",
+        "Fuente Osmeña Circle",
+        "Cebu Provincial Capitol",
+        "JY Square Mall"
+      ],
+      "directions": [
+        {
+          "id": "MING-IT-itpark",
+          "headsign": "to IT Park",
+          "osm_relation": null,
+          "from": "Minglanilla",
+          "to": "Cebu IT Park",
+          "osrm_via": [
+            "Minglanilla",
+            "Tabunok, Talisay",
+            "Bulacao",
+            "N. Bacalso Avenue (CIT)",
+            "Fuente Osmeña Circle",
+            "Cebu Provincial Capitol",
+            "Escario – Gorordo",
+            "JY Square Mall",
+            "Cebu IT Park"
+          ]
+        },
+        {
+          "id": "MING-IT-minglanilla",
+          "headsign": "to Minglanilla",
+          "osm_relation": null,
+          "from": "Cebu IT Park",
+          "to": "Minglanilla",
+          "osrm_via": [
+            "Cebu IT Park",
+            "JY Square Mall",
+            "Escario – Gorordo",
+            "Cebu Provincial Capitol",
+            "Fuente Osmeña Circle",
+            "N. Bacalso Avenue (CIT)",
+            "Bulacao",
+            "Tabunok, Talisay",
+            "Minglanilla"
+          ]
+        }
+      ]
+    },
+    {
       "code": "NAGA-IT",
       "name": "Naga – IT Park",
       "type": "modern",
