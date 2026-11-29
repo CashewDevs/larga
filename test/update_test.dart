@@ -16,11 +16,13 @@ import 'package:larga/services/location_service.dart';
 import 'package:larga/services/place_search_service.dart';
 import 'package:larga/services/route_repository.dart';
 import 'package:larga/services/settings_service.dart';
+import 'package:larga/services/trip_alert_service.dart';
 import 'package:larga/services/update_service.dart';
 import 'package:larga/viewmodels/fares_view_model.dart';
 import 'package:larga/viewmodels/location_view_model.dart';
 import 'package:larga/viewmodels/routes_view_model.dart';
 import 'package:larga/viewmodels/settings_view_model.dart';
+import 'package:larga/viewmodels/trip_guidance_view_model.dart';
 import 'package:larga/viewmodels/update_view_model.dart';
 import 'package:larga/views/settings/settings_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -194,13 +196,15 @@ void main() {
     final client = MockClient((_) async => http.Response(jsonEncode(_release('v1.1.0', data: false)), 200));
     final updates = UpdateViewModel(service: UpdateService(client: client), routes: routes, fares: fares);
 
+    final location = LocationViewModel(LocationService());
     await tester.binding.setSurfaceSize(const Size(360, 1600));
     await tester.pumpWidget(AppScope(
       settings: SettingsViewModel(SettingsService(prefs)),
-      location: LocationViewModel(LocationService()),
+      location: location,
       routes: routes,
       fares: fares,
       updates: updates,
+      guidance: TripGuidanceViewModel(location: location, alerts: TripAlertService()),
       placeSearch: PlaceSearchService(),
       child: MaterialApp(theme: buildTheme(Brightness.dark), home: const Scaffold(body: SettingsScreen())),
     ));

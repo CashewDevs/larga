@@ -14,6 +14,7 @@ class LocationViewModel extends ChangeNotifier {
   LatLng? _position;
   StreamSubscription<LatLng>? _subscription;
   bool _busy = false;
+  bool _background = false;
 
   LocationStatus get status => _status;
   LatLng? get position => _position;
@@ -29,7 +30,13 @@ class LocationViewModel extends ChangeNotifier {
       if (!isGranted) return;
       _position ??= await _service.lastKnown();
       notifyListeners();
-      _subscription ??= _service.positions().listen(
+      _subscription ??= _subscribe();
+    } finally {
+      _busy = false;
+    }
+  }
+
+  StreamSubscription<LatLng> _subscribe() => _service.positions(background: _background).listen(
         (p) {
           _position = p;
           notifyListeners();
@@ -41,9 +48,14 @@ class LocationViewModel extends ChangeNotifier {
           start(request: false);
         },
       );
-    } finally {
-      _busy = false;
-    }
+
+  /// Trip guidance: keep receiving positions with the screen off (Android foreground service).
+  Future<void> setFollowInBackground(bool on) async {
+    if (on == _background) return;
+    _background = on;
+    if (_subscription == null) return;
+    await _subscription!.cancel();
+    _subscription = isGranted ? _subscribe() : null;
   }
 
   /// Sends the user to the right system screen for the current problem.

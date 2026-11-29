@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
 
@@ -23,9 +24,29 @@ class LocationService {
     return p == null ? null : LatLng(p.latitude, p.longitude);
   }
 
-  Stream<LatLng> positions() => Geolocator.getPositionStream(
-        locationSettings: const LocationSettings(accuracy: LocationAccuracy.high, distanceFilter: 5),
-      ).map((p) => LatLng(p.latitude, p.longitude));
+  /// GPS updates. With [background] (trip guidance) Android keeps them coming with the
+  /// screen off through a foreground service, which shows its own ongoing notification.
+  Stream<LatLng> positions({bool background = false}) {
+    final LocationSettings settings;
+    if (background && defaultTargetPlatform == TargetPlatform.android) {
+      settings = AndroidSettings(
+        accuracy: LocationAccuracy.high,
+        distanceFilter: 5,
+        intervalDuration: const Duration(seconds: 3),
+        foregroundNotificationConfig: const ForegroundNotificationConfig(
+          notificationTitle: 'Larga is guiding your trip',
+          notificationText: 'Following your location to tell you when to para. Stop the trip in the app.',
+          notificationChannelName: 'Trip guidance',
+          notificationIcon: AndroidResource(name: 'ic_launcher', defType: 'mipmap'),
+          enableWakeLock: true,
+          setOngoing: true,
+        ),
+      );
+    } else {
+      settings = const LocationSettings(accuracy: LocationAccuracy.high, distanceFilter: 5);
+    }
+    return Geolocator.getPositionStream(locationSettings: settings).map((p) => LatLng(p.latitude, p.longitude));
+  }
 
   Future<bool> openLocationSettings() => Geolocator.openLocationSettings();
 

@@ -204,6 +204,8 @@ class TripSheet extends StatelessWidget {
         ],
       ).poppyIn(0),
       const SizedBox(height: 12),
+      _GuideButton(trip: trip, vm: vm).poppyIn(1),
+      const SizedBox(height: 8),
       for (final (i, s) in steps.indexed)
         _StepTile(data: s, first: i == 0, last: i == steps.length - 1, onTap: () => onFocus(s.point))
             .poppyIn(i + 1),
@@ -273,6 +275,65 @@ class TripSheet extends StatelessWidget {
         ],
       ).poppyIn(0),
     ];
+  }
+}
+
+/// "Start trip": guidance with vibration, popup and notification near each para point and
+/// the destination. Turns into "Stop trip" while this trip is being guided.
+class _GuideButton extends StatelessWidget {
+  const _GuideButton({required this.trip, required this.vm});
+
+  final TripOption trip;
+  final PlanViewModel vm;
+
+  Future<void> _start(BuildContext context) async {
+    final guidance = AppScope.of(context).guidance;
+    final messenger = ScaffoldMessenger.of(context);
+    final ok = await guidance.start(
+      trip,
+      destination: vm.toPoint!,
+      destinationName: vm.to?.name ?? 'your destination',
+    );
+    if (!ok) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(const SnackBar(content: Text('Turn on location so Larga can tell you when to para.')));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final guidance = AppScope.of(context).guidance;
+    return ListenableBuilder(
+      listenable: guidance,
+      builder: (context, _) {
+        final guiding = guidance.active && guidance.trip?.key == trip.key;
+        return AnimatedSwitcher(
+          duration: Motion.medium,
+          transitionBuilder: (child, animation) => ScaleTransition(
+            scale: Tween(begin: 0.9, end: 1.0).animate(CurvedAnimation(parent: animation, curve: Motion.pop)),
+            child: FadeTransition(opacity: animation, child: child),
+          ),
+          child: SizedBox(
+            key: ValueKey(guiding),
+            width: double.infinity,
+            child: PressScale(
+              child: guiding
+                  ? FilledButton.tonalIcon(
+                      onPressed: guidance.stop,
+                      icon: const Icon(Icons.stop_circle_outlined),
+                      label: const Text('Stop trip'),
+                    )
+                  : FilledButton.icon(
+                      onPressed: () => _start(context),
+                      icon: const Icon(Icons.navigation_rounded),
+                      label: const Text('Start trip · alert me when to para'),
+                    ),
+            ),
+          ),
+        );
+      },
+    );
   }
 }
 

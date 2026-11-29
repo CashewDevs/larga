@@ -5,6 +5,7 @@ import '../viewmodels/fares_view_model.dart';
 import '../viewmodels/location_view_model.dart';
 import '../viewmodels/routes_view_model.dart';
 import '../viewmodels/settings_view_model.dart';
+import '../viewmodels/trip_guidance_view_model.dart';
 import '../viewmodels/update_view_model.dart';
 
 /// Hands the app-wide view-models to the widget tree. Views listen to the
@@ -17,6 +18,7 @@ class AppScope extends InheritedWidget {
     required this.routes,
     required this.fares,
     required this.updates,
+    required this.guidance,
     required this.placeSearch,
     required super.child,
   });
@@ -30,6 +32,9 @@ class AppScope extends InheritedWidget {
 
   /// "Check for updates" (GitHub latest release).
   final UpdateViewModel updates;
+
+  /// Guided trip: alerts near the para point and the destination.
+  final TripGuidanceViewModel guidance;
 
   /// Online place search (Nominatim); one instance so its rate limit and cache are shared.
   final PlaceSearchService placeSearch;

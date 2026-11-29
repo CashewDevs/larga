@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../core/app_scope.dart';
 import '../../core/motion.dart';
+import '../../viewmodels/trip_guidance_view_model.dart';
 import '../plan/plan_screen.dart';
+import '../plan/trip_alert_popup.dart';
 import '../routes/routes_screen.dart';
 import '../settings/settings_screen.dart';
 
@@ -26,6 +28,32 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
 
   static const _pages = <Widget>[PlanScreen(), RoutesScreen(), SettingsScreen()];
 
+  TripGuidanceViewModel? _guidance;
+  bool _alertOpen = false;
+  int _alertToken = 0;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Trip alerts pop up over whichever tab is showing.
+    final guidance = AppScope.of(context).guidance;
+    if (guidance != _guidance) {
+      _guidance?.removeListener(_onGuidance);
+      _guidance = guidance..addListener(_onGuidance);
+    }
+  }
+
+  Future<void> _onGuidance() async {
+    final alert = _guidance?.takePopup();
+    if (alert == null || !mounted) return;
+    final navigator = Navigator.of(context, rootNavigator: true);
+    if (_alertOpen) navigator.pop(); // a newer alert replaces the one on screen
+    _alertOpen = true;
+    final token = ++_alertToken;
+    await showTripAlert(context, alert);
+    if (token == _alertToken) _alertOpen = false;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -36,6 +64,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _guidance?.removeListener(_onGuidance);
     _entrance.dispose();
     super.dispose();
   }

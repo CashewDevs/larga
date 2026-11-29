@@ -9,11 +9,13 @@ import 'services/location_service.dart';
 import 'services/place_search_service.dart';
 import 'services/route_repository.dart';
 import 'services/settings_service.dart';
+import 'services/trip_alert_service.dart';
 import 'services/update_service.dart';
 import 'viewmodels/fares_view_model.dart';
 import 'viewmodels/location_view_model.dart';
 import 'viewmodels/routes_view_model.dart';
 import 'viewmodels/settings_view_model.dart';
+import 'viewmodels/trip_guidance_view_model.dart';
 import 'viewmodels/update_view_model.dart';
 
 Future<void> main() async {
@@ -23,13 +25,15 @@ Future<void> main() async {
   final fareRepository = FareRepository(cache: cache);
   final fares = FaresViewModel(fareRepository, await fareRepository.load());
   final routes = RoutesViewModel(RouteRepository(cache: cache))..load();
+  final location = LocationViewModel(LocationService());
 
   runApp(AppScope(
     settings: SettingsViewModel(SettingsService(prefs)),
-    location: LocationViewModel(LocationService()),
+    location: location,
     routes: routes,
     fares: fares,
     updates: UpdateViewModel(service: UpdateService(), routes: routes, fares: fares),
+    guidance: TripGuidanceViewModel(location: location, alerts: TripAlertService()),
     placeSearch: PlaceSearchService(),
     child: const LargaApp(),
   ));

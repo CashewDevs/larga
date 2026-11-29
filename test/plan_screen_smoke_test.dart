@@ -12,11 +12,13 @@ import 'package:larga/services/location_service.dart';
 import 'package:larga/services/place_search_service.dart';
 import 'package:larga/services/route_repository.dart';
 import 'package:larga/services/settings_service.dart';
+import 'package:larga/services/trip_alert_service.dart';
 import 'package:larga/services/update_service.dart';
 import 'package:larga/viewmodels/fares_view_model.dart';
 import 'package:larga/viewmodels/location_view_model.dart';
 import 'package:larga/viewmodels/routes_view_model.dart';
 import 'package:larga/viewmodels/settings_view_model.dart';
+import 'package:larga/viewmodels/trip_guidance_view_model.dart';
 import 'package:larga/viewmodels/update_view_model.dart';
 import 'package:larga/views/plan/plan_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -46,11 +48,14 @@ void main() {
 
       final faresVm = FaresViewModel(FareRepository(bundle: _FileBundle()), fares);
 
+      final location = LocationViewModel(LocationService());
+
       await tester.binding.setSurfaceSize(size);
       await tester.pumpWidget(
         AppScope(
           settings: SettingsViewModel(SettingsService(prefs)),
-          location: LocationViewModel(LocationService()),
+          location: location,
+          guidance: TripGuidanceViewModel(location: location, alerts: TripAlertService()),
           routes: routes,
           fares: faresVm,
           updates: UpdateViewModel(service: UpdateService(), routes: routes, fares: faresVm),

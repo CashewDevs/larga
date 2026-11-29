@@ -6,6 +6,8 @@ import '../../core/app_scope.dart';
 import '../../core/motion.dart';
 import '../../core/theme.dart';
 import '../../models/place.dart';
+import '../../models/trip.dart';
+import '../../models/trip_alert.dart';
 import '../../services/location_service.dart';
 import '../../viewmodels/location_view_model.dart';
 import '../../services/walk_route_service.dart';
@@ -189,6 +191,7 @@ class _PlanScreenState extends State<PlanScreen> with TickerProviderStateMixin {
                     _TripCard(vm: vm, onFrom: _pickFrom, onTo: _pickTo).poppyIn(0),
                     const SizedBox(height: 10),
                     _PlanButton(vm: vm),
+                    const _GuidanceBanner(),
                     const _LocationBanner(),
                   ],
                 ),
@@ -406,6 +409,97 @@ class _PlanButton extends StatelessWidget {
               ),
             )
           : const SizedBox.shrink(key: ValueKey('no-plan')),
+    );
+  }
+}
+
+/// While a trip is guided: what's next and how far, with a Stop button.
+class _GuidanceBanner extends StatelessWidget {
+  const _GuidanceBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    final guidance = AppScope.of(context).guidance;
+    return ListenableBuilder(
+      listenable: guidance,
+      builder: (context, _) {
+        final next = guidance.nextAlert;
+        final trip = guidance.trip;
+        Widget child = const SizedBox.shrink(key: ValueKey('no-guidance'));
+        if (guidance.active && next != null && trip != null) {
+          final target = switch (next.kind) {
+            TripAlertKind.arrived => 'To ${guidance.destinationName}',
+            _ => 'Para ${trip.rides[next.rideIndex!].alight.nearText ?? 'at the pin'}',
+          };
+          final d = guidance.distanceToNext;
+          child = Padding(
+            key: const ValueKey('guidance'),
+            padding: const EdgeInsets.only(bottom: 10),
+            child: _GuidancePill(
+              title: target,
+              subtitle: d == null ? 'Waiting for GPS…' : "${formatDistance(d)} away · we'll vibrate when it's time",
+              onStop: guidance.stop,
+            ),
+          );
+        }
+        return AnimatedSwitcher(
+          duration: Motion.medium,
+          transitionBuilder: (child, animation) => FadeTransition(
+            opacity: animation,
+            child: ScaleTransition(
+              scale: Tween(begin: 0.9, end: 1.0).animate(CurvedAnimation(parent: animation, curve: Motion.pop)),
+              child: child,
+            ),
+          ),
+          child: child,
+        );
+      },
+    );
+  }
+}
+
+class _GuidancePill extends StatelessWidget {
+  const _GuidancePill({required this.title, required this.subtitle, required this.onStop});
+
+  final String title;
+  final String subtitle;
+  final VoidCallback onStop;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final text = Theme.of(context).textTheme;
+    return Material(
+      color: scheme.primaryContainer,
+      shape: const StadiumBorder(),
+      elevation: 3,
+      shadowColor: Colors.black26,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 6, 6, 6),
+        child: Row(
+          children: [
+            Icon(Icons.navigation_rounded, color: scheme.onPrimaryContainer),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.titleSmall?.copyWith(color: scheme.onPrimaryContainer, fontWeight: FontWeight.w700)),
+                  Text(subtitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.bodySmall?.copyWith(color: scheme.onPrimaryContainer)),
+                ],
+              ),
+            ),
+            PressScale(child: TextButton(onPressed: onStop, child: const Text('Stop'))),
+          ],
+        ),
+      ),
     );
   }
 }
