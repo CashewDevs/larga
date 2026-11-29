@@ -65,4 +65,4 @@ Map and route data © [OpenStreetMap contributors](https://www.openstreetmap.org
 
 [Privacy policy](docs/PRIVACY.md) · [Terms of use](docs/TERMS.md) · Questions: [GitHub issues](https://github.com/CashewDevs/lugar-lang/issues)
 
-Lugar Lang is open source under the [MIT license](LICENSE).
+Lugar Lang is open source under the [MIT license](LICENSE). The name "Lugar Lang" and its logo are not covered by the code license: if you publish your own version, please use a different name and logo.
