@@ -8,8 +8,6 @@ Free, no account, and it works even without internet.
 
 <a href="https://github.com/CashewDevs/lugar-lang/releases/latest"><img src="https://img.shields.io/badge/Download-Android%20APK-1E6BFF?style=for-the-badge&logo=android&logoColor=white" alt="Download the Android APK" height="40"></a>
 
-*(Placeholder: the download goes live with the first release.)*
-
 **Website:** [cashewdevs.github.io/lugar-lang](https://cashewdevs.github.io/lugar-lang/): every Cebu jeepney route with its stops and fares.
 
 > **Developer?** See the [developer guide](CONTRIBUTING.md).
