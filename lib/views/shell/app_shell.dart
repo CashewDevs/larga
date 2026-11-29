@@ -21,14 +21,15 @@ class AppShell extends StatefulWidget {
 }
 
 class _AppShellState extends State<AppShell> with WidgetsBindingObserver, SingleTickerProviderStateMixin {
-  int _index = 0;
-  final _visited = <int>{0};
+  // Tabs left to right: Routes, Plan (home, in the middle), Settings.
+  int _index = 1;
+  final _visited = <int>{1};
 
   /// Drives the entrance of the newly selected tab. Lives in the shell (not inside a tab's
   /// TickerMode) so it always runs.
   late final _entrance = AnimationController(vsync: this, duration: Motion.medium, value: 1);
 
-  static const _pages = <Widget>[PlanScreen(), RoutesScreen(), SettingsScreen()];
+  static const _pages = <Widget>[RoutesScreen(), PlanScreen(), SettingsScreen()];
 
   TripGuidanceViewModel? _guidance;
   bool _alertOpen = false;
@@ -102,9 +103,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   }
 }
 
-/// Floating pill navigation: the selected tab grows into a blue pill with its icon and
-/// label; the others show only their icon (name in a tooltip and for screen readers).
-/// Sized to its content, so the label never gets squeezed on small phones or large text.
+/// Floating navigation bar: each tab shows its icon with its full name underneath; the
+/// selected one gets a blue pill behind the icon and a blue name.
 class _NavBar extends StatelessWidget {
   const _NavBar({required this.index, required this.onSelect});
 
@@ -112,8 +112,8 @@ class _NavBar extends StatelessWidget {
   final ValueChanged<int> onSelect;
 
   static const _items = [
-    (Icons.map_outlined, Icons.map_rounded, 'Plan'),
     (Icons.directions_bus_outlined, Icons.directions_bus_rounded, 'Routes'),
+    (Icons.map_outlined, Icons.map_rounded, 'Plan'),
     (Icons.settings_outlined, Icons.settings_rounded, 'Settings'),
   ];
 
@@ -125,26 +125,27 @@ class _NavBar extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
         child: Container(
-          height: 64,
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
+          height: 72,
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
           decoration: ShapeDecoration(
             color: scheme.brightness == Brightness.light ? scheme.surfaceContainerLowest : scheme.surfaceContainerHigh,
-            shape: const StadiumBorder(),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.xl)),
             shadows: softShadow(context, strength: 1.4),
           ),
           // A fixed-height bar: very large system text would not fit it.
           child: MediaQuery.withClampedTextScaling(
             maxScaleFactor: 1.2,
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 for (final (i, (icon, selectedIcon, label)) in _items.indexed)
-                  _NavItem(
-                    icon: icon,
-                    selectedIcon: selectedIcon,
-                    label: label,
-                    selected: i == index,
-                    onTap: () => onSelect(i),
+                  Expanded(
+                    child: _NavItem(
+                      icon: icon,
+                      selectedIcon: selectedIcon,
+                      label: label,
+                      selected: i == index,
+                      onTap: () => onSelect(i),
+                    ),
                   ),
               ],
             ),
@@ -173,51 +174,54 @@ class _NavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final color = selected ? scheme.onPrimary : scheme.onSurfaceVariant;
-    return Tooltip(
-      message: label,
-      excludeFromSemantics: true,
-      child: Semantics(
-        button: true,
-        selected: selected,
-        label: label,
-        excludeSemantics: true,
-        child: PressScale(
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: onTap,
-            child: AnimatedContainer(
-              duration: Motion.medium,
-              curve: Curves.easeOutCubic,
-              height: double.infinity,
-              padding: EdgeInsets.symmetric(horizontal: selected ? 18 : 16),
-              decoration: ShapeDecoration(
-                color: selected ? scheme.primary : scheme.primary.withValues(alpha: 0),
-                shape: const StadiumBorder(),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(selected ? selectedIcon : icon, color: color, size: 24),
-                  // The label slides out of the icon when the tab is selected.
-                  AnimatedSize(
-                    duration: Motion.medium,
-                    curve: Curves.easeOutCubic,
-                    child: selected
-                        ? Padding(
-                            padding: const EdgeInsets.only(left: 8),
-                            child: Text(
-                              label,
-                              maxLines: 1,
-                              softWrap: false,
-                              style: Theme.of(context).textTheme.labelLarge?.copyWith(color: color, fontSize: 15),
-                            ),
-                          )
-                        : const SizedBox.shrink(),
+    final text = Theme.of(context).textTheme;
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: PressScale(
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              AnimatedContainer(
+                duration: Motion.medium,
+                curve: Curves.easeOutCubic,
+                width: selected ? 56 : 40,
+                height: 30,
+                decoration: ShapeDecoration(
+                  color: selected ? scheme.primary : scheme.primary.withValues(alpha: 0),
+                  shape: const StadiumBorder(),
+                ),
+                child: AnimatedSwitcher(
+                  duration: Motion.medium,
+                  transitionBuilder: (child, animation) => ScaleTransition(
+                    scale: Tween(begin: 0.6, end: 1.0).animate(CurvedAnimation(parent: animation, curve: Motion.pop)),
+                    child: child,
                   ),
-                ],
+                  child: Icon(
+                    selected ? selectedIcon : icon,
+                    key: ValueKey(selected),
+                    size: 22,
+                    color: selected ? scheme.onPrimary : scheme.onSurfaceVariant,
+                  ),
+                ),
               ),
-            ),
+              const SizedBox(height: 4),
+              // The whole name, always: it shrinks a little rather than being cut off.
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: AnimatedDefaultTextStyle(
+                  duration: Motion.medium,
+                  style: text.labelMedium!.copyWith(
+                    color: selected ? scheme.primary : scheme.onSurfaceVariant,
+                    fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                  ),
+                  child: Text(label, maxLines: 1, softWrap: false),
+                ),
+              ),
+            ],
           ),
         ),
       ),

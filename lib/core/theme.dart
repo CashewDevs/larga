@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 
 const seedBlue = Color(0xFF1E6BFF);
 
+/// The destination pin: bright red in both themes, so it stands out on the map.
+const destinationRed = Color(0xFFFF3B30);
+
 /// Bundled (assets/fonts, OFL): friendly and modern, works offline, has the ₱ sign.
 const appFontFamily = 'PlusJakartaSans';
 

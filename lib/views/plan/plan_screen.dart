@@ -291,7 +291,7 @@ class _TripCard extends StatelessWidget {
                         child: Divider(height: 1, color: scheme.outlineVariant),
                       ),
                       _TripRow(
-                        leading: Icon(Icons.location_on_rounded, color: scheme.error, size: 24),
+                        leading: const Icon(Icons.location_on_rounded, color: destinationRed, size: 24),
                         label: 'To',
                         value: to?.name ?? 'Where are you going?',
                         muted: to == null,

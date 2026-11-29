@@ -154,7 +154,7 @@ void main() {
       await tester.tap(find.textContaining('No transfer').first);
       await shot(tester, '5-trip-$m');
 
-      await tester.tap(find.byTooltip('Routes'));
+      await tester.tap(find.text('Routes'));
       await shot(tester, '6-routes-$m');
       final card04L = find.descendant(of: find.byType(RouteCard), matching: find.text('04L'));
       await tester.enterText(find.byType(TextField), '04L');
@@ -164,7 +164,7 @@ void main() {
       await tester.tap(find.byTooltip('Back'));
       await settle(tester);
 
-      await tester.tap(find.byTooltip('Settings'));
+      await tester.tap(find.text('Settings'));
       await shot(tester, '8-settings-$m');
       await tester.binding.setSurfaceSize(null);
       debugDisableShadows = true;
@@ -175,9 +175,9 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = 1.3;
     await _pumpApp(tester, ThemeMode.light, const Size(360, 760));
     await shot(tester, 'nav-small-plan');
-    await tester.tap(find.byTooltip('Routes'));
+    await tester.tap(find.text('Routes'));
     await shot(tester, 'nav-small-routes');
-    await tester.tap(find.byTooltip('Settings'));
+    await tester.tap(find.text('Settings'));
     await shot(tester, 'nav-small-settings');
     await tester.binding.setSurfaceSize(null);
     tester.platformDispatcher.clearTextScaleFactorTestValue();

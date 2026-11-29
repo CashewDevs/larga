@@ -3,6 +3,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../core/theme.dart';
 import '../../models/trip.dart';
 import '../../viewmodels/plan_view_model.dart';
 import '../widgets/route_badges.dart';
@@ -70,7 +71,7 @@ List<Widget> planLayers(BuildContext context, PlanViewModel vm) {
           width: 44,
           height: 44,
           alignment: Alignment.topCenter,
-          child: _MapPin(color: scheme.error, size: 44)
+          child: const _MapPin(color: destinationRed, size: 44)
               .animate()
               .scaleXY(begin: 0, alignment: Alignment.bottomCenter, curve: Curves.easeOutBack),
         ),
