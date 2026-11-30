@@ -136,7 +136,11 @@ def page(title, description, path, body, *, json_ld=None, image="assets/og.png",
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(description)}">
 <meta name="twitter:image" content="{SITE}{image}">
+<link rel="icon" href="{base}favicon.ico" sizes="48x48">
+<link rel="icon" href="{base}assets/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="{base}assets/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="{base}assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{base}assets/apple-touch-icon.png">
 <link rel="alternate" type="text/plain" href="{SITE}llms.txt" title="Summary for AI assistants">
 <link rel="stylesheet" href="{base}assets/site.css">
 {head}{ld}
@@ -361,6 +365,11 @@ def main():
     os.makedirs(os.path.join(DOCS, "assets", "fonts"), exist_ok=True)
     shutil.copy(os.path.join(ROOT, "tool", "site.css"), os.path.join(DOCS, "assets", "site.css"))
     shutil.copy(os.path.join(ROOT, "assets", "brand", "logo.svg"), os.path.join(DOCS, "assets", "logo.svg"))
+    # Favicons made from assets/brand/icon.png (PNG/ICO, since Google Search needs a 48 px multiple).
+    web = os.path.join(ROOT, "assets", "brand", "web")
+    for name in ("favicon-48.png", "favicon-96.png", "favicon-192.png", "apple-touch-icon.png"):
+        shutil.copy(os.path.join(web, name), os.path.join(DOCS, "assets", name))
+    shutil.copy(os.path.join(web, "favicon.ico"), os.path.join(DOCS, "favicon.ico"))
     for w in ("Regular", "Bold", "ExtraBold"):
         shutil.copy(os.path.join(ROOT, "assets", "fonts", f"PlusJakartaSans-{w}.ttf"),
                     os.path.join(DOCS, "assets", "fonts", f"PlusJakartaSans-{w}.ttf"))
